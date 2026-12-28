@@ -1,0 +1,86 @@
+% Figura: Arquitectura del Holón y Relaciones entre Iguales (TikZ nativo)
+% Reemplaza a arquitecturaHolon.svg / arquitecturaHolon.pdf
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    >=latex,
+    cabeza/.style={
+        draw=orange!80!black,
+        top color=orange!15,
+        bottom color=orange!30,
+        rounded corners=3pt,
+        minimum width=3.2cm,
+        minimum height=1.3cm,
+        align=center,
+        font=\sffamily\bfseries\small
+    },
+    cuello/.style={
+        draw=orange!80!black,
+        fill=orange!40,
+        minimum width=0.4cm,
+        minimum height=0.7cm
+    },
+    cuerpo/.style={
+        draw=orange!80!black,
+        top color=orange!15,
+        bottom color=orange!25,
+        rounded corners=3pt,
+        minimum width=3.2cm,
+        minimum height=2.2cm,
+        align=center,
+        font=\sffamily\bfseries\small
+    },
+    labelrole/.style={
+        align=right,
+        anchor=east,
+        font=\sffamily\itshape\footnotesize,
+        text=black!85
+    },
+    interactlabel/.style={
+        align=center,
+        font=\sffamily\bfseries\footnotesize,
+        text=blue!80!black
+    }
+]
+
+    % ================= HOLÓN 1 (Izquierda) =================
+    \node[cabeza] (cabeza1) at (0, 3.2) {Cabeza\\[1pt]\scriptsize\normalfont (Gesti\'on / Decisi\'on)};
+    \node[cuello] (cuello1) at (0, 2.1) {};
+    \node[cuerpo] (cuerpo1) at (0, 0.5) {Cuerpo\\[2pt]\scriptsize\normalfont (Ejecuci\'on F\'isica)};
+
+    \draw[line width=0.8pt, orange!80!black] (cabeza1.south) -- (cuello1.north);
+    \draw[line width=0.8pt, orange!80!black] (cuello1.south) -- (cuerpo1.north);
+
+    % Título del Holón 1
+    \node[above=3pt of cabeza1, font=\sffamily\bfseries\small, text=black!85] {Hol\'on Recurso $A$};
+
+    % ================= DESCRIPCIONES DE ROL (Izquierda) =================
+    \node[labelrole] at (-2.0, 3.2) {Sistema de toma\\de decisiones};
+    \node[labelrole] at (-2.0, 2.1) {Comunicaci\'on\\cabeza -- cuerpo};
+    \node[labelrole] at (-2.0, 0.5) {Ejecuci\'on de las\\tareas f\'isicas};
+
+    \draw[->, black!40, dashed] (-1.9, 3.2) -- (cabeza1.west);
+    \draw[->, black!40, dashed] (-1.9, 2.1) -- (cuello1.west);
+    \draw[->, black!40, dashed] (-1.9, 0.5) -- (cuerpo1.west);
+
+    % ================= HOLÓN 2 (Derecha) =================
+    \node[cabeza] (cabeza2) at (7.0, 3.2) {Cabeza\\[1pt]\scriptsize\normalfont (Gesti\'on / Decisi\'on)};
+    \node[cuello] (cuello2) at (7.0, 2.1) {};
+    \node[cuerpo] (cuerpo2) at (7.0, 0.5) {Cuerpo\\[2pt]\scriptsize\normalfont (Ejecuci\'on F\'isica)};
+
+    \draw[line width=0.8pt, orange!80!black] (cabeza2.south) -- (cuello2.north);
+    \draw[line width=0.8pt, orange!80!black] (cuello2.south) -- (cuerpo2.north);
+
+    % Título del Holón 2
+    \node[above=3pt of cabeza2, font=\sffamily\bfseries\small, text=black!85] {Hol\'on Recurso $B$};
+
+    % ================= INTERACCIONES HORIZONTALES (Entre iguales) =================
+    % 1. Negociación entre Cabezas
+    \draw[<->, line width=1.2pt, blue!70!black] (cabeza1.east) -- node[above, interactlabel] {Negociaci\'on entre iguales\\(MES / MOM / Agenda)} (cabeza2.west);
+
+    % 2. Sincronización entre Cuellos
+    \draw[<->, line width=1.1pt, teal!70!black] (cuello1.east) -- node[above, interactlabel, text=teal!80!black] {Sincronizaci\'on\\(Eventos / Estados)} (cuello2.west);
+
+    % 3. Transferencia entre Cuerpos
+    \draw[<->, line width=1.2pt, red!70!black] (cuerpo1.east) -- node[above, interactlabel, text=red!80!black] {Transferencia de materiales\\y productos (F\'isico)} (cuerpo2.west);
+
+\end{tikzpicture}

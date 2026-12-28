@@ -1,0 +1,53 @@
+% Figura: Bus de Servicios de Integración (TikZ nativo)
+% Reemplaza a busServicios.svg / busServicios.pdf
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    >=latex,
+    systemnode/.style={
+        draw=blue!70!black,
+        top color=blue!10,
+        bottom color=blue!20,
+        rounded corners=3pt,
+        minimum width=2.6cm,
+        minimum height=1.3cm,
+        align=center,
+        font=\sffamily\bfseries\small
+    },
+    bus/.style={
+        draw=teal!80!black,
+        top color=teal!15,
+        bottom color=teal!30,
+        rounded corners=2pt,
+        minimum width=12.2cm,
+        minimum height=0.9cm,
+        align=center,
+        font=\sffamily\bfseries\normalsize,
+        text=teal!90!black
+    },
+    connarrow/.style={
+        <->,
+        line width=1.3pt,
+        teal!80!black
+    }
+]
+
+    % ================= BUS CENTRAL =================
+    \node[bus] (bus) at (4.5, 2.5) {Bus de Servicios e Integraci\'on de Manufactura (ESB / MQTT / OPC UA)};
+
+    % Flechas direccionales en los extremos del bus
+    \draw[->, very thick, teal!80!black] (bus.west) -- ++(-0.6, 0);
+    \draw[->, very thick, teal!80!black] (bus.east) -- ++(0.6, 0);
+
+    % ================= SISTEMAS CONECTADOS =================
+    \node[systemnode] (erp) at (0, 0) {ERP\\[2pt]\scriptsize\normalfont Gesti\'on Empresarial};
+    \node[systemnode] (mes) at (3.0, 0) {MES / MOM\\[2pt]\scriptsize\normalfont Operaciones y Planta};
+    \node[systemnode] (id)  at (6.0, 0) {I\,\&\,D / Calidad\\[2pt]\scriptsize\normalfont F\'ormulas y Recetas};
+    \node[systemnode] (man) at (9.0, 0) {Mantenimiento\\[2pt]\scriptsize\normalfont Gesti\'on de Activos};
+
+    % ================= CONECTORES BIDIRECCIONALES =================
+    \draw[connarrow] (erp.north) -- (erp.north |- bus.south);
+    \draw[connarrow] (mes.north) -- (mes.north |- bus.south);
+    \draw[connarrow] (id.north)  -- (id.north |- bus.south);
+    \draw[connarrow] (man.north) -- (man.north |- bus.south);
+
+\end{tikzpicture}

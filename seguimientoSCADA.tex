@@ -1,0 +1,189 @@
+\chapter{Lazo Cerrado SCADA, Calibración EWMA y Monitor de Salud EDR}
+\label{chap:seguimiento_scada}
+
+\section{Introducción: La Necesidad del Lazo Cerrado en Manufactura PyME}
+\label{sec:scada:intro}
+
+En el Capítulo~\ref{chap:planificacion} se formalizó el motor de planificación y programación de la producción basado en Redes de Petri Temporizadas con Lugares con Costo (\textbf{AB-TPPN}) y optimización por \textit{Branch-and-Bound} bajo un esquema de control predictivo en horizonte deslizante (\textit{Rolling Horizon}). No obstante, un plan de producción formulado únicamente a partir de parámetros estáticos o nominales está condenado a divergir de la realidad de la planta debido a tres fuentes inevitables de incertidumbre operativa:
+\begin{enumerate}
+	\item \textbf{Perturbaciones de Alta Frecuencia en Tiempo Real:} Paradas imprevistas de maquinaria (\texttt{FAIL}), violaciones de invariantes térmicas o reológicas ($T > 55^\circ\text{C}$), y rechazos en compuertas de control de calidad intermedia que exigen ciclos de reproceso o ajuste.
+	\item \textbf{Degradación Progresiva de la Salud de los Recursos:} Desgaste mecánico de discos de dispersión, colmatación de mallas en molinos de microperlas, envejecimiento de bombas y ensuciamiento de camisas de refrigeración, que elevan el consumo energético y reducen el rendimiento efectivo $\gamma$.
+	\item \textbf{Deriva de Parámetros Operacionales:} Fluctuaciones en la calidad de materias primas entrantes, cambios en la temperatura ambiente de la nave y variabilidad en los tiempos de respuesta manual de los operarios.
+\end{enumerate}
+
+Para cerrar la brecha entre el modelo ciberfísico y el piso de planta sin incurrir en los costos prohibitivos de los sistemas SCADA/MES de gran escala, este capítulo formaliza la \textbf{Arquitectura de Realimentación Dual} del sistema FÉNIX.
+
+---
+
+\section{Arquitectura de Realimentación Dual en Doble Escala de Tiempo}
+\label{sec:scada:dual_feedback}
+
+La arquitectura de lazo cerrado se estructura formalmente en dos lazos de realimentación concurrentes que operan en escalas temporales y niveles de decisión desacoplados (Figura~\ref{fig:lazo_dual_feedback}):
+
+
+\begin{figure}[htbp]
+	\centering
+	\rotatebox{90}{% Gira la figura 90 grados en sentido antihorario
+		\input{figuras/lazo_dual_feedback.tex}}
+	\caption{Arquitectura de Realimentación Dual: Lazo Rápido/Reactivo (segundos/minutos) para contingencias de lote y Lazo Táctico/Progresivo (lotes/semanas) para calibración estadística EWMA y monitor de salud EDR.}
+	\label{fig:lazo_dual_feedback}
+\end{figure}
+
+\begin{enumerate}
+	\item \textbf{Lazo Rápido / Reactivo (Escala de Segundos a Minutos - Nivel de Lote):} Conecta la telemetría de campo (sensores, PLC, interfaces HMI) con la capa semántica del holón recurso. Su objetivo es detectar anomalías instantáneas, evaluar la holgura temporal remanente $\Delta_{\mathrm{slack}}$ frente al plazo comprometido $d$ y decidir autónomamente si la perturbación se absorbe localmente en la subred de paso $\mathcal{N}_S(R)$ o si se detona una replanificación de emergencia hacia el planificador global.
+	
+	\item \textbf{Lazo Táctico / Predictivo (Escala de Lotes a Semanas - Nivel de Planta y Salud de Activos):} Procesa las señales históricas integradas de energía activa, masa dosificada y tiempos reales de ciclo. Su objetivo es calibrar los parámetros nominales del modelo mediante filtros \textbf{EWMA} (\textit{Exponentially Weighted Moving Average}) y computar el \textbf{Ratio de Desviación Energética (EDR)} para desviar suavemente la carga de producción de las máquinas degradadas sin requerir paradas intempestivas.
+\end{enumerate}
+
+---
+
+\section{Lazo Rápido: Control Reactivo ante Eventos Críticos de Proceso}
+\label{sec:scada:lazo_rapido}
+
+\subsection{Tipología y Formalización de Disparadores de Interrupción}
+El lazo rápido se activa mediante tres clases formales de eventos discretos capturados por la capa de supervisión:
+
+\subsubsection{1. Fallo Crítico de Recurso (\texttt{FAIL})}
+Ocurre cuando el hardware del equipo emite una señal binaria de avería (disparo de relé térmico, atascamiento mecánico del eje, fuga hidráulica):
+\begin{equation}
+	\mathrm{State}(R, t) = \texttt{ALARM\_CRITICAL} \implies \mathrm{Disponibilidad}(R) \leftarrow \text{False}
+\end{equation}
+La transición en ejecución queda congelada y el token de lote queda retenido en el lugar $p \in P^{\text{proc}}$.
+
+\subsubsection{2. Violación de Invariantes Físico-Químicas del Proceso}
+Cada servicio $s \in \mathcal{S}$ posee un conjunto de invariantes de proceso definidas en su especificación ontológica:
+\begin{equation}
+	\mathcal{I}(s) = \left\{ \mathbf{v}(t) \in \mathbb{R}^k \;\middle|\; \underline{\mathbf{V}} \le \mathbf{v}(t) \le \overline{\mathbf{V}} \right\}
+\end{equation}
+donde $\mathbf{v}(t)$ incluye temperatura $T(t)$, presión de cámara $P(t)$ y velocidad de cizalla $\omega(t)$. Por ejemplo, en la dispersión de pinturas base agua, si $T(t) > 55^\circ\text{C}$, se produce la degradación irreversible de la resina acrílica. La detección de $\mathbf{v}(t) \notin \mathcal{I}(s)$ activa de inmediato una transición de guardia de seguridad hacia un lugar de enfriamiento o dilución de emergencia.
+
+\subsubsection{3. Rechazo en Compuerta de Control de Calidad (QA Gate)}
+Al finalizar la etapa principal de transformación (por ejemplo, tras 45 minutos de dispersión), la muestra se somete a verificación de finura en el bloque \texttt{Chequeando disp}. Si la lectura en escala Hegman es inferior a la requerida ($H_{\mathrm{med}} < H_{\min} = 7$), la compuerta lógica evalúa:
+\begin{equation}
+	\mathrm{QA}(q) = \begin{cases}
+		\texttt{ACCEPT}, & \text{si } H_{\mathrm{med}} \ge 7 \implies \text{dispara } t_{\text{descarga}} \\
+		\texttt{REJECT}, & \text{si } H_{\mathrm{med}} < 7 \implies \text{dispara } t_{\text{rework}}
+	\end{cases}
+\end{equation}
+
+\subsection{Evaluación de Holgura Dinámica y Algoritmo de Decisión}
+Ante cualquier evento de reproceso o retardo imprevisto $\delta t_{\mathrm{delay}}$, el agente recurso evalúa la \textbf{holgura dinámica} del lote frente al compromiso comercial $d$:
+
+\begin{equation}
+	\Delta_{\mathrm{slack}}(t) = d - \left( t + \tau_{\mathrm{ajuste}} + \sum_{j \in \text{etapas pendientes}} \tau_j^{\mathrm{nominal}}(R_j) \right)
+	\label{eq:slack_dinamica}
+\end{equation}
+
+\begin{theorem}[Absorción Local de Contingencias]
+	Sea una orden $\mathcal{O}$ con fecha límite $d$ y una perturbación que requiere un tiempo de ajuste $\tau_{\mathrm{ajuste}}$ en el recurso actual $R_i$. Si $\Delta_{\mathrm{slack}}(t) \ge 0$, la contingencia puede ser absorbida enteramente en la subred de paso $\mathcal{N}_S(R_i)$ disparando la rama interna de ajuste sin modificar las agendas $\Psi_{R_k}$ ($k > i$) del resto de la planta ni alterar la solución global del planificador.
+\end{theorem}
+
+\begin{proof}
+	Dado que $\Delta_{\mathrm{slack}}(t) \ge 0$, el tiempo de finalización estimado de la etapa actual $t_{\mathrm{exit}}(R_i) = t + \tau_{\mathrm{ajuste}}$ satisface:
+	\begin{equation}
+		t_{\mathrm{exit}}(R_i) + \sum_{j=i+1}^n \tau_j(R_j) \le d
+	\end{equation}
+	Por construcción del filtro de disponibilidad temporal (Sección~\ref{sec:planificacion:filtros:disponibilidad}), mientras el retardo no sobrepase el inicio reservado en $\Psi_{R_{i+1}}$, el flujo downstream permanece inalterado. En consecuencia, la perturbación queda contenida en el holón recurso $R_i$.
+\end{proof}
+
+Si, por el contrario, $\Delta_{\mathrm{slack}}(t) < 0$ o la máquina entra en fallo total (\texttt{FAIL}), se emite una señal de \textbf{Interrupción de Programación}. El planificador en horizonte deslizante libera las reservas comprometidas en $\Psi$ y re-ejecuta el algoritmo \textit{Branch-and-Bound} para encontrar una ruta alternativa $\sigma_{\text{alt}}$ que minimice la penalización por retraso total (\textit{Tardiness}).
+
+---
+
+\section{Lazo Táctico: Calibración EWMA y Monitor de Salud EDR}
+\label{sec:scada:lazo_tactico}
+
+\subsection{El Ratio de Desviación Energética (EDR)}
+\label{sec:scada:edr}
+
+En equipos industriales de proceso (mezcladores, dispersores, molinos de perlas, bombas de trasvase), el consumo de potencia eléctrica $P(t)$ es un indicador directo del esfuerzo mecánico y la degradación del activo. El sistema FÉNIX define formalmente el \textbf{Ratio de Desviación Energética} ($\mathrm{EDR}$):
+
+\begin{definition}[Ratio de Desviación Energética - EDR]
+	Para una etapa de procesamiento ejecutada en el recurso $R$ con duración real $\Delta t$, el EDR se calcula como el cociente entre la energía real consumida y la energía nominal de referencia:
+	\begin{equation}
+		\mathrm{EDR}(R) = \frac{E_{\mathrm{real}}(R)}{E_{\mathrm{nominal}}(R)} = \frac{\int_0^{\Delta t} P_R(t) \, dt}{\kappa_R \cdot \Delta t}
+		\label{eq:edr_formula}
+	\end{equation}
+	donde $\kappa_R$ es la potencia/tarifa nominal de referencia en estado óptimo.
+\end{definition}
+
+El valor de $\mathrm{EDR}(R)$ clasifica el estado del activo en tres zonas de operación:
+\begin{itemize}
+	\item \textbf{Zona Verde ($\mathrm{EDR} \le 1,10$):} Operación normal y saludable. Las variaciones se deben a pequeñas tolerancias en la viscosidad del fluido.
+	\item \textbf{Zona Amarilla ($1,10 < \mathrm{EDR} \le 1,15$):} Degradación incipiente. Indica desgaste en los dientes del disco dispersor, pérdida de esfericidad en microperlas de molienda o colmatación parcial de filtros. Se emite aviso de mantenimiento preventivo.
+	\item \textbf{Zona Roja ($\mathrm{EDR} > 1,15$):} Degradación severa. Peligro inminente de sobrecalentamiento de motor o rotura mecánica.
+\end{itemize}
+
+\subsection{Calibración Estadística de Parámetros mediante EWMA}
+Para evitar que fluctuaciones puntuales provoquen oscilaciones en las decisiones de planificación, los parámetros del modelo AB-TPPN se actualizan lote a lote mediante un filtro de media móvil ponderada exponencialmente (\textbf{EWMA}) con factor de olvido $\lambda \in [0,10,\; 0,25]$:
+
+\begin{align}
+	\bar{\kappa}_R^{(k)} &= \lambda \cdot \kappa_{\mathrm{medido}}^{(k)} + (1 - \lambda) \cdot \bar{\kappa}_R^{(k-1)} \label{eq:ewma_kappa} \\
+	\bar{\gamma}_R^{(k)} &= \lambda \cdot \gamma_{\mathrm{medido}}^{(k)} + (1 - \lambda) \cdot \bar{\gamma}_R^{(k-1)} \label{eq:ewma_gamma} \\
+	\bar{\tau}_R^{(k)} &= \lambda \cdot \tau_{\mathrm{medido}}^{(k)} + (1 - \lambda) \cdot \bar{\tau}_R^{(k-1)} \label{eq:ewma_tau}
+\end{align}
+
+\subsection{Mecanismo de Desvío Progresivo de Carga en la Programación}
+En el contexto de una PyME, detener una máquina inmediatamente ante una degradación moderada ($\mathrm{EDR} = 1,13$) causaría paradas de producción inaceptables. En lugar de ello, el sistema FÉNIX implementa un mecanismo de \textbf{desvío progresivo de tráfico} mediante la función de coste efectiva:
+
+\begin{equation}
+	\kappa_R^{\mathrm{eff}} = \mathrm{EDR}(R) \cdot \bar{\kappa}_R
+	\label{eq:costo_efectivo}
+\end{equation}
+
+Cuando el planificador evalúa el árbol de alcanzabilidad en el algoritmo \textit{Branch-and-Bound} para nuevas órdenes entrantes, el coste acumulado proyectado a través del recurso degradado aumenta automáticamente:
+\begin{equation}
+	c_{\mathrm{acc}}(\nu) = c_{\mathrm{prev}} + \Big( \kappa_R^{\mathrm{eff}} + \omega_R + \delta_R \Big) \cdot \tau_R + \phi \cdot m \cdot (1 - \bar{\gamma}_R)
+\end{equation}
+
+Como consecuencia directa:
+\begin{enumerate}
+	\item Las órdenes grandes y de alto margen son asignadas prioritariamente por el optimizador a las máquinas más eficientes y saludables ($\mathrm{EDR} \approx 1,0$).
+	\item La máquina degradada pasa a ser asignada únicamente a lotes pequeños o cuando no existen alternativas temporales viables.
+	\item Se genera una ventana libre en la agenda dinámica $\Psi_R$, permitiendo al personal de planta ejecutar el mantenimiento oportuno (cambio de disco, limpieza) sin interferir con las órdenes críticas.
+\end{enumerate}
+
+---
+
+\section{Estudio de Caso: Respuesta en Lazo Cerrado en Pinturas Alcor}
+\label{sec:scada:caso_estudio}
+
+Para validar el funcionamiento coordinado de ambos lazos, consideremos la ejecución de la orden \texttt{ORD-5000} (5.000 kg de pintura látex) asignada inicialmente a la secuencia óptima $\sigma^* = \langle \texttt{DIS-A}, \texttt{DIL-1}, \texttt{ENV-AUTO} \rangle$.
+
+\subsection{Escenario 1: Lazo Rápido ante Desviación de Finura}
+Durante la etapa de dispersión en \texttt{DIS-A}, a los $t = 45$ min, la verificación de calidad arroja una finura de $5,5$ Hegman (insuficiente, especificación $\ge 7,0$).
+\begin{enumerate}
+	\item La compuerta QA evalúa $\mathrm{QA}(q) = \texttt{REJECT}$.
+	\item Se dispara la transición hacia el lugar \texttt{Ajustando} ($\tau_{\mathrm{ajuste}} = 15$ min) con adición de 2 kg de agente humectante.
+	\item El holón evalúa la holgura dinámica mediante la Ecuación~\eqref{eq:slack_dinamica}:
+	\begin{equation}
+		\Delta_{\mathrm{slack}} = 480 - (120 + 15 + 90 + 60) = 480 - 285 = 195\ \text{min} \ge 0
+	\end{equation}
+	\item Dado que $\Delta_{\mathrm{slack}} > 0$, el lote completa su ajuste localmente y finaliza la dispersión a los $t = 135$ min. El lote pasa a \texttt{DIL-1} sin generar reprogramación en el resto de la fábrica.
+\end{enumerate}
+
+\subsection{Escenario 2: Lazo Táctico ante Desgaste de Disco en \texttt{DIS-A}}
+Tras 15 lotes continuos, los sensores de telemetría de \texttt{DIS-A} registran un consumo medio de potencia de $43\ \text{kW}$ frente al valor nominal de $37\ \text{kW}$ debido al desgaste abrasivo de los dientes del rotor:
+\begin{equation}
+	\mathrm{EDR}(\texttt{DIS-A}) = \frac{43}{37} = 1,162
+\end{equation}
+El lazo táctico actualiza la tarifa efectiva de costo de \texttt{DIS-A} a $\kappa_{\texttt{DIS-A}}^{\mathrm{eff}} = 1,162 \cdot 0,18 = 0,209\ \text{UM/min}$. 
+
+Al arribar la siguiente orden de 5.000 kg (\texttt{ORD-5001}), el algoritmo \textit{Branch-and-Bound} evalúa las alternativas:
+\begin{itemize}
+	\item Ruta con \texttt{DIS-A} degradado: Costo total = $1,052\ \text{UMR}$.
+	\item Ruta alternativa con \texttt{DIS-C} ($\mathrm{EDR} = 1,01$): Costo total = $1,015\ \text{UMR}$.
+\end{itemize}
+El planificador asigna automáticamente la orden a \texttt{DIS-C}, dejando a \texttt{DIS-A} con una ventana desocupada en $\Psi_{\texttt{DIS-A}}$, momento en el cual el equipo de mantenimiento realiza el reemplazo preventivo del impulsor en 45 minutos. Tras el cambio, el primer lote de prueba registra $\mathrm{EDR} = 0,99$, restaurando su costo nominal.
+
+---
+
+\section{Conclusiones del Capítulo}
+\label{sec:scada:conclusion}
+
+La integración de telemetría SCADA en lazo cerrado con el formalismo AB-TPPN proporciona una respuesta robusta y matemáticamente rigurosa a la variabilidad de la planta:
+\begin{enumerate}
+	\item El \textbf{Lazo Rápido} evita el colapso del planificador ante pequeñas anomalías de lote mediante la propiedad de absorción local por holgura ($\Delta_{\mathrm{slack}}$).
+	\item El \textbf{Lazo Táctico} utiliza la energía eléctrica como sensor virtual de desgaste ($\mathrm{EDR}$) y el filtro EWMA para mantener la concordancia entre los modelos formales y la condición física de los activos.
+	\item El \textbf{Desvío Progresivo de Carga} elimina las paradas abruptas y maximiza la productividad global en plantas industriales con restricciones de recursos.
+\end{enumerate}

@@ -1,0 +1,172 @@
+\chapter{Fundamentos y Modelos de Redes de Petri para Manufactura}
+\label{ap:rdp}
+
+Las Redes de Petri constituyen una de las herramientas matemáticas y gráficas más sólidas para el modelado, análisis formal, simulación y control de sistemas de eventos discretos concurrentes, asíncronos, paralelos y con recursos compartidos \parencite{Petri1962, Murata1989, Peterson1981, Silva1993}. 
+
+Este apéndice presenta una revisión sistemática de los distintos modelos de Redes de Petri relevantes para la ingeniería de manufactura, partiendo del modelo clásico de Lugar/Transición hasta culminar en el formalismo de Redes de Petri Temporizadas con Atributos de Coste (\textbf{AB-TPPN}) utilizado como motor semántico en este libro.
+
+---
+
+\section{Redes de Petri Clásicas de Lugar/Transición (P/T Nets)}
+\label{sec:ap:rdp:clasica}
+
+\subsection{Definición Formal}
+Una Red de Petri clásica de Lugar/Transición es una 5-tupla:
+
+\begin{equation}
+	\mathcal{N} = \langle P, T, F, W, M_0 \rangle
+\end{equation}
+
+donde:
+\begin{itemize}
+	\item $P = \{p_1, p_2, \ldots, p_m\}$ es un conjunto finito y no vacío de \textbf{lugares} (representados gráficamente por círculos).
+	\item $T = \{t_1, t_2, \ldots, t_n\}$ es un conjunto finito y no vacío de \textbf{transiciones} (representadas gráficamente por barras o rectángulos), con $P \cap T = \emptyset$.
+	\item $F \subseteq (P \times T) \cup (T \times P)$ es el conjunto de \textbf{arcos dirigidos} que define la relación de flujo. No pueden existir arcos directos entre lugares ni entre transiciones (grafo bipartito).
+	\item $W : F \to \mathbb{N}^+$ es la función de \textbf{peso de los arcos} (por defecto $W(f) = 1$ para todo $f \in F$).
+	\item $M_0 : P \to \mathbb{N}$ es el vector de \textbf{marcado inicial}, que asigna un número no negativo de fichas o marcas (\emph{tokens}, representados por puntos negros) a cada lugar.
+\end{itemize}
+
+El pre-conjunto y post-conjunto de un nodo $x \in P \cup T$ se denotan como:
+\begin{align}
+	\bullet x &= \{y \in P \cup T \mid (y, x) \in F\} \quad \text{(nodos de entrada a } x\text{)} \\
+	x \bullet &= \{y \in P \cup T \mid (x, y) \in F\} \quad \text{(nodos de salida de } x\text{)}
+\end{align}
+
+\subsection{Dinámica y Regla de Disparo}
+La dinámica del sistema está gobernada por el flujo de tokens a través del disparo de transiciones:
+
+\begin{enumerate}
+	\item \textbf{Habilitación:} Una transición $t \in T$ está habilitada en el marcado $M$ (denotado $M[t\rangle$) si y solo si cada lugar de entrada contiene al menos tantas fichas como el peso del arco correspondiente:
+	\begin{equation}
+		\forall p \in \bullet t : M(p) \geq W(p, t)
+	\end{equation}
+	
+	\item \textbf{Disparo:} Cuando una transición habilitada $t$ se dispara, consume $W(p, t)$ fichas de cada lugar de entrada $p \in \bullet t$ y deposita $W(t, p')$ fichas en cada lugar de salida $p' \in t \bullet$, produciendo un nuevo marcado $M'$:
+	\begin{equation}
+		M'(p) = M(p) - W(p, t) + W(t, p), \quad \forall p \in P
+	\end{equation}
+\end{enumerate}
+
+\subsection{Ecuación de Estado Matricial}
+La topología completa de la red se sintetiza en la \textbf{matriz de incidencia} $\mathbf{C} \in \mathbb{Z}^{m \times n}$, donde cada elemento $C(i, j) = W(t_j, p_i) - W(p_i, t_j)$ representa el cambio neto de tokens en el lugar $p_i$ al dispararse la transición $t_j$.
+
+Si una secuencia de disparos $\sigma = \langle t_{j_1}, t_{j_2}, \ldots \rangle$ con vector de conteo de disparos $\vec{\sigma} \in \mathbb{N}^n$ conduce del marcado $M_0$ al marcado $M_k$, la evolución satisface la \textbf{ecuación fundamental de estado}:
+\begin{equation}
+	M_k = M_0 + \mathbf{C} \cdot \vec{\sigma}
+	\label{eq:ap:ecuacion_estado}
+\end{equation}
+donde la $j$-ésima componente de $\vec{\sigma}$ indica cuántas veces se disparó la transición $t_j$.
+
+\subsection{Invariantes Estructurales: P-Invariantes y T-Invariantes}
+Las propiedades algebraicas independientes del marcado inicial se analizan formalmente mediante invariantes matriciales:
+\begin{itemize}
+	\item \textbf{P-Invariantes (Conservación de Recursos y Masa):} Vectores no nulos $\vec{y} \in \mathbb{Z}^m$ tales que:
+	\begin{equation}
+		\vec{y}^T \cdot \mathbf{C} = \mathbf{0}^T
+	\end{equation}
+	Multiplicando la ecuación de estado por $\vec{y}^T$, se demuestra que para todo marcado alcanzable $M_k \in R(M_0)$:
+	\begin{equation}
+		\vec{y}^T \cdot M_k = \vec{y}^T \cdot M_0 = \text{constante}
+	\end{equation}
+	En manufactura, los P-invariantes garantizan la \textbf{conservación estricta de recursos} (por ejemplo, una máquina o celda de manufactura no puede estar en estado libre y ocupada simultáneamente) y la \textbf{conservación física de lotes de material}.
+	
+	\item \textbf{T-Invariantes (Ciclos Operativos y Repetitividad):} Vectores no nulos $\vec{x} \in \mathbb{Z}^n$ tales que:
+	\begin{equation}
+		\mathbf{C} \cdot \vec{x} = \mathbf{0}
+	\end{equation}
+	Indican secuencias de operaciones que devuelven al sistema a su estado inicial de reposo sin acumulación indebida de material en proceso (WIP).
+\end{itemize}
+
+\section{Propiedades de Comportamiento Relevantes en Manufactura}
+\label{sec:ap:rdp:propiedades}
+
+En los sistemas de producción, el modelo de Red de Petri debe satisfacer propiedades cualitativas fundamentales para garantizar una operación segura, predecible y continua:
+\begin{itemize}
+	\item \textbf{Alcanzabilidad (\textit{Reachability}):} Un marcado $M$ es alcanzable desde $M_0$ si existe una secuencia válida de disparos $\sigma$ tal que $M_0 [\sigma\rangle M$. El conjunto de todos los marcados alcanzables se denota $R(M_0)$.
+	\item \textbf{Vivacidad (\textit{Liveness}) y Ausencia de Bloqueos (\textit{Deadlock-freeness}):} Una red es viva si, desde cualquier marcado alcanzable, siempre es posible volver a habilitar cualquier transición mediante alguna secuencia subsecuente. Esto asegura la ausencia total de bloqueos permanentes (\textit{deadlocks}) en las líneas de ensamble o celdas de mecanizado.
+	\item \textbf{Acotamiento y Seguridad (\textit{Boundedness \& Safeness}):} Un lugar $p$ es $k$-acotado si el número de marcas en $p$ nunca excede $k$ para todo $M \in R(M_0)$. Si $k=1$, la red se denomina \textbf{segura} (\textit{safe} o 1-acotada). Esta propiedad modela la capacidad finita de pulmones (\textit{buffers}) y la unicidad de asignación de recursos.
+	\item \textbf{Reversibilidad (\textit{Reversibility}):} La red es reversible si desde cualquier estado alcanzable $M \in R(M_0)$ siempre es posible retornar al marcado inicial $M_0$, garantizando la capacidad de reinicio del ciclo fabril.
+\end{itemize}
+
+\section{Workflow Nets (WF-Nets) y Propiedades de Comportamiento}
+Para representar procesos de negocio y rutas de manufactura por lotes con un inicio y fin claros, \textcite{Aalst1998} introdujo las \textbf{Workflow Nets (WF-Nets)}. Una Red de Petri $N = (P, T, F)$ es una WF-Net si:
+\begin{enumerate}
+	\item Posee un único lugar fuente $i \in P$ tal que ${}^\bullet i = \emptyset$ (Inicio del lote/orden).
+	\item Posee un único lugar sumidero $o \in P$ tal que $o^\bullet = \emptyset$ (Fin del lote/orden).
+	\item Todo nodo $x \in P \cup T$ está en una trayectoria dirigida desde $i$ hasta $o$.
+\end{enumerate}
+
+\subsection{Propiedad de Corrección (\textit{Soundness})}
+Una WF-Net satisface la propiedad de \textit{Soundness} (corrección del proceso) si y solo si:
+\begin{enumerate}
+	\item \textbf{Terminación Adecuada:} A partir del marcado inicial $M_i = [i]$, cualquier marcado alcanzable $M$ puede evolucionar hacia el marcado final $M_o = [o]$.
+	\item \textbf{Finalización Limpia:} En el momento en que se alcanza el marcado $M_o$, ningún otro lugar de la red contiene fichas residuales ($\forall p \neq o, M(p) = 0$).
+	\item \textbf{Ausencia de Tareas Muertas:} No existen transiciones muertas; para toda transición $t \in T$, existe al menos una secuencia de disparo alcanzable desde $M_i$ que habilita $t$.
+\end{enumerate}
+
+Herramientas especializadas como \textbf{WoPeD} permiten verificar formalmente el \textit{Soundness} antes de importar el archivo `.pnml` a sistemas de ejecución como FÉNIX.
+
+\section{Redes de Petri Temporizadas (Timed Petri Nets)}
+Para fines de planificación, secuenciamiento y control de operaciones, el tiempo debe incorporarse explícitamente en el formalismo. Existen dos enfoques clásicos de temporización \parencite{Ramchandani1974, Sifakis1980}:
+
+\subsection{Temporización en Transiciones (T-timed Nets)}
+En este enfoque, cada transición $t_j \in T$ tiene asociada una duración $\delta(t_j) \ge 0$. Al habilitarse, la transición inicia su disparo consumiendo los tokens inmediatamente o reservándolos durante $\delta(t_j)$ antes de depositarlos en sus lugares de salida.
+
+\subsection{Temporización en Lugares (P-timed Nets)}
+En una Red P-timed, cada lugar $p_i \in P$ tiene asociado un tiempo de retención no determinístico o determinístico $\tau(p_i) \ge 0$. Cuando una ficha entra al lugar $p_i$, permanece en estado \textit{no disponible} (o inmadura) durante un intervalo $\tau(p_i)$. Solo cuando ha transcurrido este lapso, la ficha se vuelve \textit{disponible} para habilitar las transiciones de salida $p_i^\bullet$.
+
+En este libro se adopta el modelo \textbf{P-timed} debido a su superioridad física y contable:
+\begin{itemize}
+	\item \textbf{Semántica de Ocupación Física:} Un lugar de procesamiento $p \in P^{\text{proc}}$ modela el recipiente físico (reactor, dispersor, horno) donde el lote reside durante el tiempo de ciclo $\tau(p)$.
+	\item \textbf{Base Contable para el Costeo:} Los costos de energía ($\kappa$), mano de obra ($\omega$) y depreciación de capital ($\delta$) se consumen de manera continua \textbf{mientras el recurso está ocupado}. El lugar temporizado es el contenedor natural donde se integran estas tasas de costo.
+\end{itemize}
+
+\section{Redes de Petri Coloreadas (Colored Petri Nets - CPN)}
+\label{sec:ap:rdp:coloreadas}
+En una red clásica, todos los tokens son idénticos e indistinguibles (marcas negras). En las \textbf{Redes de Petri Coloreadas} \parencite{Jensen1997}, cada ficha transporta un valor o tupla de datos llamado su \textbf{color} ($q \in \mathcal{Q}$).
+
+Esto permite:
+\begin{enumerate}
+	\item Distinguir múltiples lotes u órdenes de fabricación que comparten la misma red física sin duplicar lugares y transiciones.
+	\item Transportar variables de estado dinámicas (masa de material $m$, atributos de calidad, costo acumulado $c_{\text{acc}}$, marcas temporales).
+	\item Condicionar el disparo de transiciones mediante guardas lógicas basadas en los atributos del token (por ejemplo, comprobar si la temperatura medida satisface la invariante del proceso).
+\end{enumerate}
+
+\section{Formalismo Unificado: AB-TPPN (Activity-Based Timed Place Petri Nets)}
+\label{sec:ap:rdp:abtppn}
+
+Integrando las fortalezas de los modelos P-timed, Coloreados y de Workflow, la arquitectura FÉNIX formaliza la \textbf{Red de Petri Temporizada con Lugares con Costo (AB-TPPN)}:
+
+\begin{equation}
+	\mathcal{N}_{\text{AB-TPPN}} = \langle P, T, F, \tau, \Phi, \mathcal{Q}, M_0 \rangle
+\end{equation}
+
+donde:
+\begin{itemize}
+	\item $P = P^{\text{proc}} \cup P^{\text{wait}} \cup P^{\text{res}}$ es el conjunto particionado de lugares (procesamiento, espera y disponibilidad de recursos).
+	\item $T$ es el conjunto de transiciones de sincronización instantánea.
+	\item $\tau : P \to \mathbb{R}_{\geq 0}$ define las duraciones de permanencia ($\tau(p) = 0$ para $p \notin P^{\text{proc}}$).
+	\item $\Phi : P^{\text{proc}} \to \mathbb{R}_{\geq 0}^3$ es el vector de tasas de costo por unidad de tiempo:
+	\begin{equation}
+		\Phi(p) = \Big[ \kappa(p),\; \omega(p),\; \delta(p) \Big]^T
+	\end{equation}
+	donde $\kappa(p)$ es la tarifa energética (\$/h), $\omega(p)$ es el costo laboral directo (\$/h) y $\delta(p)$ es la tasa de amortización del equipo (\$/h).
+	\item $\mathcal{Q}$ es el dominio de color del token de producto:
+	\begin{equation}
+		q = \langle o,\; m,\; c_{\text{acc}},\; t_{\text{arr}} \rangle
+	\end{equation}
+	donde $o$ es el identificador de orden, $m$ es la masa actual de material, $c_{\text{acc}}$ es el costo económico acumulado y $t_{\text{arr}}$ es la marca temporal de arribo.
+	\item $M_0$ es el marcado inicial de la red.
+\end{itemize}
+
+\subsection{Ecuación de Acumulación Económica y Masa}
+Al completarse la residencia en un lugar de procesamiento $p \in P^{\text{proc}}$ con duración $\Delta t = \tau(p)$ en un recurso con rendimiento $\gamma = \Gamma(s, R)$, los atributos del token se actualizan mediante la transformación determinística:
+
+\begin{align}
+	c_{\text{acc}}(t_{\text{exit}}) &= c_{\text{acc}}(t_{\text{enter}}) + \Big( \kappa(p) + \omega(p) + \delta(p) \Big) \cdot \Delta t + u_{\text{mat}} \cdot m_{\text{in}} \cdot (1 - \gamma) \label{eq:ap:costo_actualizado} \\
+	m(t_{\text{exit}}) &= m_{\text{in}} \cdot \gamma \label{eq:ap:masa_actualizada} \\
+	t_{\text{exit}} &= t_{\text{arr}} + \Delta t
+\end{align}
+
+Esta formulación garantiza que la red no solo actúe como un validador de secuencia de planta, sino como el \textbf{motor de cálculo de costo real y trazabilidad física} en tiempo de ejecución.
+

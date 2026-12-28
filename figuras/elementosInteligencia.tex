@@ -1,0 +1,80 @@
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small\sffamily,
+    ovalnode/.style={
+        ellipse,
+        draw=blue!80!black,
+        fill=blue!10!white,
+        thick,
+        align=center,
+        inner sep=4pt,
+        minimum width=2.4cm,
+        minimum height=1.1cm,
+        font=\small\sffamily
+    },
+    envnode/.style={
+        ellipse,
+        draw=gray!80!black,
+        fill=gray!15!white,
+        thick,
+        align=center,
+        inner sep=4pt,
+        minimum width=3.8cm,
+        minimum height=1.1cm,
+        font=\small\bfseries\sffamily
+    },
+    line/.style={
+        draw=black!85,
+        thick,
+        ->
+    },
+    lbl/.style={
+        font=\footnotesize\sffamily,
+        align=center
+    }
+]
+
+    % Encabezado superior con llave / corchetes conceptuales
+    \node[font=\small\sffamily, align=center] (eval_top) at (-3.2, 4.4) {Evaluaci\'on de\\la situaci\'on};
+    \node[font=\small\sffamily, align=center] (plan_top) at (3.2, 4.4) {Planeaci\'on y\\ejecuci\'on};
+    \draw[thick, black!70] (-5.6, 3.8) -- (-5.6, 4.0) -- (5.6, 4.0) -- (5.6, 3.8);
+    \draw[thick, black!70] (0, 4.0) -- (0, 4.2);
+
+    % Nodos del sistema inteligente (Nivel Interno)
+    \node[ovalnode] (juicio) at (0, 3.1) {Juicio de\\valor};
+    \node[ovalnode, minimum width=2.6cm, minimum height=1.8cm] (modelo) at (0, 0.4) {Modelo\\del\\Mundo};
+    
+    \node[ovalnode, minimum width=2.8cm] (proc_med) at (-4.4, 0.4) {Procesamiento\\de\\Medidas};
+    \node[ovalnode, minimum width=2.8cm] (gen_comp) at (4.4, 0.4) {Generaci\'on\\del\\comportamiento};
+    
+    \node[ovalnode] (sensores) at (-3.2, -2.0) {Sensores};
+    \node[ovalnode] (actuadores) at (3.2, -2.0) {Actuadores};
+
+    % Línea divisoria Interno / Externo
+    \draw[thick, red!70!black] (-5.8, -2.8) -- (5.8, -2.8);
+    \node[font=\footnotesize\sffamily, fill=white, inner sep=2pt] at (0, -2.3) {Interno};
+    \node[font=\footnotesize\sffamily, fill=white, inner sep=2pt] at (0, -3.1) {Externo};
+
+    % Ambiente (Nivel Externo)
+    \node[envnode] (ambiente) at (0, -4.0) {Ambiente};
+
+    % Flujos diagonales superiores
+    \draw[line] (proc_med.north) -- (juicio.west) node[midway, above, sloped, lbl] {Percepci\'on de la\\situaci\'on};
+    \draw[line] (juicio.east) -- (gen_comp.north) node[midway, above, sloped, lbl] {Planes y evaluaciones};
+
+    % Flujos horizontales con el Modelo del Mundo
+    \draw[line] ([yshift=6pt]proc_med.east) -- ([yshift=6pt]modelo.west) node[midway, above, lbl] {Actualizaci\'on};
+    \draw[line] ([yshift=-6pt]modelo.west) -- ([yshift=-6pt]proc_med.east) node[midway, below, lbl] {Predicciones de\\entradas};
+
+    \draw[line] ([yshift=6pt]gen_comp.west) -- ([yshift=6pt]modelo.east) node[midway, above, lbl] {Planes};
+    \draw[line] ([yshift=-6pt]modelo.east) -- ([yshift=-6pt]gen_comp.west) node[midway, below, lbl] {Estado};
+
+    % Flujos con Sensores y Actuadores
+    \draw[line] (sensores.north) -- (proc_med.south) node[midway, left, lbl] {Entradas\\observadas};
+    \draw[line] (gen_comp.south) -- (actuadores.north) node[midway, right, lbl] {Acciones\\generadas};
+
+    % Flujos con el Ambiente
+    \draw[line] (ambiente.west) -- (sensores.south) node[midway, below left, lbl] {Eventos};
+    \draw[line] (actuadores.south) -- (ambiente.east) node[midway, below right, lbl] {Acciones};
+
+\end{tikzpicture}

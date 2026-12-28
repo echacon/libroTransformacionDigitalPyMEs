@@ -1,0 +1,61 @@
+% Figura: Red de Recursos Inteligentes (TikZ nativo)
+% Reemplaza a figuras/redDeRecursos1.svg / figuras/redDeRecursos1.pdf
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=latex,
+    resource/.style={
+        draw=blue!70!black,
+        top color=blue!10,
+        bottom color=blue!25,
+        rounded corners=3pt,
+        minimum width=1.8cm,
+        minimum height=1.3cm,
+        align=center,
+        font=\sffamily\bfseries\footnotesize
+    },
+    coordnode/.style={
+        draw=orange!80!black,
+        top color=orange!15,
+        bottom color=orange!30,
+        rounded corners=12pt,
+        minimum width=4.5cm,
+        minimum height=0.9cm,
+        align=center,
+        font=\sffamily\bfseries\footnotesize,
+        text=black!90
+    },
+    flowarrow/.style={
+        ->,
+        very thick,
+        green!60!black
+    },
+    syncarrow/.style={
+        <->,
+        dashed,
+        line width=0.9pt,
+        orange!80!black
+    }
+]
+
+    % ================= NODO DE COORDINACIÓN =================
+    \node[coordnode] (coord) at (2.2, 3.2) {Coordinaci\'on Distribuida / MES};
+
+    % ================= NODOS DE RECURSOS =================
+    \node[resource] (r1) at (0, 1.4) {$R_1$\\[1pt]\scriptsize\normalfont Dispersi\'on};
+    \node[resource] (r2) at (4.4, 1.4) {$R_2$\\[1pt]\scriptsize\normalfont Molienda};
+    \node[resource] (r3) at (0, -1.0) {$R_3$\\[1pt]\scriptsize\normalfont Diluci\'on};
+    \node[resource] (r4) at (4.4, -1.0) {$R_4$\\[1pt]\scriptsize\normalfont Envasado};
+
+    % ================= FLUJOS FÍSICOS DE MATERIAL =================
+    \draw[flowarrow] (r1.east) -- node[above, font=\scriptsize\sffamily, text=green!70!black] {WIP} (r2.west);
+    \draw[flowarrow] (r1.south) -- node[left, font=\scriptsize\sffamily, text=green!70!black] {WIP} (r3.north);
+    \draw[flowarrow] (r2.south) -- node[right, font=\scriptsize\sffamily, text=green!70!black] {WIP} (r4.north);
+    \draw[flowarrow] (r3.east) -- node[above, font=\scriptsize\sffamily, text=green!70!black] {PT} (r4.west);
+
+    % ================= ENLACES DE COORDINACIÓN / COMUNICACIÓN =================
+    \draw[syncarrow] (coord.south west) -- (r1.north);
+    \draw[syncarrow] (coord.south east) -- (r2.north);
+    \draw[syncarrow] (coord.south) -- (r3.north east);
+    \draw[syncarrow] (coord.south) -- (r4.north west);
+
+\end{tikzpicture}

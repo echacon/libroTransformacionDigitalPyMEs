@@ -1,0 +1,200 @@
+% Figura: Red Compuesta Resultante del Refinamiento Jerárquico DIS-DIL (TikZ nativo)
+% Reemplaza a figuras/red_compuesta_dis_dil
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    >=latex,
+    place/.style={
+        circle,
+        draw=blue!80!black,
+        fill=white,
+        thick,
+        minimum size=6.5mm,
+        inner sep=1pt,
+        font=\sffamily\bfseries\scriptsize
+    },
+    tokenplace/.style={
+        circle,
+        draw=blue!80!black,
+        fill=blue!15,
+        thick,
+        minimum size=6.5mm,
+        inner sep=1pt,
+        font=\sffamily\bfseries\scriptsize
+    },
+    interplace/.style={
+        circle,
+        draw=orange!90!black,
+        fill=orange!20,
+        line width=1.1pt,
+        minimum size=7.5mm,
+        inner sep=1pt,
+        font=\sffamily\bfseries\scriptsize
+    },
+    transition/.style={
+        rectangle,
+        draw=black!85,
+        fill=black!80,
+        thick,
+        minimum width=3mm,
+        minimum height=7mm,
+        inner sep=0pt
+    },
+    timedtrans/.style={
+        rectangle,
+        draw=blue!80!black,
+        fill=blue!30,
+        thick,
+        minimum width=3.5mm,
+        minimum height=7.5mm,
+        inner sep=0pt
+    },
+    petriarrow/.style={
+        ->,
+        line width=0.8pt,
+        black!85
+    },
+    reworkarrow/.style={
+        ->,
+        line width=0.8pt,
+        red!80!black,
+        dashed
+    },
+    lbl/.style={
+        font=\sffamily\tiny,
+        align=center
+    }
+]
+
+    % ================= ENTRADA MACRO =================
+    \node[tokenplace] (p1) at (-0.5, 0) {$p_1$};
+    \node[lbl, below=2pt of p1] {Reposo};
+
+    \node[transition] (t_ini) at (0.8, 0) {};
+    \node[lbl, above=2pt of t_ini] {$t_{\mathrm{ini}}$};
+
+    \node[place] (p2) at (2.0, 0) {$p_2$};
+    \node[lbl, below=2pt of p2] {Espera\\Disp.};
+
+    \draw[petriarrow] (p1) -- (t_ini);
+    \draw[petriarrow] (t_ini) -- (p2);
+
+    % ================= SUBRED DISPERSIÓN (DIS-A) =================
+    % t_lav -> p_d1 -> t_liq -> p_d2 -> t_sol -> p_d3 -> t_disp -> p_d4 -> t_chk -> p_d5 -> t_desc
+    \node[timedtrans] (t_lav) at (3.2, 0) {};
+    \node[lbl, above=2pt of t_lav] {$t_{\mathrm{lav}}$\\{\tiny 15m}};
+
+    \node[place] (pd1) at (4.3, 0) {$p_{d1}$};
+
+    \node[timedtrans] (t_liq) at (5.3, 0) {};
+    \node[lbl, above=2pt of t_liq] {$t_{\mathrm{liq}}$\\{\tiny 10m}};
+
+    \node[place] (pd2) at (6.4, 0) {$p_{d2}$};
+
+    \node[timedtrans] (t_sol) at (7.4, 0) {};
+    \node[lbl, above=2pt of t_sol] {$t_{\mathrm{sol}}$\\{\tiny 12m}};
+
+    \node[place] (pd3) at (8.5, 0) {$p_{d3}$};
+
+    \node[timedtrans] (t_disp) at (9.6, 0) {};
+    \node[lbl, above=2pt of t_disp] {$t_{\mathrm{disp}}$\\{\tiny 45m}};
+
+    \node[place] (pd4) at (10.7, 0) {$p_{d4}$};
+
+    \node[timedtrans] (t_chk) at (11.8, 0) {};
+    \node[lbl, above=2pt of t_chk] {$t_{\mathrm{chk}}$\\{\tiny 8m}};
+
+    \node[place] (pd5) at (12.9, 0) {$p_{d5}$};
+
+    \node[timedtrans] (t_desc) at (14.0, 0) {};
+    \node[lbl, above=2pt of t_desc] {$t_{\mathrm{desc}}$\\{\tiny 10m}};
+
+    % Rework branch: de pd5 a t_ajust y de vuelta a pd3
+    \node[timedtrans, fill=red!30, draw=red!80!black] (t_ajust) at (10.7, -1.3) {};
+    \node[lbl, below=2pt of t_ajust, text=red!80!black] {$t_{\mathrm{ajust}}$ (Rework 15m)};
+
+    \draw[petriarrow] (p2) -- (t_lav);
+    \draw[petriarrow] (t_lav) -- (pd1);
+    \draw[petriarrow] (pd1) -- (t_liq);
+    \draw[petriarrow] (t_liq) -- (pd2);
+    \draw[petriarrow] (pd2) -- (t_sol);
+    \draw[petriarrow] (t_sol) -- (pd3);
+    \draw[petriarrow] (pd3) -- (t_disp);
+    \draw[petriarrow] (t_disp) -- (pd4);
+    \draw[petriarrow] (pd4) -- (t_chk);
+    \draw[petriarrow] (t_chk) -- (pd5);
+    \draw[petriarrow] (pd5) -- node[above, font=\tiny\bfseries] {OK} (t_desc);
+
+    \draw[reworkarrow] (pd5) |- (t_ajust);
+    \draw[reworkarrow] (t_ajust) -| (pd3);
+
+    % ================= LUGAR DE INTERACCIÓN (BUFFER INTERETAPA) =================
+    \node[interplace] (p3) at (15.3, 0) {$p_3$};
+    \node[lbl, below=2pt of p3, text=orange!90!black] {\textbf{Esperando}\\\textbf{Diluci\'on}};
+
+    \draw[petriarrow, line width=1.1pt, orange!80!black] (t_desc) -- (p3);
+
+    % ================= SUBRED DILUCIÓN (DIL-1) =================
+    % t_rec -> p_l1 -> t_res -> p_l2 -> t_dil -> p_l3 -> t_lab -> p_l4 -> t_descf
+    \node[timedtrans] (t_rec) at (16.6, 0) {};
+    \node[lbl, above=2pt of t_rec] {$t_{\mathrm{rec}}$\\{\tiny 5m}};
+
+    \node[place] (pl1) at (17.7, 0) {$p_{l1}$};
+
+    \node[timedtrans] (t_res) at (18.7, 0) {};
+    \node[lbl, above=2pt of t_res] {$t_{\mathrm{res}}$\\{\tiny 10m}};
+
+    \node[place] (pl2) at (19.8, 0) {$p_{l2}$};
+
+    \node[timedtrans] (t_dil) at (20.9, 0) {};
+    \node[lbl, above=2pt of t_dil] {$t_{\mathrm{dil}}$\\{\tiny 25m}};
+
+    \node[place] (pl3) at (22.0, 0) {$p_{l3}$};
+
+    \node[timedtrans] (t_lab) at (23.1, 0) {};
+    \node[lbl, above=2pt of t_lab] {$t_{\mathrm{lab}}$\\{\tiny 10m}};
+
+    \node[place] (pl4) at (24.2, 0) {$p_{l4}$};
+
+    \node[timedtrans] (t_descf) at (25.3, 0) {};
+    \node[lbl, above=2pt of t_descf] {$t_{\mathrm{descf}}$\\{\tiny 10m}};
+
+    \draw[petriarrow, line width=1.1pt, orange!80!black] (p3) -- (t_rec);
+    \draw[petriarrow] (t_rec) -- (pl1);
+    \draw[petriarrow] (pl1) -- (t_res);
+    \draw[petriarrow] (t_res) -- (pl2);
+    \draw[petriarrow] (pl2) -- (t_dil);
+    \draw[petriarrow] (t_dil) -- (pl3);
+    \draw[petriarrow] (pl3) -- (t_lab);
+    \draw[petriarrow] (t_lab) -- (pl4);
+    \draw[petriarrow] (pl4) -- (t_descf);
+
+    % ================= SALIDA MACRO =================
+    \node[place] (p_env) at (26.5, 0) {$p_{23}$};
+    \node[lbl, below=2pt of p_env] {Espera\\Envasado};
+
+    \node[transition] (t_env) at (27.6, 0) {};
+    \node[lbl, above=2pt of t_env] {$t_{\mathrm{env}}$};
+
+    \node[place] (p_fin) at (28.7, 0) {$p_{\mathrm{fin}}$};
+    \node[lbl, below=2pt of p_fin] {Fin\\Lote};
+
+    \draw[petriarrow] (t_descf) -- (p_env);
+    \draw[petriarrow] (p_env) -- (t_env);
+    \draw[petriarrow] (t_env) -- (p_fin);
+
+    % ================= ENCUADRES JERÁRQUICOS DE REFINAMIENTO =================
+    \begin{scope}[on background layer]
+        % Marco Dispersor
+        \node[draw=blue!60!black, fill=blue!3, rounded corners=6pt, dashed, line width=0.9pt,
+              fit=(t_lav) (pd1) (t_liq) (pd2) (t_sol) (pd3) (t_disp) (pd4) (t_chk) (pd5) (t_desc) (t_ajust),
+              inner sep=0.35cm,
+              label={[blue!80!black, font=\bfseries\small]above:Refinamiento Etapa 1: Subred de Dispersi\'on (Recurso \texttt{DIS-A})}] (box_disp) {};
+
+        % Marco Diluidor
+        \node[draw=teal!70!black, fill=teal!3, rounded corners=6pt, dashed, line width=0.9pt,
+              fit=(t_rec) (pl1) (t_res) (pl2) (t_dil) (pl3) (t_lab) (pl4) (t_descf),
+              inner sep=0.35cm,
+              label={[teal!80!black, font=\bfseries\small]above:Refinamiento Etapa 2: Subred de Diluci\'on (Recurso \texttt{DIL-1})}] (box_dil) {};
+    \end{scope}
+
+\end{tikzpicture}

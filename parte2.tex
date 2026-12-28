@@ -1,0 +1,1181 @@
+\part{Sistema de Gestión de Operaciones para PyMEs}
+
+\chapter{Arquitectura Holónica para PyMEs Industriales Modernas}
+
+\label{chap:arquitectura-holonica}
+
+\section{Introducción}
+
+El uso del computador y las tecnologías digitales en los procesos industriales —tanto de manufactura como de la industria de procesos— se remonta a la década de los sesenta del siglo XX. Esta evolución ha estado íntimamente ligada a los cambios en las arquitecturas de tecnologías de información (IT) y tecnologías de operación (OT), cuya convergencia ha sido determinante para la implementación de cada generación tecnológica.
+
+Esta transformación tecnológica está ampliamente documentada para grandes corporaciones. Sin embargo, plantea desafíos particulares para las PyMEs industriales. Las arquitecturas de referencia tradicionales, diseñadas para contextos de gran escala, resultan con frecuencia inaccesibles para estas organizaciones debido a limitaciones de recursos, experticia técnica y complejidad de implementación. Este capítulo propone una arquitectura de sistemas de información específicamente diseñada para PyMEs industriales, que permite abordar su transformación digital de manera pragmática y escalable, partiendo de su realidad operativa actual.
+
+Para comprender el contexto en el que se inscribe esta propuesta, es necesario revisar primero la evolución histórica de la automatización industrial y de los sistemas de gestión empresarial, identificando los hitos tecnológicos que han marcado el camino hacia la actual convergencia IT/OT.
+
+\subsection{Hitos en la evolución de la automatización en sistemas industriales }
+
+\subsubsection{Evolución en manufactura}
+
+En manufactura, la evolución se ha desarrollado según las siguientes etapas \parencite{Johansen1995}:
+
+\begin{description}
+	\item[Mecanización (1900--1950):] Taylorización del trabajo, reemplazo progresivo de actividades humanas por máquinas, estandarización de procesos, desarrollo del control automático y primeras formas de automatización. Arquitectura OT basada en sistemas mecánicos y electromecánicos dedicados.
+	\item[Automatización puntual (1950--1970):] Introducción del control numérico (NC), computadores para control numérico (CNC), líneas de transferencia automatizadas y sistemas de planificación de recursos materiales (MRP). Aparición de las primeras arquitecturas OT digitales con procesamiento local y sistemas IT centralizados para gestión administrativa.
+	\item[Islas de automatización (1970--1980):] Aparición de nuevos modos de trabajo y tecnologías de apoyo para la concepción de productos y procesos: control numérico distribuido (DNC), sistemas de manufactura flexible (FMS), diseño y manufactura asistidos por computador (CAD/CAM), y planificación de recursos de manufactura (MRP II). Consolidación del controlador lógico programable (PLC) como herramienta fundamental de control. Arquitecturas OT propietarias con protocolos de comunicación específicos por fabricante, inicio de la separación IT/OT.
+	\item[Manufactura Integrada por Computador (1980--2010):] Integración de las islas de automatización mediante redes de comunicación y sistemas de información centralizados (CIM). Desarrollo de arquitecturas jerárquicas IT/OT con estandarización de protocolos industriales y primeros intentos de integración vertical.
+\end{description}
+
+\subsubsection{Evolución en la Industria de Procesos}
+
+En la industria de procesos, la evolución ha seguido un camino paralelo con importantes contribuciones al desarrollo tecnológico industrial:
+\begin{description}
+	\item[Control analógico (1900--1950):] Dispositivos de control que regulaban procesos mediante elementos analógicos (mecánicos, neumáticos o eléctricos) con transmisión de información en modo continuo. Arquitectura OT completamente analógica sin componentes IT.
+	\item[Control digital directo (1950--1965):] Sistemas de control basados en computadores centralizados que utilizaban modelos discretizados en el tiempo para la regulación de procesos. Primeras arquitecturas digitales con computadores mainframe dedicados al control en tiempo real.
+	\item[Control jerárquico (1965--1975):] Desarrollo de arquitecturas de control multinivel con modelos matemáticos para establecer puntos óptimos de operación en sistemas complejos. Separación clara entre niveles de control (OT) y niveles de supervisión y optimización (IT), comunicación mediante interfaces propietarias.
+	\item[Control distribuido (1975--2000):] Descentralización del control mediante sistemas DCS (Distributed Control Systems), desarrollo de técnicas de optimización local y coordinación entre subsistemas. Origen de los conceptos de sistemas en tiempo real y control híbrido. Arquitecturas OT distribuidas con buses de campo, servidores IT para gestión de planta y bases de datos en tiempo real como puente IT/OT.
+	\item[Control avanzado e inteligente (2000--presente):]Aplicación de técnicas de inteligencia artificial, sistemas expertos, control predictivo basado en modelos (MPC), y desarrollo de sistemas ciber-físicos. Estas innovaciones, surgidas de las necesidades de la industria de procesos, constituyen la base tecnológica de la transformación digital industrial. Convergencia IT/OT mediante protocolos estándar (OPC UA, MQTT), edge computing\footnote{Edge Computing (Computación en el borde) es un modelo de computación que optimiza los dispositivos de Internet y las aplicaciones web llevando la informática al lugar donde se generan los datos.}, y arquitecturas cloud/fog\footnote{Cloud computing (Computación en la nube) modelo de computación donde los recursos de cálculo y almacenamiento están ubicados en servidores centrales, alejados del sitio donde se generan los datos. Fog computing (Computación en la niebla) servidores intermedios entre los sitios donde se generan los datos usados para procesamiento local y los sitios de almacenamiento y procesamiento en la nube.} para procesamiento distribuido.
+\end{description}
+
+Ambos sectores convergen actualmente en el paradigma de Industria 4.0, caracterizado por la integración de Internet de las Cosas (IoT), Big Data, computación en la nube, inteligencia artificial y sistemas ciber-físicos.
+
+\subsection{Hitos en la evolución de la automatización en los sistemas de gestión empresarial}
+
+De forma paralela a la automatización de la producción, la gestión de los procesos de negocio ha experimentado una transformación radical, impulsada por las mismas tecnologías de la información. Esta evolución se caracteriza por un cambio de paradigma: de la gestión departamental aislada a la integración total de la cadena de valor en sistemas inteligentes y conectados.
+
+\begin{description}
+	\item[Sistemas Aislados y Silos de Información (1960--1980):]  Los primeros usos del computador en la gestión se centraron en automatizar tareas administrativas repetitivas y específicas de cada departamento. Surgieron sistemas independientes para contabilidad, nómina, control de inventarios y gestión de recursos humanos. La arquitectura IT era centralizada en mainframes, pero la información estaba fragmentada en ``silos'', lo que impedía una visión unificada de la empresa y generaba inconsistencias en los datos.
+	
+	\item[Integración Funcional con los ERP (1990--2000):] La necesidad de superar las limitaciones de los sistemas aislados llevó al desarrollo de los Sistemas de Planificación de Recursos Empresariales (ERP). Estos sistemas integraron en una sola base de datos y plataforma todos los procesos centrales de la empresa: finanzas, compras, ventas, inventario y manufactura (MRP II). Los ERP impusieron procesos de negocio estandarizados y un flujo de información unidireccional, desde la transacción operativa hasta la reportabilidad financiera. Sin embargo, su enfoque era interno y la integración con los sistemas OT del piso de producción (nivel de control y supervisión) era limitada y compleja, a menudo mediante interfaces personalizadas.
+	
+	\item[Extensión de la Cadena de Valor con SCM y CRM (2000--2010):]  La globalización y la competencia impulsaron la integración más allá de los límites de la empresa. Aparecieron sistemas especializados para gestionar la relación con los actores externos: la Gestión de la Relación con el Cliente (CRM) para el extremo downstream, y la Gestión de la Cadena de Suministro (SCM) para el extremo upstream. Esto permitió una planificación colaborativa, una gestión de demanda más precisa y una mayor orientación al cliente. La arquitectura IT evolucionó hacia modelos más distribuidos y basados en servicios web, facilitando la comunicación entre sistemas diferentes (B2B).
+\end{description}
+	
+
+\subsection{Convergencia actual y el desafío de la integración}
+
+
+Como resultado de esta evolución paralela, han surgido múltiples arquitecturas de referencia que
+reflejan la separación tradicional entre el mundo de la producción (OT) y el de la gestión (IT): PERA e
+ISA-95 como base para la automatización, y marcos como TOGAF para los sistemas de gestión.
+
+\subsubsection{Dualidad de las Arquitecturas de Referencia}
+
+Las arquitecturas de referencia en el contexto industrial han evolucionado en dos vertientes complementarias pero históricamente separadas:
+\begin{description}
+	\item[Arquitecturas centradas en el proceso de producción] Modelos como PERA, ISA-95 y RAMI 4.0 se han enfocado en estructurar la integración vertical desde el nivel de campo hasta el control de planta, formalizando el dominio OT.
+	\item[Arquitecturas centradas en los procesos del negocio] Marcos como TOGAF y Zachman han priorizado la alineación de IT con los objetivos estratégicos, modelando procesos administrativos, flujos de información corporativa y sistemas empresariales.
+\end{description}
+
+
+
+\subsubsection{El desafío específico de las PyMEs industriales}
+
+Sin embargo, para las PyMEs industriales, esta dualidad representa un desafío formidable. La implementación de marcos complejos como ISA-95 o TOGAF suele estar fuera de su alcance en términos de coste, experticia y tiempo. Surge entonces la necesidad crítica de una arquitectura de sistemas de información pragmática y accesible que, tomando los principios de estas arquitecturas de referencia, ofrezca un modelo simplificado y escalable.
+
+Dicho modelo debe estar específicamente diseñado para cerrar la brecha IT/OT desde el piso, que facilite a las PyMEs industriales comenzar su transformación digital a partir de su realidad actual. Esta realidad viene dada por un parque de máquinas heterogéneo, baja automatización en muchos casos, o procesos donde la rentabilidad para incorporar automatización es dura por los recursos limitados, y hay una urgencia por obtener valor tangible de sus datos de producción.
+
+
+\subsubsection{La convergencia IT/OT como imperativo}
+
+
+La convergencia de ambas vertientes arquitectónicas es el desafío central que aborda este capítulo. Al elevar la producción a un dominio arquitectónico formal, se sientan las bases para el modelo de empresa colaborativa, donde los flujos de materiales, información y decisiones pueden operar de manera coordinada y ágil. La integración de ambos ámbitos de la empresa requiere dos dimensiones complementarias:
+ 
+\begin{itemize}
+	\item \textbf{Integración Vertical (IT/OT):} Es la conexión bidireccional entre los sistemas de nivel de negocio (ERP, MES) y los sistemas de nivel de producción (SCADA, DCS, PLCs). La convergencia IT/OT es crucial; esta integración permite que una orden del ERP se traduzca automáticamente en instrucciones para las máquinas, y que los datos en tiempo real del piso de producción (OEE, calidad, consumo) fluyan hacia arriba para una toma de decisiones ágil y basada en datos.
+	\item \textbf{Integración Horizontal (Cadena de Valor):} Es la conexión en tiempo real con todos los socios de la cadena de suministro (proveedores, logística, clientes) mediante plataformas colaborativas en la nube. Esto permite una cadena de suministro sincronizada, transparente y ágil, capaz de responder dinámicamente a cambios en la demanda o disrupciones.
+\end{itemize} 
+
+
+\subsubsection{El proceso de planificación y programación como eje integrador}
+
+En este contexto de convergencia, el proceso de planificación y programación de la producción emerge como el elemento clave para lograr la integración efectiva. Este proceso constituye el nexo natural entre las necesidades del negocio (expresadas en términos de pedidos, demanda y rentabilidad) y las capacidades técnicas de producción (expresadas en términos de recursos, capacidades y restricciones operativas).
+
+La planificación y programación actúa como traductor bidireccional: convierte objetivos estratégicos en planes operativos ejecutables, y transforma datos operativos en información relevante para la toma de decisiones de negocio. Esta posición central lo convierte en el candidato ideal para articular una arquitectura que apoye los modelos de negocio basados en personalización masiva del producto, con lotes más pequeños y mayor variabilidad, utilizando de forma óptima los recursos de producción disponibles en las PyMEs.
+
+\subsection{Las Arquitecturas de Referencia en la Cuarta Revolución Industrial}
+
+La cuarta Revolución Industrial necesita tener una Arquitectura de Información que soporte el ecosistema de aplicaciones para los diferentes ejes. En la industria, tanto de proceso como manufactura, es esencial tener una recolección y gestión de los datos que provienen del piso de planta a través de las Tecnologías de Operaciones y que son procesados mediante las Tecnologías de Información para la gestión de los procesos de producción, nuevos procesos de negocio, nuevas técnicas de mantenimiento y nuevos modelos de negocio utilizados en I 4.0 \parencite{Corradi2022}. \cite{Yoon2016} plantea una arquitectura de buses de servicio que permita integrar toda la planta tal como se muestra en la Figura \ref{fig:manufacturinginformationbus}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figArquitectura/ManufacturingInformationBus}
+	\caption{Buses de Información en Manufactura (Tomado de \cite{Yoon2016})}
+	\label{fig:manufacturinginformationbus}
+\end{figure}
+
+Varias Arquitecturas de Referencia aparece n para estandarizar la integración de los distintos procesos bien sean del negocio, de producción o del Ciclo de Vida del Producto y que está apoyados por gobiernos o grupos de trabajo como son: Industrial Internet Reference Architecture (IIRA), Industry 4.0 Reference Architecture Model (RAMI 4.0), Stuttgart IT Architecture for Manufacturing (SITAM), Industrial Value Chain Reference Architecture (IVRA), IBM, and Lasim Smart Factory (LASFA). Estas arquitecturas van del piso de planta al nivel de funciones del negocio cubriendo tecnologías y modelado de procesos y objetos del negocio y de la producción \parencite{Li2018}.
+
+Una breve descripción de las dos mas renombradas se dan a continuación:
+
+
+\subsubsection{IIRA (Industrial Internet Reference Architecture)} Desarrollada por el Industrial Internet Consortium (IIC), esta arquitectura de referencia proporciona un lenguaje común y un enfoque basado en estándares para diseñar sistemas de Internet Industrial (IIoT). Se estructura en torno a vistas (negocio, uso, funcional, implementación) que permiten abordar la complejidad sistémica desde diferentes perspectivas. Su principio central es la convergencia entre los mundos de las Tecnologías de la Información (IT) y Operacionales (OT), facilitada por flujos de datos que van desde los activos físicos hasta la analítica empresarial. La arquitectura holónica propuesta, con su núcleo de MOM distribuido, materializa esta convergencia al orquestar la interacción entre los niveles de negocio (IT) y planta (OT) a través de entidades inteligentes y comunicantes.
+
+\subsubsection{RAMI 4.0 (Reference Architectural Model for Industrie 4.0)} Este modelo, estandarizado en la norma IEC 63278, ofrece un mapa tridimensional para ubicar y relacionar todos los componentes y aspectos de la Industria 4.0. Combina un eje de capas (desde activos físicos hasta modelos de negocio), un eje de ciclo de vida (desarrollo hasta mantenimiento) y un eje de niveles jerárquicos (desde producto hasta la interconexión de empresas). La propuesta arquitectónica de este trabajo se alinea directamente con RAMI 4.0: el modelo holónico opera principalmente en las capas de integración, comunicación e información, facilitando la creación de "Activos de Administración" (el gemelo digital del holón) que acompañan al activo físico a lo largo de su ciclo de vida. Además, la organización descentralizada de los holones refleja la transición desde los niveles jerárquicos tradicionales hacia una arquitectura más colaborativa y en red.
+
+
+En las siguientes secciones trataremos de comprender la empresa como un sistema colaborativo y como abordar la integración de la misma mediante un sistema de Gestión de Operaciones, para lo cual usaremos un conjunto de términos que han sido desarrollados, tanto en el capítulo \ref{cap:la_empresa_de_producción} relativos a las empresas industriales, como en el capítulo \ref{cap:ontologia} donde se propone una ontología para entender las relaciones entre los distintos componentes de una empresa industrial. Un ejemplo de empresa con una organización corriente dentro de las PyMEsm y con unos procesos de producción de cierto nivel de complejidad será usado para comprender como alcanzar la integración.
+
+\subsection{Glosario asociado a la ontología propuesta}
+\label{ss:glosario}
+
+ 
+\begin{longtable}{|p{2.5cm}|p{6cm}|p{4.5cm}|}
+	\caption{Glosario con los términos derivados de la ontología propuesta}
+	\label{tab:glosario} \\ \hline
+	\textbf{Término}&\textbf{Descripción} & \textbf{Relaciones} \\ \hline
+	\endfirsthead
+	\hline
+	\multicolumn{3}{|c|}{Continua de la página anterior} \\ \hline
+	\textbf{Término}&\textbf{Descripción} & \textbf{Relaciones} \\ \hline
+	\endhead
+	\multicolumn{3}{|c|}{Continúa en la página siguiente} \\ \hline
+	\endfoot \hline
+	\endlastfoot
+	\textbf{Actividad} & La realización concreta e instantánea de un \emph{Paso} definido en un \emph{Modelo de Proceso}. Es un componente atómico de un \emph{Proceso} en ejecución. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Entidad Ocurrente} (parte de).
+			\item Realiza: \emph{Paso} (del Modelo).
+			\item Es ejecutada por: \emph{Recurso}.
+			\item Consume: \emph{Insumos}.
+			\item Produce: \emph{Resultados}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	\textbf{Agente} & Un recurso con autonomía para prestar un servicio. Es una entidad (física, digital o híbrida) que puede tomar decisiones y actuar de forma independiente para cumplir sus objetivos. & \begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Recurso}.
+			\item Posee: \emph{Autonomía}.
+			\item Realiza: \emph{Servicios}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	\textbf{Artefacto} & Entidad material creada intencionalmente por un agente para cumplir una función específica. Su existencia y función están prescritas por una especificación de diseño. \emph{(Categoría IOF: Entidad Material Independiente)} &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Recurso}, \emph{Entidad Material}. 
+			\item Cumple una: \emph{Función}. 
+			\item Es prescrito por: \emph{Especificación de Diseño}. 
+		\end{itemize}
+	\end{minipage}
+	\\ \hline
+	\textbf{Autonomía} & La capacidad de un recurso para cumplir un objetivo o prestar un servicio sin intervención externa, tomando sus propias decisiones. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es una característica de: \emph{Agente}, \emph{Recurso Autónomo}
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Cantidad} & Expresa el volumen, número de piezas, masa, etc. de acuerdo al tipo de \emph{servicio} que se es obtenido mediante un \emph{proceso} &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un atributo de una \emph{Orden} o \emph{Requerimiento}. 
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Calidad} & Conjunto de características y atributos de un producto, proceso o recurso que determinan su aptitud para satisfacer las necesidades especificadas. Se mide a través de métricas como rendimiento, durabilidad, conformidad, etc. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un atributo de: \emph{Producto}.
+			\item Se verifica mediante: \emph{Proceso} de monitoreo.
+		\end{itemize} 
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Entidad Contenido de Información} & Entidad persistente, genéricamente dependiente, que especifica, prescribe o describe aspectos de una entidad ocurrente (e.g., un proceso). \emph{(Categoría IOF: Persistente Dependiente Genérica)}. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Describe/prescribe: \emph{Proceso}, \emph{Especificación de Acción}.
+			\item Es un tipo de: \emph{Persistente Dependiente}.
+			\item Ejemplo: \emph{Modelo}, \emph{Plan}, \emph{Receta}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Entidad Ocurrente (Occurrent)} & Entidad que se desarrolla y se despliega en el tiempo, existiendo solo como una totalidad a lo largo de una duración. Su existencia es temporal. (\emph{Categoría BFO de alto nivel}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Se divide en: \emph{Proceso}, \emph{Estado}.
+			\item Se opone a: \emph{Entidad Persistente}.
+			\item Es descrita por: \emph{Entidad Contenido de Información}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Entidad Persistente (Continuant)} & Entidad que existe en su totalidad en un momento dado y cuyas partes pueden cambiar a través del tiempo manteniendo su identidad. Es independiente del tiempo en su existencia. \emph{(Categoría BFO de alto nivel)} & 
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Se divide en: \emph{Persistente Independiente}, \emph{Persistente Dependiente}. 
+			\item Se opone a: \emph{Entidad Ocurrente}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Operación} & Instancia específica de un \emph{Servicio} ejecutada por un \emph{Holón Recurso} para un producto determinado. Es el bloque fundamental de la \emph{Ruta de Proceso} (o \emph{Holón de Ruta}). Puede descomponerse en \emph{Pasos} detallados. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es una instancia de: \emph{Servicio}.
+			\item Es parte de: \emph{Holón de Ruta}.
+			\item Se compone de: \emph{Pasos}.
+			\item Se realiza mediante: \emph{Proceso} (ejecutado por Holón Recurso).
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Gemelo Digital} & | Entidad Contenido de Información que corresponde a un Elemento de Manufactura Observable (OME), actualizado continuamente con datos de su contraparte física. Integra una especificación, un modelo y datos de ejecución. (\emph{Extensión IOF}) &
+	
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Entidad Contenido de Información}. 
+			\item Representa: \emph{Recurso / Proceso}.
+			\item Se alimenta de: Datos de Ejecución.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Holón} & Entidad que es simultáneamente un todo y una parte de un sistema mayor. En el contexto de sistemas de manufactura, un holón es un recurso autónomo y cooperativo que posee capacidad de decisión, puede ejecutar tareas de forma independiente y se integra con otros holones para lograr objetivos comunes. Combina autonomía local con integración global. &
+	
+	\begin{minipage}{4.4cm}
+		\begin{itemize} 
+			\item Posee: \emph{Autonomía} y capacidad de \emph{Cooperación}.
+			\item Se comunica y coordina con:  Otros \emph{Holones}.
+			\item Puede contener: \emph{Sub-holones} (jerarquía).
+			\item Implementa el concepto de: \emph{Arquitectura Holónica} para sistemas de producción.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Manufactura Orientada por Servicios (MOS)} & Un modelo de producción industrial que integra los principios de la orientación a servicios (SOA). En este enfoque, los recursos de manufactura (máquinas, sistemas, procesos) son tratados como proveedores de servicios modulares, interoperables y bajo demanda. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Utiliza: \emph{Servicio}, \emph{RPSM}.
+			\item Orquesta: \emph{Servicios de Núcleo} y \emph{Servicios de Soporte}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Modelo del Proceso} & Entidad Contenido de Información que describe formalmente la \textbf{Dinámica} (comportamiento, reglas, transiciones) y los requerimientos (roles, insumos) de un \textbf{Proceso}. Es el resultado de la etapa de diseño. (\emph{Categoría IOF: Persistente Dependiente Genérica}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Describe: \emph{Proceso}. 
+			\item Es utilizado para: \emph{Planificación}. 
+			\item Se implementa en: \emph{Supervisor de Control}.
+			\item Contiene: \emph{Pasos}.  % ← AÑADIR ESTA LÍNEA
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Modelo del Producto} & Un tipo especializado de \emph{Modelo de Proceso} que especifica el método para obtener un \textbf{Producto} específico. Define la secuencia de \emph{Servicios de Manufactura} (etapas) requeridos, sus parámetros, insumos y el producto resultante. (\emph{Subclase de Modelo de Proceso}) &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Modelo de Proceso}.
+			\item Define la obtención de: \emph{Producto}.
+			\item Contiene: \emph{Etapas} (secuencia de servicios).
+			\item Especializa: \emph{Paso} en \emph{Etapa}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Orden de Producción} & Una entidad ocurrente que forma parte del `Plan de Ejecución`. Autoriza la fabricación de una cantidad específica de un producto. Contiene al menos una `Orden de Trabajo` y especifica los recursos, insumos y fechas para la producción. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es parte de: \emph{Plan de Ejecución}
+			\item Contiene una o más: \emph{Orden de Trabajo}
+			\item Inicia la: \emph{Ejecución} de un \emph{Proceso}.
+		\end{itemize}
+	\end{minipage}
+	\\ \hline
+	
+	\textbf{Orden de Trabajo} & Especifica las actividades detalladas de transformación a realizar en cada paso de un \emph{Proceso}. Es la unidad mínima de trabajo asignada a un recurso para su ejecución. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es parte de: \emph{Orden de Producción}
+			\item Detalla un: \emph{Etapa} a ser ejecutada por un \emph{Recurso}
+		\end{itemize}
+	\end{minipage}
+	\\ \hline
+	
+	
+	\textbf{Orquestador} & Entidad (generalmente un sistema software como un MOM/MES) que organiza, sincroniza y asigna los \emph{Servicios} (tanto de núcleo como de soporte) necesarios para obtener un producto, basándose en la disponibilidad, coste y capacidad.&
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Orquesta/Coordina: \emph{Servicios}
+			\item Es un tipo de: \emph{Agente} o \emph{Sistema}
+		\end{itemize}
+	\end{minipage}\\ \hline
+	
+	\textbf{Paso} & Componente estructural de un \emph{Modelo de Proceso} que especifica una unidad de trabajo discreta. Define los requisitos, condiciones y resultados esperados para una \emph{Actividad}. El comportamiento dentro del paso puede ser descrito  por un Sistema Dinámico Híbrido.&
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un componente de: \emph{Modelo de Proceso}
+			\item Se realiza mediante: \emph{Actividad} 
+			\item Puede requerir: \emph{Servicio de Núcleo}
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Plan de Ejecución} & El resultado del proceso de \emph{Planificación}. Es una entidad ocurrente y dinámica que describe el conjunto de tareas a ser realizadas de acuerdo al \emph{Modelo del Producto} y \emph{Modelo del Procesos}, asignando recursos y tiempos. Se transforma en \emph{Órdenes de Producción}.&
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Resultado de: \emph{Planificación}
+			\item Contiene: \emph{Orden de Producción} 
+		\end{itemize}
+	\end{minipage}
+	\\ \hline
+	
+	
+	\textbf{Planificación} & Proceso de negocio utilizado para construir un \emph{Plan de Ejecución}. Toma como entrada una solicitud de producción y genera una \emph{Orden de Producción} o la rechaza &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Genera, Actualiza: \emph{Plan de Ejecución} . 
+			\item Utiliza como entradas: \emph{Modelo del Producto} y \emph{Modelo del Proceso}. 
+		\end{itemize}
+	\end{minipage} \\ \hline 
+	
+	\textbf{Proceso} & Una entidad ocurrente que se desarrolla en el tiempo, consistente en una secuencia de \emph{Actividades} diseñadas para lograr un objetivo específico, transformando entradas en salidas. (\emph{Categoría BFO/IOF: Ocurrente}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Entidad Ocurrente}.
+			\item Utiliza: \emph{Recurso}.
+			\item Genera: \emph{Producto} o \emph{Resultado Intermedio}.
+			\item Es descrito por: \emph{Modelo de Proceso}.
+			\item Se compone de: \emph{Actividades} o \emph{Sub-procesos}.  % ← Añadido
+			\item Puede ser parte de: \emph{Proceso} mayor.  % ← Añadido
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Producto} & Entidad (material o inmaterial) que es el resultado específico y diferenciado de un \textbf{Proceso} organizacional, creado para satisfacer una necesidad y generar valor. Tiene un ciclo de vida. (\emph{Concepto del dominio}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Se obtiene mediante: \emph{Proceso de Producción}. 
+			\item Se define por: \emph{Modelo del Producto}.
+			\item Se instancia en: \emph{Lote}, \emph{Instancia de Producto}. 
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Recurso} & Actores, agentes, equipos, localidades o cualquier entidad necesaria para ejecutar un \emph{Proceso}. Poseen capacidades y conocimiento para cumplir un \emph{Rol} específico. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es utilizado por: \emph{Proceso}. 
+			\item Provee: \emph{Servicio}.
+			\item Desempeña un: \emph{Rol}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Recurso Proveedor de Servicios de Manufactura (RPSM)} & En un ecosistema MOS, es una entidad (física, digital o híbrida) que, mediante un proceso específico, ofrece una o más capacidades de manufactura estandarizadas (\emph{Servicios}) requeridas en las etapas de fabricación de un producto. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Recurso}. 
+			\item Provee: \emph{Servicios de Núcleo}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Rol} & La función específica que un \emph{Recurso} cumple dentro de un \emph{Proceso}. Define las responsabilidades y capacidades esperadas. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es desempeñado por: \emph{Recurso}. 
+			\item Es requerido por: \emph{Proceso}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Servicio de Manufactura} & Una función estandarizada y modular ofrecida por un \emph{Recurso} que puede ser descubierta, compuesta y orquestada. Actúa como una interfaz que desacopla la capacidad del recurso que la ejecuta. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es provisto por: \emph{Recurso} (especialmente \emph{RPSM}). 
+			\item Se clasifica en: \emph{Servicio de Núcleo} y \emph{Servicio de Soporte}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Servicio de Núcleo} & Capacidad estandarizada y desacoplada que un \textbf{Recurso Autónomo} puede proveer para transformar, transportar, analizar o gestionar elementos dentro de un flujo de producción. Es el nexo entre Producto, Proceso y Recurso. (\emph{Concepto central de la ontología propuesta}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Son un tipo de: \emph{Servicio de Manufactura}.
+			\item Es provisto por: \emph{Recurso Autónomo}. 
+			\item Es requerido por: \emph{Etapa} (del Modelo de Producto).
+			\item Se implementa como: \emph{Proceso}.  % ← AÑADIR ESTA LÍNEA
+			\item Materializa: \emph{Función} o \emph{Rol}. 
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Servicio de Soporte} & Servicios que habilitan, optimizan o gestionan los \emph{Servicios de Núcleo} (ej. planificación, mantenimiento, logística, inventario). &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Son un tipo de: \emph{Servicio de Manufactura}.
+			\item Apoyan a: \emph{Servicio de Núcleo}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Unidad Autónoma} & Entidad con capacidad para realizar una tarea sin intervención externa. La unidad autónoma posee recursos propios que administra para lograr un objetivo, posee el conocimiento para determinar los distintos servicios que puede ejecutar. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Holón Recurso}. 
+			\item Provee: \emph{Servicios de Manufactura} o de \emph{Soporte a la Manufactura}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Unidad Holónica de Producción (UHP)} &  Entidad física que de manera autónoma negocia la ejecución de una orden de producción o de trabajo y la ejecuta. La Unidad Holónica de Producción, como \emph{Unidad Autónoma}, conoce sus procesos, y tiene el conocimiento para prestar los servicios a partir del modelo del servicio a prestar utilizando sus propios recursos. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{RPSM} \emph{Holón Recurso}. 
+			\item Provee: \emph{Servicios de Manufactura} (Servicios de Núcleo).
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+\end{longtable} 
+\section{Entendiendo la empresa como un sistema colaborativo}
+
+Para diseñar una arquitectura de sistemas de información que soporte efectivamente la planificación y programación de la producción, es necesario primero comprender la empresa industrial como un sistema integrado de flujos y procesos interrelacionados.
+
+
+Una empresa industrial puede concebirse como un sistema compuesto por distintos flujos interrelacionados, tal y como se ilustra en la Figura \ref{fig:flujosenlaempresa}. Dichos flujos pueden clasificarse en tres categorías principales:
+\begin{itemize}
+	\item \textbf{Flujos de conocimiento e información} sobre los productos, que sustentan la toma de decisiones dentro de la organización.
+	\item \textbf{Flujos de dinero}, que garantizan la adquisición y mantenimiento de los recursos, así como la compra de materia prima
+	\item \textbf{Flujos de materiales, energía y productos}, que siguen una ruta de transformación desde los proveedores hasta los consumidores.
+	\end{itemize}
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figArquitectura/flujosEnLaEmpresa}
+	\caption{Flujos de conocimiento, materiales y dinero externo asociado a la cadena de valor}
+	\label{fig:flujosenlaempresa}
+\end{figure}
+
+Para que estos flujos operen de manera eficiente, es necesario implementar mecanismos de coordinación y control que aseguren el comportamiento deseado del sistema. Estos mecanismos generan flujos adicionales de información y control internamente, y facilitan la comunicación con proveedores y consumidores, con el fin de armonizar las diversas actividades que gestionan los flujos antes mencionados.
+
+Generalmente las PyMEs industriales están organizada en unidades que cumplen funciones específicas dentro de un grupo de funciones claves que son los procesos del negocio  (Ver sección \ref{sec:vision_general} del Capítulo \ref{cap:la_empresa_de_producción}). La organización de las PyMEs, por lo general de reducido tamaño, hace que una unidad tenga varias funciones y participar en diferentes procesos del negocio. 
+
+Los procesos del negocio o funciones clave son:
+
+\begin{enumerate}
+	\item Función de Gestión Estratégica y Financiera
+	\begin{itemize}
+		\item Definir la estrategia del negocio.
+		\item Gestionar las finanzas, contabilidad y tesorería.
+		\item Administrar los recursos humanos.
+		\item Controlar la rentabilidad.
+	\end{itemize}
+	\item Función de Interfaz con el Cliente (Customer Interface)
+	\begin{itemize}
+		\item Marketing y generación de demanda.
+		\item Proceso de venta (desde la cotización hasta el pedido).
+		\item Servicio post-venta y gestión de relaciones con clientes (CRM).
+	\end{itemize}
+	\item Función de Desarrollo y Diseño
+	\begin{itemize}
+		\item Investigación y desarrollo de nuevos productos.
+		\item Ingeniería de producto (creación de planos, especificaciones).
+		\item Ingeniería de proceso (definición de cómo se va a fabricar).
+	\end{itemize}
+	\item Función de Cadena de Suministro (Supply Chain)
+	\begin{itemize}
+		\item Planificación de la demanda.
+		\item Gestión de compras y aprovisionamiento.
+		\item Selección y evaluación de proveedores.
+		\item Gestión de inventarios de materia prima.
+	\end{itemize}
+	\item Función de Operaciones de Manufactura (Manufacturing Operations)
+	\begin{itemize}
+		\item Planificación y programación detallada de la producción.
+		\item Ejecución de la producción (transformar materia prima en producto).
+		\item Control de Calidad en proceso y de producto final.
+		\item Gestión de los recursos de producción (máquinas, personal de planta).
+		\item Mantenimiento de equipos.
+		\item Gestión de inventario en planta (WIP - Work In Progress).
+	\end{itemize}
+	\item Función de Logística de Salida
+	\begin{itemize}
+		\item Almacenamiento de producto terminado.
+		\item Preparación de pedidos (picking y packing).
+		\item Transporte y distribución al cliente.
+	\end{itemize}
+\end{enumerate}
+
+La forma en que estas funciones clave interactúan entre sí no es única ni arbitraria, sino que está determinada por el modelo de negocio que adopta la empresa. Este modelo define la secuencia y naturaleza de las coordinaciones necesarias entre las distintas unidades organizacionales.
+
+
+Las interacciones entre unidades para coordinar los distintos procesos siguen unas reglas que dependen del Modelo del Negocio que tiene la empresa. En el caso de las empresas industriales, tal como se ha mencionado en los Capítulos 1 y 2 secciones \ref{sec:jerar-colab} y \ref{sec:propuesta-ontologia} respectivamente, tres modelos son los principales: 
+
+\begin{enumerate}
+	\item \emph{producir para inventario},
+	\item \emph{producir para la orden} y,
+	\item \emph{diseñar para una orden}. 
+\end{enumerate}
+
+Cada modelo presenta interacciones de una manera distinta lo que hace procesos del negocio diferentes, aunque ciertos pasos del proceso permanezcan en los distintos modelos.
+
+Para ilustrar cómo los modelos de negocio determinan las interacciones entre funciones, consideremos la empresa \textbf{Pinturas Alcor}\footnote{Empresa ficticia, que será utilizada a lo largo del texto como ejemplo.}, orientada a la fabricación de pinturas. Esta empresa resulta particularmente 
+ilustrativa porque opera bajo los tres modelos de negocio simultáneamente, lo que nos permitirá observar cómo cada modelo genera patrones de coordinación distintivos. El organigrama de la empresa se muestra en la Figura \ref{fig:organigramaemp}.
+ 
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figArquitectura/organigramaEmp}
+	\caption{Organigrama para una PyME}
+	\label{fig:organigramaemp}
+\end{figure}
+
+
+Estas unidades colaboran entre sí para alcanzar los objetivos de la empresa, y pueden organizarse de distintas maneras: jerárquicas, heterárquicas u holárquicas, mientras que la coordinación entre ellas puede ser jerárquica o colaborativa. Cada unidad, al operar de manera autónoma, constituye un sistema en sí misma, y la colaboración entre ellas conforma un Sistema de Sistemas (SdS), definido como un conjunto de sistemas constituyentes independientes que actúan de manera conjunta hacia un objetivo común, generando sinergia entre ellos \parencite{Nielsen2015}. 
+
+Aplicando esta definición, una empresa industrial puede considerarse un SdS, conformado por departamentos autónomos que trabajan de manera colaborativa para diseñar, producir y comercializar productos, con el fin de satisfacer una demanda de mercado de forma sostenible.
+
+Este SdS se organiza internamente según un modelo de negocio para atender una demanda cambiante. Dicha demanda se aborda mediante la adaptación de los productos a los gustos del consumidor, generando variantes (personalización masiva) que cubran distintos segmentos del mercado. En este contexto, las empresas han evolucionado desde la producción masiva de un único producto en una ruta fija, hacia la fabricación de múltiples productos con rutas de producción diversas.
+    
+Si el modelo del negocio de la empresa es \emph{Producir para Inventario} el flujo correspondiente es: 
+\begin{enumerate}
+	\item \emph{Estudio de mercado} (Gerencia de Mercadeo y Ventas) $\mapsto$ \textbf{Idea de producto} $\mapsto$ \emph{Diseño del producto} (Gerencia Técnica)  $\mapsto$ \textbf{Modelo del Producto (Procedimiento -- Fórmula)}.
+	\item \emph{Estimación de la demanda} (Gerencia de Mercadeo y Ventas) $\mapsto$ \textbf{Demanda esperada}
+	\item  \textbf{Demanda esperada} + \textbf{Modelo del Producto (Fórmula)} $\mapsto$ \emph{Planificación de compras} (Cadena de Suministros y Logística) $\mapsto$ \textbf{Plan de Compras}
+	\item \textbf{Demanda esperada} + \textbf{Plan de Compras} $\mapsto$ \emph{Programación de la producción} (Operaciones y Producción)  $\mapsto$ \textbf{Programa de Producción}
+	\item \textbf{Programa de Producción} + \textbf{Modelo del Producto (Procedimiento -- Fórmula)} $\mapsto$ \emph{Producción} (Operaciones y Producción)  $\mapsto$ \textbf{Lotes de Producto} $\mapsto$ \emph{Almacenamiento} (Cadena de Suministros y Logística).
+	\item \emph{Ventas} (Gerencia de Mercadeo y Ventas) $\mapsto$ \textbf{Orden de Entrega} $\mapsto$ \emph{Búsqueda y Empaque}   $\mapsto$ \textbf{Producto al cliente}.
+\end{enumerate}
+
+Como se observa, en este modelo el producto recorre todas las etapas mostradas en la Figura \ref{fig:flujosenlaempresa}: desde su concepción inicial hasta el almacenamiento como producto terminado, donde aguarda la orden de venta que activará su distribución al cliente.
+
+En contraste, cuando el modelo de negocio es \emph{Producir para la Orden}, la complejidad de las interacciones se multiplica exponencialmente. Como se observa en la Figura \ref{fig:solicitudproduccion}, cada pedido personalizado desencadena una cascada de coordinaciones entre múltiples unidades: verificación de disponibilidad de materiales, evaluación de capacidad de producción, priorización de órdenes, asignación de recursos, seguimiento en tiempo real y ajustes dinámicos ante imprevistos.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.90\linewidth]{figArquitectura/solicitudProduccion}
+	\caption{Flujo de procesos para un modelo de negocio Producir para la Orden}
+	\label{fig:solicitudproduccion}
+\end{figure}
+
+Para ilustrar cómo estos tres modelos de negocio coexisten en una misma organización y se integran con procesos técnicos complejos, analizaremos en detalle el caso de la empresa industrial \textbf{Pinturas Alcor}, fabricante de pinturas que opera bajo los tres modelos simultáneamente: produce líneas estándar para inventario, atiende pedidos personalizados bajo orden, y ocasionalmente desarrolla formulaciones específicas para clientes industriales.
+
+La terminología aquí utilizada se basa en la ontología propuesta en el capítulo 2 sección \ref{sec:propuesta-ontologia}:
+Proceso -- Producto -- Recurso, recurso autónomo, 
+
+\subsection{Integración de los procesos del negocio con los procesos de producción en la Empresa Pinturas Alcor}
+\label{ss:ejemplo}
+
+La empresa fabrica pinturas a base de agua y pinturas a base de esmalte, con procesos de producción orientados a responder tanto a las necesidades del mercado masivo como a pedidos especiales de lotes pequeños.
+
+Para comprender la complejidad del problema de planificación en Productora XXX, es necesario describir primero su \textbf{cadena de valor} de fabricación. Esta cadena comprende tres \textbf{actividades} principales —Dispersión, Molienda y Dilución— que pueden combinarse en diferentes \textbf{procesos} alternativos según las características del \textbf{producto} y las especificaciones de calidad requeridas. Cada \textbf{proceso} representa un sistema dinámico discreto que determina qué \textbf{actividades} se ejecutarán y en qué secuencia. La asignación de estos \textbf{procesos} a \textbf{recursos} específicos en \textbf{tiempos} determinados da origen al \textbf{flujo de trabajo}, que resulta del proceso de programación de la producción (Scheduling).
+
+\subsubsection{Breve descripción del proceso de fabricación de pinturas}
+
+La pintura suele elaborarse a partir de una combinación de materias primas, como disolventes, pigmentos, aglutinantes y aditivos. Estas materias primas se seleccionan cuidadosamente y se combinan en proporciones precisas para crear las propiedades y características deseadas en la pintura final. El \textbf{modelo del proceso} de producción no es único, sino que depende del tipo de pintura y las especificaciones de calidad requeridas.
+
+Los tipos de pintura se pueden agrupar en:
+\begin{itemize}
+	\item Pinturas de Base de Agua (o al agua):
+	\begin{itemize}
+		\item Vinílicas: Para interiores, económicas, buena cubrimiento.
+		\item Latex/Acrílicas: Más elásticas y resistentes, para interiores y exteriores.
+		\item Esmaltes al agua: Para puertas, ventanas y metales, con mayor dureza.
+	\end{itemize}
+	
+	\item Pinturas Industriales/Solventes (Base Solvente):
+	\begin{itemize}
+		\item Esmaltes sintéticos (alquídicas): Para metales y madera, de secado más lento y gran durabilidad.
+		\item Poliuretanos, Epoxis: De alto rendimiento para suelos industriales, automoción, ambientes corrosivos.
+	\end{itemize}
+	
+	\item Pinturas en Polvo
+\end{itemize}
+
+Estos diferentes tipos de pintura, gestionados por la Gerencia Técnica y ejecutados por Operaciones y Producción (ver Figura \ref{fig:organigramaemp}), requieren \textbf{modelos del proceso} específicos que describimos a continuación mediante sus \textbf{actividades} constituyentes.
+
+\subsection{Actividades principales en la fabricación de pinturas}
+
+La \textbf{cadena de valor} de fabricación de pinturas se estructura en torno a tres \textbf{actividades} fundamentales que transforman las materias primas en productos terminados. Cada \textbf{actividad} es realizada por \textbf{recursos} especializados siguiendo \textbf{procedimientos} específicos. Estas \textbf{actividades} se combinan en diferentes secuencias para formar los \textbf{procesos} de producción alternativos, cuya duración total determina el \textbf{tiempo} de fabricación del \textbf{producto}.
+
+\subsubsection{Actividad de Dispersión (Dispersion)}
+
+Esta es la primera \textbf{actividad} crítica en la mayoría de los \textbf{procesos} de fabricación, donde los pigmentos (sólidos que dan color y opacidad) y otros aditivos en polvo se mezclan y se distribuyen uniformemente en un vehículo líquido (resina, solventes, agua). El objetivo es romper los aglomerados de partículas sólidas y humedecerlas completamente con el líquido, asegurando que cada partícula esté rodeada por la resina. Una buena dispersión es fundamental para el color, el brillo y la estabilidad de la pintura.
+
+\vspace{2mm}
+
+\noindent
+\textbf{Fases de la actividad:}
+
+\begin{description}
+	\item[Humectación (Wetting):] El aire y la humedad atrapados en la superficie de las partículas de pigmento son reemplazados por el vehículo líquido (resina y solventes). Se utilizan agentes humectantes para reducir la tensión superficial y facilitar este contacto.
+	\item[Separación mecánica:] Mediante energía mecánica de alto cizallamiento, los aglomerados de pigmentos se rompen en partículas individuales más pequeñas. Esta fase determina la intensidad del color y la finura de la pintura.
+	\item[Estabilización:] Una vez separadas, las partículas tienden a juntarse de nuevo (floculación). Los dispersantes actúan aquí creando fuerzas de repulsión (electrostáticas o estéricas) que mantienen las partículas separadas permanentemente.
+\end{description}
+
+\vspace{2mm}
+
+\noindent
+\textbf{Recursos utilizados:}
+
+Para lograr la energía necesaria, esta \textbf{actividad} requiere \textbf{recursos} especializados:
+
+\begin{description}
+	\item[Dispersores de alta velocidad (Dissolvers):] Utilizan un disco con dientes de sierra (como el disco Cowles) que gira a altas revoluciones, creando un flujo laminar en forma de ``donut'' que maximiza el cizallamiento.
+	\item[Molinos de microelementos:] Equipos como los de perlas o cestas se usan cuando se requiere una finura extrema que el dispersor solo no puede alcanzar.
+	\item[Sistemas de vacío:] Algunos equipos operan al vacío para evitar la incorporación de aire, lo que mejora la humectación y reduce el uso de antiespumantes.
+\end{description}
+
+\vspace{2mm}
+
+\noindent
+\textbf{Importancia técnica:}
+
+Una dispersión correcta es crítica para garantizar:
+\begin{itemize}
+	\item Poder de cubrimiento y brillo: Partículas mejor distribuidas reflejan mejor la luz.
+	\item Estabilidad en el almacenamiento: Evita que los pigmentos se sedimenten en el fondo del envase.
+	\item Consistencia del color: Asegura que cada lote tenga exactamente el mismo tono e intensidad.
+\end{itemize}
+
+\subsubsection{Actividad de Molienda (Milling/Grinding)}
+
+Inmediatamente después o durante la dispersión, la molienda se encarga de reducir el tamaño de las partículas de los pigmentos y distribuirlos de manera aún más fina y homogénea en la mezcla. Esta \textbf{actividad} utiliza \textbf{recursos} especializados como molinos de bolas, molinos de arena o molinos de perlas para aplicar energía mecánica que rompe los aglomerados restantes y asegura una finura de partícula adecuada. El \textbf{tiempo} de molienda y la energía aplicada son parámetros críticos del \textbf{procedimiento}.
+
+Esta \textbf{actividad} es crucial para lograr la máxima intensidad de color, poder cubriente, estabilidad y una aplicación suave de la pintura sin grumos.
+
+\vspace{2mm}
+
+\noindent
+\textbf{Fases de la actividad:}
+
+\begin{description}
+	\item[Aplastamiento y Atrición:] Las partículas de pigmento son sometidas a fuerzas de compresión y frotamiento entre los elementos moledores (perlas o bolas). Esto reduce el tamaño de los granos a nivel micrométrico.
+	\item[Desaglomeración final:] Se busca alcanzar el tamaño primario del pigmento para maximizar su área superficial.
+	\item[Estabilización mecánica:] Durante el choque, los aditivos dispersantes deben actuar de inmediato para cubrir las nuevas superficies creadas y evitar que se vuelvan a unir por fuerzas de Van der Waals.
+\end{description}
+
+\vspace{2mm}
+
+\noindent
+\textbf{Recursos utilizados:}
+
+\begin{description}
+	\item[Molinos de Perlas (Media Mills):] Son los más comunes. Un eje con discos gira dentro de una cámara llena de microesferas (de cerámica, vidrio o zirconio) que impactan el pigmento.
+	\item[Molinos de Cesta (Basket Mills):] El medio de molienda está contenido en una cesta sumergible que baja a la tina de mezcla, permitiendo dispersar y moler en un solo paso.
+	\item[Molinos de Tres Rodillos:] Utilizados para pastas de alta viscosidad (como tintas o masillas), donde el material pasa por rodillos con diferentes velocidades.
+\end{description}
+
+\vspace{2mm}
+
+\noindent
+\textbf{Importancia técnica:}
+\begin{itemize}
+	\item Desarrollo del color: Un pigmento bien molido rinde más y da tonos más vivos.
+	\item Transparencia o Cubrimiento: En barnices, la molienda extrema garantiza transparencia; en pinturas, garantiza que no queden ``puntos'' o rayas al aplicar.
+\end{itemize}
+
+\subsubsection{Actividad de Dilución (Let-down/Dilution)}
+
+Una vez que los pigmentos han sido dispersados y molidos a la finura deseada, la pasta concentrada resultante se diluye. En esta \textbf{actividad} final se añaden los componentes restantes de la fórmula de la pintura, como el resto de la resina, solventes adicionales (o agua, en el caso de pinturas base agua), y otros aditivos (modificadores de reología, conservantes, antiespumantes, etc.). El objetivo es ajustar la viscosidad, el contenido de sólidos, el brillo y otras propiedades finales del \textbf{producto} para que cumpla con las especificaciones y sea fácil de aplicar.
+
+\vspace{2mm}
+
+\noindent
+\textbf{Fases de la actividad:}
+
+\begin{description}
+	\item[Incorporación del vehículo:] Se añade el resto de la resina (ligante) y los solventes o agua necesarios para alcanzar el volumen total de la fórmula.
+	\item[Ajuste de viscosidad:] Se añaden espesantes o solventes hasta que la pintura tenga la consistencia exacta para su aplicación (brocha, rodillo o spray).
+	\item[Aditivación final:] Se incorporan los componentes más sensibles que podrían dañarse en el molino, como biocidas, antiespumantes, secantes y agentes nivelantes.
+\end{description}
+
+\vspace{2mm}
+
+\noindent
+\textbf{Recursos utilizados:}
+
+\begin{description}
+	\item[Mezcladores de baja velocidad:] No se requiere cizallamiento alto, solo un flujo constante (paletas tipo ancla o hélice) para homogeneizar grandes volúmenes.
+	\item[Tanques de completado:] Recipientes de gran capacidad con agitación lenta para evitar la incorporación de burbujas de aire.
+	\item[Sistemas de filtración:] Antes del envasado, la mezcla pasa por filtros de bolsa o malla para eliminar cualquier resto de ``piel'' de resina o partícula extraña.
+\end{description}
+
+\vspace{2mm}
+
+\noindent
+\textbf{Importancia técnica:}
+
+\begin{description}
+	\item[Control de calidad final:] En esta etapa se realizan los ajustes de color (tonometría) y brillo.
+	\item[Estabilidad química:] Se asegura que el pH (en pinturas base agua) y la compatibilidad entre todos los ingredientes sea la correcta para que la pintura dure años en el envase.
+\end{description}
+
+Mientras que la Dispersión y Molienda se enfocan en la física del pigmento (separar partículas), la Dilución se enfoca en la química de la fórmula (equilibrar la mezcla final).
+
+\subsection{Procesos Alternativos en la Cadena de Valor}
+
+Las \textbf{actividades} de fabricación (Dispersión, Molienda y Dilución) no siguen una secuencia única porque el \textbf{proceso} se adapta a la naturaleza de los pigmento, la viscosidad deseada y los estándares de calidad del \textbf{producto} final. Cada \textbf{proceso} alternativo representa un sistema dinámico discreto con \textbf{actividades} que pueden contener internamente comportamientos continuos (como el control de temperatura durante la molienda o la regulación de viscosidad durante la dilución).
+
+El \textbf{modelo del proceso} describe el comportamiento esperado: qué \textbf{actividades} se ejecutarán, en qué orden, bajo qué condiciones y con qué duración. Posteriormente, la programación de la producción asignará estos \textbf{procesos} a \textbf{recursos} específicos en \textbf{tiempos} determinados, generando el \textbf{flujo de trabajo} real.
+
+A continuación se explica la razón de cada configuración de \textbf{proceso}:
+
+\begin{enumerate}
+	\item \textbf{Proceso DIS-DIL (Dispersión - Dilución)} \\
+	Se utiliza cuando el pigmento es fácil de dispersar o no requiere una finura extrema.\\
+	\textbf{Razón:} Pigmentos como el dióxido de titanio (blanco) en pinturas arquitectónicas suelen alcanzar el tamaño de partícula adecuado solo con un dispersor de alta velocidad (disco Cowles). Si la energía del dispersor basta para romper los aglomerados, se pasa directamente a la dilución para ajustar la viscosidad final. Este \textbf{proceso} minimiza el \textbf{tiempo} total de fabricación y el consumo de energía.
+	
+	\item \textbf{Proceso DIS-MOL-DIL (Dispersión - Molienda - Dilución)} \\
+	Es el \textbf{proceso} estándar para pinturas de alta calidad o pigmentos difíciles.\\
+	\textbf{Razón:} El dispersor realiza una ``premezcla'' para humectar el pigmento. Sin embargo, si quedan aglomerados que el disco no puede romper, se requiere un molino de microelementos (perlas) para lograr una finura superior. Finalmente, se diluye con el resto de la resina y solventes. Este \textbf{modelo del proceso} garantiza la máxima calidad del color.
+	
+	\item \textbf{Proceso DIS-DIL-DIS (Dispersión - Dilución - Dispersión)} \\
+	Esta secuencia se aplica a menudo en la corrección de lotes o ajustes de color.\\
+	\textbf{Razón:} Se realiza una dispersión inicial y se diluye el material para estabilizarlo. Si después de la dilución se observa que el color no es exacto, se añaden concentrados de color que requieren una segunda dispersión a baja o media velocidad para asegurar que el nuevo pigmento se integre homogéneamente sin afectar la viscosidad ya ajustada. Este \textbf{proceso} ilustra decisiones reactivas basadas en mediciones de calidad intermedias.
+	
+	\item \textbf{Proceso DIS-MOL-DIS-DIL (Dispersión - Molienda - Dispersión - Dilución)} \\
+	Se utiliza para concentrados de pigmentos orgánicos o negros de humo muy finos.\\
+	\textbf{Razón:}\\
+	DIS-MOL: Se prepara una ``pasta de molienda'' muy concentrada para maximizar la eficiencia del molino.\\
+	DIS: Tras la molienda, el material puede estar demasiado espeso o caliente. Se realiza una dispersión intermedia para añadir agentes de control de viscosidad o aditivos de estabilización antes de que el pigmento intente reagruparse (floculación).\\
+	DIL: Finalmente, se lleva el concentrado a su volumen final.\\
+	Este \textbf{modelo del proceso} es el más complejo y requiere la coordinación precisa de múltiples \textbf{recursos} en el \textbf{tiempo}.
+\end{enumerate}
+
+\subsubsection{Factores determinantes del Proceso}
+
+La selección del \textbf{proceso} apropiado depende de varios factores:
+
+\begin{itemize}
+	\item \textbf{Tipo de pigmento:} Los orgánicos suelen requerir molienda (MOL), mientras que los inorgánicos o rellenos a veces solo dispersión (DIS).
+	\item \textbf{Equipamiento disponible:} Si la fábrica cuenta con molinos de cesta (basket mills), ciertas \textbf{actividades} del \textbf{proceso} de DIS y MOL pueden ocurrir casi simultáneamente, modificando el \textbf{modelo del proceso}.
+	\item \textbf{Costo energético:} La molienda es la \textbf{actividad} que más energía consume; si se puede evitar mediante una dispersión eficiente, se opta por el \textbf{proceso} DIS-DIL.
+	\item \textbf{Especificaciones de calidad:} El nivel de finura requerido determina si es necesaria la \textbf{actividad} de molienda en el \textbf{proceso}.
+	\item \textbf{Tamaño del lote:} Lotes pequeños pueden justificar \textbf{procesos} más simples para minimizar tiempos de preparación.
+\end{itemize}
+
+Una vez seleccionado el \textbf{proceso} apropiado para un lote específico, el sistema de planificación debe realizar la programación de la producción, es decir, asignar cada \textbf{actividad} del \textbf{proceso} a \textbf{recursos} específicos en momentos determinados. Esta asignación genera el \textbf{flujo de trabajo}, que describe exactamente qué \textbf{recurso} realizará cada \textbf{actividad}, cuándo iniciará, cuánto durará, y cuál será la secuencia de transiciones entre \textbf{recursos}.
+
+La descripción de estos \textbf{procesos} técnicos revela que la fabricación de pinturas no sigue una ruta lineal única. Esta multiplicidad de \textbf{procesos} alternativos posibles, combinada con las restricciones de \textbf{recursos} y las decisiones dependientes de calidad, genera un problema de planificación y programación de considerable complejidad. Este problema constituye precisamente el núcleo que debe soportar la arquitectura de sistemas de información propuesta para PyMEs industriales, tal como se anticipó en la Introducción de este capítulo.
+
+\subsection{Complejidad del Problema de Planificación}
+
+El caso presentado ilustra la complejidad inherente a los sistemas de manufactura modernos, donde la planificación de la producción debe considerar múltiples dimensiones interdependientes que hacen necesario el uso de herramientas formales de modelado y análisis.
+
+\subsubsection{Multiplicidad de Procesos Alternativos}
+
+A diferencia de los sistemas de producción lineales tradicionales, la fabricación de pinturas presenta \textbf{cuatro procesos alternativos} (DIS-DIL, DIS-MOL-DIL, DIS-DIL-DIS, DIS-MOL-DIS-DIL), cada uno representando un sistema dinámico discreto con características específicas. La selección del \textbf{proceso} apropiado no es predeterminada, sino que depende de múltiples factores:
+
+\begin{description}
+	\item[Características del pigmento:] Los pigmentos orgánicos requieren \textbf{procesos} más intensivos (con molienda) que los inorgánicos.
+	\item[Especificaciones de calidad:] El nivel de finura y brillo requerido en el \textbf{producto} determina si es necesaria la \textbf{actividad} de molienda en el \textbf{proceso}.
+	\item[Resultados intermedios:] La necesidad de correcciones de color puede introducir \textbf{actividades} adicionales de dispersión, modificando el \textbf{proceso} inicialmente planificado.
+\end{description}
+
+Esta variabilidad implica que el sistema de planificación debe ser capaz de evaluar dinámicamente qué \textbf{proceso} es el más apropiado para cada lote de producción.
+
+\subsubsection{Recursos Compartidos y Limitados}
+
+Los diferentes \textbf{procesos} compiten por el uso de \textbf{recursos} críticos:
+
+\begin{itemize}
+	\item Dispersores de alta velocidad (discos Cowles, sistemas al vacío)
+	\item Molinos especializados (de perlas, de cesta, de tres rodillos)
+	\item Mezcladores de baja velocidad
+	\item Tanques de completado
+	\item Sistemas de filtración
+\end{itemize}
+
+La competencia por \textbf{recursos} limitados añade una segunda dimensión al problema de planificación. Cuando múltiples lotes están en producción simultánea, pueden generarse \textbf{conflictos por el acceso a estos recursos}, lo que requiere mecanismos de coordinación y secuenciación que eviten bloqueos (deadlocks) y maximicen la utilización de los equipos. El \textbf{flujo de trabajo} resultante de la programación de la producción debe garantizar que no existan conflictos de \textbf{recursos}.
+
+\subsubsection{Escalabilidad y Selección de Equipamiento}
+
+La fábrica típicamente cuenta con \textbf{recursos} de diferentes capacidades, desde escala piloto (100-500L) hasta escala industrial (3000-5000L o más). Esta diversidad introduce una complejidad adicional crítica:
+
+\noindent
+\textbf{Restricciones de capacidad mínima y máxima:}
+\begin{itemize}
+	\item Los equipos grandes no son rentables para lotes pequeños debido a:
+	\begin{itemize}
+		\item Costos fijos de operación (energía, operarios)
+		\item Tiempos prolongados de limpieza y preparación
+		\item Desperdicio de capacidad instalada
+		\item Mayor consumo de solventes de limpieza
+	\end{itemize}
+	\item Los equipos pequeños no son viables para lotes grandes porque:
+	\begin{itemize}
+		\item Requieren múltiples corridas del mismo \textbf{producto}
+		\item Aumentan el \textbf{tiempo} total de producción
+		\item Incrementan el riesgo de variabilidad entre sublotes
+		\item Generan mayor carga de trabajo en limpieza y preparación
+	\end{itemize}
+\end{itemize}
+
+\noindent
+\textbf{Implicaciones en la planificación:}
+
+Esta dimensión transforma el problema de planificación de una simple selección de \textbf{proceso} a un \textbf{problema de asignación conjunta} de proceso y equipo. Para cada lote, el sistema debe determinar:
+
+\begin{enumerate}
+	\item ¿Qué \textbf{proceso} seguir? (DIS-DIL, DIS-MOL-DIL, etc.)
+	\item ¿Qué \textbf{recurso} específico usar en cada \textbf{actividad}? (Dispersor\_500L vs Dispersor\_3000L)
+	\item ¿En qué momento realizar cada \textbf{actividad} para evitar conflictos?
+\end{enumerate}
+
+Por ejemplo, un lote de 200L de pintura vinílica blanca debería procesarse idealmente siguiendo el \textbf{proceso} DIS-DIL, y la programación de la producción lo asignaría a \textbf{recursos} de 500L, generando un \textbf{flujo de trabajo} específico. Por su parte, un lote de 2500L de esmalte epóxico negro requeriría el \textbf{proceso} completo DIS-MOL-DIS-DIL asignado a equipos de 3000L.
+
+\subsubsection{Decisiones Basadas en Calidad}
+
+El \textbf{proceso} DIS-DIL-DIS ejemplifica que \textbf{no todas las decisiones pueden tomarse a priori}. Si después de la dilución inicial se detecta que el color no cumple con las especificaciones del \textbf{producto}, es necesario:
+
+\begin{enumerate}
+	\item Añadir concentrados de color adicionales
+	\item Realizar una segunda dispersión para integrarlos
+	\item Potencialmente re-verificar y ajustar nuevamente
+\end{enumerate}
+
+Esta naturaleza reactiva introduce \textbf{bucles de reproceso} que deben ser contemplados en el \textbf{modelo del proceso} de planificación, ya que afectan tanto los \textbf{tiempos} de entrega como la disponibilidad de \textbf{recursos}. El \textbf{flujo de trabajo} debe ser lo suficientemente flexible para adaptarse a estas modificaciones dinámicas.
+
+\subsubsection{Criterios de Optimización Múltiples y Conflictivos}
+
+La planificación y la programación deben balancear objetivos que frecuentemente entran en conflicto:
+
+\begin{itemize}
+	\item Minimizar el \textbf{tiempo} total de producción (makespan)
+	\item Maximizar la utilización de \textbf{recursos} costosos (molinos de alta tecnología)
+	\item Minimizar el consumo energético (la molienda es la \textbf{actividad} más intensiva energéticamente)
+	\item Reducir los \textbf{tiempos} de preparación y limpieza entre lotes
+	\item Cumplir con fechas de entrega comprometidas
+	\item Minimizar inventarios en proceso
+\end{itemize}
+
+Por ejemplo, agrupar lotes similares para reducir limpiezas puede incrementar los \textbf{tiempos} de espera de otros pedidos urgentes, afectando el \textbf{flujo de trabajo} global.
+
+\subsubsection{Sincronización y Restricciones Temporales}
+
+El \textbf{tiempo} está presente en múltiples dimensiones del problema. Existen dependencias temporales entre \textbf{actividades} dentro de cada \textbf{proceso}:
+
+\begin{itemize}
+	\item El material que sale de la molienda puede estar caliente y requerir un \textbf{tiempo} de enfriamiento antes de la dilución
+	\item Ciertos aditivos sensibles solo pueden añadirse cuando la temperatura es adecuada
+	\item La pasta de molienda muy concentrada debe procesarse rápidamente para evitar sedimentación
+	\item Algunos \textbf{productos} tienen ventanas de \textbf{tiempo} limitadas después de la dispersión antes de que comiencen a flocular
+\end{itemize}
+
+Estas restricciones temporales añaden una dimensión adicional de complejidad a la secuenciación de \textbf{actividades} y a la generación del \textbf{flujo de trabajo}.
+
+\subsubsection{Separación por Tipo de Base}
+
+La existencia de \textbf{plantas separadas} para pinturas base agua y base solvente introduce paralelismo en el sistema, pero también restricciones adicionales:
+
+\begin{itemize}
+	\item Los lotes deben asignarse a la planta correcta desde el inicio
+	\item No hay flexibilidad de mover un lote entre plantas
+	\item La carga de trabajo puede estar desbalanceada entre plantas
+	\item Los \textbf{recursos} dentro de cada planta no pueden compartirse con la otra
+\end{itemize}
+
+Esta separación afecta fundamentalmente el problema de scheduling, ya que los \textbf{flujos de trabajo} deben generarse independientemente para cada planta.
+
+\subsubsection{Implicaciones para el Modelado}
+
+Esta combinación de factores —\textbf{procesos} alternativos, \textbf{recursos} compartidos, decisiones de escala, bucles de reproceso, optimización multiobjetivo y restricciones temporales— hace que la planificación y el scheduling manual sean prácticamente inviables para escenarios con múltiples lotes concurrentes.
+
+Es precisamente esta complejidad la que justifica el uso de \textbf{modelos formales como las Redes de Petri}, que permiten:
+\begin{itemize}
+	\item Representar explícitamente los \textbf{procesos} alternativos como sistemas dinámicos discretos
+	\item Modelar \textbf{recursos} compartidos y sus restricciones de capacidad
+	\item Capturar decisiones condicionales basadas en características del \textbf{producto} y del lote
+	\item Analizar propiedades del sistema (ausencia de bloqueos, alcanzabilidad de estados)
+	\item Simular diferentes estrategias de planificación y scheduling
+	\item Generar \textbf{flujos de trabajo} optimizados que asignen \textbf{procesos} a \textbf{recursos} en \textbf{tiempos} específicos
+	\item Optimizar la secuenciación de \textbf{actividades} considerando múltiples objetivos
+\end{itemize}
+
+En las siguientes secciones de este capítulo, construiremos sobre este análisis de complejidad para proponer una arquitectura de sistemas de información que integre efectivamente los niveles IT y OT, tomando como eje articulador el proceso de planificación y programación (scheduling) de la producción. Esta arquitectura permitirá a las PyMEs industriales abordar sistemáticamente los desafíos identificados en el caso de \textbf{Pinturas Alcor}, desde la gestión de \textbf{flujos de trabajo} alternativos hasta la optimización multiobjetivo, mediante una implementación pragmática y escalable.
+
+
+\section{Un Modelo Holónico para la Empresa Colaborativa}
+
+La integración coherente de Tecnologías de Información (IT) con Tecnologías de Operación (OT) es la base de arquitecturas capaces de soportar aplicaciones distribuidas y ágiles, necesarias para responder a mercados que demandan personalización masiva, lotes reducidos y ciclos de vida de producto cada vez más breves \parencite{Erasmus2020a}.
+
+Es en este contexto donde surge el modelo de empresa colaborativa como solución. Se sustenta en la capacidad de las unidades productivas --desde recursos individuales hasta sistemas completos-- para interactuar dinámicamente, negociar capacidades y auto-organizarse en configuraciones temporales orientadas a objetivos específicos. Este enfoque difiere radicalmente de sistemas convencionales de planificación y control centralizados, donde los recursos simplemente ejecutan instrucciones predefinidas sin margen para adaptación.
+
+Concretamente, los Sistemas de Manufactura Inteligente (\textbf{SMI}) contemporáneos se estructuran como redes de componentes cooperantes, cada uno especializado en funciones particulares. Esta arquitectura supera el modelo tradicional de capas rígidas e integradas verticalmente. Figura \ref{fig:funcionesevolucionaempresacolaborativa} muestra las diferencias de interacciones en una empresa jerárquica respecto a una colaborativa.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.9
+	\linewidth]{figArquitectura/funcionesEvolucionAEmpresaColaborativa}
+	\caption{Evolución en la arquitectura funcional de una empresa jerárquica a una
+		colaborativa en el eje de toma de decisiones}
+	\label{fig:funcionesevolucionaempresacolaborativa}, 
+	\end{figure}
+
+Este enfoque usado en las unidades de producción en la ejecución de los procesos de producción, puede extenderse de manera similar a las unidades funcionales asociadas a los procesos de negocio. Un \emph{proceso de negocio} tiene asociado un \emph{documento de negocio}, y este documento contiene la información completa del proceso incluyendo su estado.  La cooperación entre unidades funcionales se realiza mediante la transmisión de mensajes (documentos) que permiten: $i$) establecer acuerdos entre participantes para un proceso de negocios, $ii$) ejecutar un proceso de manera colaborativa mediante la transferencia de información necesaria según el modelo del proceso, $iii$) evaluar el rendimiento. La relación entre las unidades funcionales típicas en una PyME se dan en la Figura \ref{fig:integracionempresacolaborativa}, donde existen unidades que ejecutan procesos físicos asociados a procesos del negocio, recepción de mercancía en un proceso de compra, embalaje y entrega de productos en un proceso de venta o los procesos de transferencia de materiales entre almacenes y talleres y la fabricación asociados a los procesos de producción.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figArquitectura/integracionEmpresaColaborativa}
+	\caption{Integración entre unidades funcionales autónomas}
+	\label{fig:integracionempresacolaborativa}
+\end{figure}
+
+Las Unidades Autónomas se clasifican en dos tipos: \textbf{Unidades de Soporte}, que prestan apoyo a la manufactura sin realizar necesariamente actividades directas sobre materiales (planificación, mantenimiento, logística), y \textbf{Unidades Holónicas de Producción (UHP)}, especializadas en servicios de transformación física de productos. 
+Una Unidad Autónoma, como Holón, posee tres capas que materializan su naturaleza de ser simultáneamente un todo autónomo y parte de un sistema mayor: la capa de interacción mediante la cual intercambia información y negocia con otras unidades (capacidad de cooperación), una capa decisoria que posee el conocimiento de sus procesos internos a través de Modelos de Proceso, controla la ejecución mediante Servicios que puede proveer, y puede tener una capa física asociada al almacenamiento, recepción, entrega, transformación de materiales en nuevos productos. Ver Figura \ref{fig:unidadescolaboradoras}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figArquitectura/unidadesColaboradoras}
+	\caption{Unidades Colaboradoras}
+	\label{fig:unidadescolaboradoras}
+\end{figure}
+
+
+\subsection{Entidades, Ejes y Flujos del Modelo}
+
+Partiendo del Modelo de Manufactura Colaborativa \parencite{Colombo2014} encontramos que existen varias secuencias de flujos en una empresa (Ver Sección \ref{sec:vision_general}): los \textbf{flujos de creación del conocimiento} (Eje Ciclo de Vida), los \textbf{flujos de materiales/productos} (Eje Cadena de Valor), y \textbf{los flujos de decisiones} (Eje de Decisiones). Estos flujos se cruzan en el proceso clave de \emph{planificación y programación de la producción}.
+
+En el dominio de la producción, los elementos centrales (entidades) son: \textbf{El Producto}, \textbf{El Recurso},  y \textbf{El Proceso}, que han sido definidos en \ref{ss:glosario}.
+
+Para modelar las interacción de estas entidades, el modelo se construye sobre la base de tres tipos de entidades, consistentes con la ontología propuesta en el capítulo \ref{cap:ontologia}, sección \ref{sec:propuesta-ontologia} y que extiende IOF: \emph{Entidad Contenedora de información}, \emph{Entidad persistente}, \emph{Entidad ocurrente}; ver \ref{ss:glosario}.
+
+El dinamismo del modelo se manifiesta a través de diferentes tipos de Órdenes: una \emph{Orden de Producción} (que autoriza la fabricación y forma parte del \emph{Plan de Ejecución}) que se descompone en \emph{Órdenes de Trabajo} (unidad mínima asignada a un recurso). Estas órdenes actúan como hilo conductor que atraviesa los ejes. \emph{Entidad ocurrente} (orden planificada) nace en el \textbf{Eje de Decisiones}. Su ejecución moviliza las \emph{Entidades persistentes} (recursos y materiales) dentro del \textbf{Eje de Cadena de Valor}. Todo este ciclo se gobierna por reglas establecidas en una \emph{Entidad Contenedora de información} (diseño de producto y proceso) que reside en el \textbf{Eje del Ciclo de Vida}.
+
+En este modelo, el \textbf{Orquestador} (típicamente implementado como un MOM/MES) no ejerce control centralizado tradicional, sino que coordina y sincroniza los \emph{Servicios} provistos por las distintas \emph{Unidades Autónomas}, basándose en la disponibilidad, capacidad y coste de cada una para componer dinámicamente soluciones a las Órdenes de Producción.
+
+Un aspecto crucial de este modelo es que el \textbf{Eje de Cadena de Valor} no solo ejecuta, sino que es la fuente principal de datos. Cada acción sobre una Entidad persistente genera un flujo de \emph{Entidades ocurrentes} (datos de proceso, estados, consumos) que, en conjunto, conforman y actualizan en tiempo real el \textbf{Gemelo Digital} de activos y procesos. Este \textbf{Gemelo Digital} no es un fin en sí mismo, sino la materia prima que alimenta al Eje de Decisiones, permitiendo un control más preciso, una reprogramación ágil y un análisis de rendimiento basado en la realidad de planta. Como \emph{Entidad Contenido de Información} que integra especificación, modelo y datos de ejecución, el Gemelo Digital representa tanto a \emph{Recursos} como a \emph{Procesos}, actualizándose continuamente con cada Actividad ejecutada en el Eje de Cadena de Valor.
+
+
+En la Tabla \ref{tab:entidades_ejes} se describen los tipos de entidades y los procesos que las generan o utilizan de acuerdo al eje de una empresa colaborativa.
+
+\begin{longtable}{|c|p{3.5cm}|p{3.5cm}|p{3.5cm}|}
+	\caption{Entidades y ejes en una empresa colaborativa}
+	\label{tab:entidades_ejes} \\ \hline
+	\textbf{Entidades}&\textbf{Eje Ciclo de Vida} & \textbf{Eje Cadena de Valor} & \textbf{Eje de Decisiones} \\ \hline
+	\endfirsthead
+	\hline
+	\multicolumn{4}{|c|}{Continua de la página anterior} \\ \hline
+	\textbf{Entidades}&\textbf{Eje Ciclo de Vida} & \textbf{Eje Cadena de Valor} & \textbf{Eje	de Decisiones} \\ \hline
+	\endhead
+	\multicolumn{4}{|c|}{Continúa en la página siguiente} \\ \hline
+	\endfoot \hline
+	\endlastfoot
+	Producto & \begin{minipage}{3.4cm}
+		Procesos: Concepción, diseño, seguimiento, ajustes, desincorporación.
+		
+		Entidad contenedora de información persistente: Definido como el \textbf{Modelo del producto}, y contiene el
+		Procedimiento, Fórmula, Atributos de calidad: tamaño, forma, color, etc.
+	\end{minipage} &
+	\begin{minipage}{3.4cm}
+		Procesos: Recepción, transporte, fabricación, almacenamiento, entrega, pruebas de calidad.
+		
+		Entidad física persistente. Pueden ser medidos sus atributos, ubicación generando información para el gemelo de las entidades físicas.
+	\end{minipage} &
+	\begin{minipage}{3.4cm}
+		Procesos asociados: compra, venta, planificación y programación de los procesos del eje de la cadena de valor.
+		
+		Entidad de información ocurrente. Documentos del negocio.
+	\end{minipage} \\ \hline
+	Recurso & \begin{minipage}{3.4cm}
+		Procesos: Selección de los equipos, especificación, definición de la funcionalidad en el proceso de producción mediante la especificación de los \textbf{Servicios de Manufactura} que puede realizar. Definición de la arquitectura jerárquica de los recursos.
+		
+		Entidad contenedora de información: $i)$ Servicios que puede cumplir un recurso, $ii)$
+		Conectividad entre recursos para la transferencia de productos, $iii)$ Ubicación del recurso
+		dentro de la arquitectura de los recursos.
+	\end{minipage} &
+	\begin{minipage}{3.4cm}
+		Configuración y Operación de los recursos, monitoreo del recurso. Mantenimiento del recurso.
+		
+		Entidad física persistente de manera aislada. Entidad ocurrente cuando se configura para cumplir una orden de producción.
+	\end{minipage} &
+	\begin{minipage}{3.4cm}
+		Procesos: Generación de ordenes de trabajo como resultado de la planificación / programación de la producción. Evaluación del rendimiento. Generación de órdenes de mantenimiento.
+		
+		Entidad física con una configuración ocurrente durante la ejecución de una tarea.
+	\end{minipage}
+	\\ \hline
+	Procesos &
+	\begin{minipage}{3.4cm}
+		Procesos: Descripción del comportamiento de cada servicio en un recurso; esta descripción se almacena como una Entidad de Contenedora de Información en el \textbf{Modelo de Proceso}  Ajustes al rendimiento del servicio.
+		
+		Entidad contenedora de información persistente. $i)$ Modelo del comportamiento del servicio (Proceso), $ii)$ Duración del servicio en un recurso.
+	\end{minipage} &
+	\begin{minipage}{3.4cm}
+		Procesos: planificación del proceso, monitoreo y seguimiento del proceso. Registro de la información en su gemelo digital (imagen / sombra).
+		
+		\textbf{Entidad ocurrente}.
+	\end{minipage} &
+	\begin{minipage}{3.4cm}
+		Procesos: Evaluación de alternativas. Generación de ordenes de producción. Control de la ejecución. Ajustes en la programación. Evaluación del rendimiento.
+		
+		\textbf{Entidad ocurrente}.
+	\end{minipage}
+	\\ \hline
+	\end{longtable}
+
+\subsection{Aplicación del Modelo Holónico al Caso de Estudio}
+\label{ss:aplic_mod_hol}
+
+La complejidad inherente a la operación de ``Pinturas Alcor'' sirve como un escenario ideal para ilustrar el poder y la pertinencia del modelo holónico descrito. A continuación, se mapean los desafíos específicos de la fábrica de pinturas a las soluciones que emergen de una arquitectura basada en holones.
+
+\begin{enumerate}
+	\item \textbf{Gestión de Procesos Alternativos:}
+	\begin{itemize}
+		\item \textbf{Desafío:} La empresa debe elegir entre múltiples secuencias de producción (DIS-DIL, DIS-MOL-DIL, etc.) según el tipo de pigmento y la calidad deseada.
+		\item \textbf{Solución Holónica:} Cada tipo de pintura (ej. ``pintura vinílica blanca'') se representa como una \textbf{Entidad Contenedora de Información de Producto} (u ``Holón Producto''). Este holón no solo contiene la fórmula, sino también los \textbf{modelos de proceso válidos} para su fabricación. Cuando se crea una orden de producción, ésta consulta al Holón Producto para conocer las ``recetas'' de proceso permitidas, asegurando que solo se sigan las secuencias correctas.
+	\end{itemize}
+	\item \textbf{Asignación de Recursos y Conflictos:}
+	\begin{itemize}
+		\item \textbf{Desafío:} Múltiples lotes de producción compiten por recursos críticos y limitados como dispersores y molinos, que además tienen diferentes capacidades (500L vs. 3000L).
+		\item \textbf{Solución Holónica:} Cada equipo físico (ej. "Dispersor\_3000L") es un \textbf{Holón Recurso} autónomo. Este holon conoce su estado (libre, ocupado, en limpieza), su capacidad y sus costos operativos. Una orden de producción (representada como un \textbf{Holón Tarea u Orden}) no es asignada pasivamente, sino que \textbf{negocia} con los Holones Recurso. Por ejemplo, una orden de 2500L de esmalte epóxico buscará un recurso de molienda; los holones molinos disponibles evaluarán la solicitud y el holón de la orden seleccionará el más adecuado, evitando así la ineficiencia de usar un equipo pequeño y permitiendo una secuenciación dinámica basada en la disponibilidad real.
+	\end{itemize}
+	\item \textbf{Decisiones Dinámicas y Reprocesos:}
+	\begin{itemize}
+		\item 	\textbf{Desafío:} La necesidad de realizar correcciones de color (como en el proceso DIS-DIL-DIS) introduce bucles de reproceso que no pueden ser planificados a priori.
+		\item \textbf{Solución Holónica:} La arquitectura es inherentemente reactiva. Si una medición de calidad indica que el color es incorrecto, se genera un evento. El \textbf{Holón la Orden}, al recibir este evento, puede replanificar dinámicamente su flujo de trabajo. Inicia una nueva tarea de ``dispersión de ajuste'' y negocia los recursos necesarios para ella. El problema se maneja localmente por los holones involucrados, sin necesidad de que un planificador central recalcule todo el plan de producción de la fábrica.
+	\end{itemize}
+	\item \textbf{Optimización con Objetivos Múltiples y Conflictivos:}
+	\begin{itemize}
+		\item \textbf{Desafío:} Se deben balancear objetivos en conflicto: minimizar el tiempo total, maximizar la utilización de equipos costosos, reducir el consumo energético y cumplir las fechas de entrega.
+		\item \textbf{Solución Holónica:} La optimización surge de las reglas de negociación. El criterio por el cual un Holón Orden selecciona a un Holón Recurso puede ser una función de costo que pondere múltiples factores. Un recurso puede ser ``más barato'' en términos de energía, mientras que otro puede ser ``más rápido'' en terminar la tarea. Al permitir que los holones tomen decisiones locales basadas en estos criterios, el sistema en su conjunto puede converger hacia un estado globalmente más eficiente que el que lograría un sistema rígido con un único objetivo.
+	\end{itemize}	
+	
+	En resumen, el enfoque holónico transforma el problema de una planificación centralizada y monolítica en un sistema dinámico de cooperación y negociación entre agentes inteligentes, reflejando una solución mucho más resiliente y escalable, adecuada para la volatilidad de la producción en las PyMEs modernas.
+	
+\end{enumerate}
+
+\section{Una Arquitectura Empresarial para una PyME Industrial: El MES como Núcleo Integrador}
+
+El análisis de complejidad presentado en este capítulo, ejemplificado a través del caso de \textbf{Pinturas Alcor}, demuestra que los enfoques de planificación tradicionales son insuficientes para las PyMEs industriales en el contexto de la Industria 4.0. La variabilidad de procesos, la competencia por recursos limitados y la necesidad de tomar decisiones dinámicas basadas en calidad exigen una arquitectura de sistemas de información que sea inherentemente flexible, escalable y reactiva.
+
+El modelo de empresa colaborativa, articulado a través de los ejes de Ciclo de Vida, Cadena de Valor y Decisiones, y materializado en el Modelo Holónico (ver sección \ref{ss:aplic_mod_hol}), constituye la propuesta central de este trabajo para abordar dicho desafío. Esta arquitectura se sustenta en principios de autonomía y cooperación, permitiendo que las unidades del sistema (recursos, procesos) negocien y se auto-organicen para cumplir los objetivos de producción de manera óptima.
+
+
+\subsection{Del Modelo Holónico al MES: Materialización Operativa}
+
+Esta arquitectura holónica encuentra su materialización operativa en un Sistema de Ejecución de Manufactura (MES) diseñado específicamente para PyMEs. El MES actúa como la capa de integración crítica que conecta el nivel operacional (OT) con los sistemas de gestión empresarial (IT), implementando los principios de autonomía, cooperación y adaptabilidad del modelo holónico en las operaciones diarias de producción. En este contexto, el MES constituye el núcleo de un sistema MOM (Manufacturing Operations Management) pragmático, es decir, uno que equilibra sofisticación tecnológica con viabilidad de implementación para organizaciones con recursos limitados.
+
+\subsubsection{Convergencia de los Tres Ejes en el MES}
+
+El punto de convergencia entre los tres ejes de la empresa colaborativa se materializa precisamente en la gestión y ejecución de la producción, dominio natural del MES:
+
+\begin{description}
+	\item[Eje de Ciclo de Vida del Producto:]  Aporta el conocimiento asociado al producto mediante modelos parametrizados que se ajustan dinámicamente a las necesidades del mercado y se configuran con información de producción en tiempo real.
+	\item[Eje de Cadena de Valor:] Gestiona el flujo físico de materiales e información, desde la recepción de materias primas e insumos, su procesamiento en planta, hasta la entrega del producto terminado al cliente.
+	\item[Eje de Toma de Decisiones:] Utiliza la información integrada de los ejes anteriores para coordinar tanto los procesos comerciales (compra, venta, mercadeo) como los operacionales (recepción, almacenamiento, transporte interno, procesamiento, despacho).
+	
+\end{description}
+
+Esta convergencia en el control y seguimiento de la producción en tiempo real define el espacio funcional del MES y justifica su posición como núcleo arquitectónico de la empresa colaborativa.
+
+\subsubsection{Fundamentos Arquitectónicos}
+
+Esta visión no surge en el vacío, sino que se construye sobre décadas de investigación en arquitecturas de control y de sistemas. Se nutre de conceptos clave provenientes de diversas áreas, tales como:
+\begin{description}
+	\item[Arquitecturas de Sistemas Ciberfísicos (CPS):] Establecen el paradigma de integración profunda entre el mundo físico y los modelos computacionales, creando los ``gemelos digitales'' que constituyen la base para la simulación y el control predictivo. El MES holónico implementa este paradigma al mantener representaciones digitales actualizadas de recursos, órdenes y productos.
+	\item[Arquitecturas de Internet de las Cosas (IoT):] Proveen la conectividad ubicua y el flujo de datos en tiempo real desde el piso de planta, alimentando continuamente al gemelo digital. El MES actúa como consumidor e integrador de estos flujos de información operacional.
+	\item[Arquitecturas Empresariales (EA)]  Buscan alinear los procesos de negocio con la estrategia corporativa y los sistemas de TI, un prerrequisito para la integración vertical IT/OT que caracteriza a la Industria 4.0. El MES representa la capa intermedia que hace operativa esta integración.
+	\item[Arquitecturas Holónicas:] Ofrecen un modelo de organización descentralizada basado en entidades autónomas y cooperativas (holones), siendo la inspiración directa y el principio organizador de la solución propuesta.
+\end{description}
+
+
+
+\subsubsection{Validación Normativa: IIRA y RAMI 4.0}
+
+Para consolidar los fundamentos arquitectónicos expuestos, es crucial enmarcarlos dentro de los marcos de referencia normativos e industriales más relevantes para la Industria 4.0. Dos de los más influyentes son la Arquitectura de Referencia de Internet Industrial (IIRA) y el Modelo de Referencia de Arquitectura para Industria 4.0 (RAMI 4.0).
+
+La integración de estos marcos de referencia valida y consolida la propuesta. La arquitectura holónica presentada no es un desarrollo aislado, sino una instanciación pragmática y específica para PyMEs de los principios universales establecidos por IIRA y RAMI 4.0. Proporciona un camino concreto para implementar la convergencia IT/OT y la creación de gemelos digitales colaborativos, sentando así las bases para una manufactura ágil, inteligente y plenamente integrada en el ecosistema de la Industria 4.0.
+
+\subsection{El Modelo Holónico como Núcleo de un MOM Pragmático para PyMEs}
+
+
+En la sección \ref{ss:manufactura-holonica} se presenta una visión de los distintos enfoques asociados al paradigma holónico que constituyen las bases de la propuesta para la integración de las actividades de producción con las de gestión de producción. \cite{Derigent2020} realizan una revisión de diferentes arquitecturas holónicas, extrayendo un conjunto de conceptos que sintetizan las bases de las distintas propuestas. Estos conceptos, adaptados al contexto específico de un MES para PyMEs, se describen a continuación:
+
+   
+\begin{enumerate}
+	\item \textbf{Estructura Holónica: Integración Físico-Digital} 
+	
+	Un holón está compuesto por una parte física (recurso productivo, material, orden de trabajo) asociada a una parte digital que puede modelarse como un agente digital o gemelo digital. Estos holones forman holarquías (estructuras jerárquicas de holones) y poseen un cierto grado de autonomía dentro de dicha estructura. En el contexto del MES, cada entidad relevante del sistema productivo (máquina, operario, orden, lote de material) se representa como un holón con su correspondiente gemelo digital que mantiene su estado, capacidades y objetivos.
+	
+	\item \textbf{Autonomía Operativa} 
+	
+	Independientemente del nivel dentro de la holarquía, el holón tiene la capacidad de tomar decisiones internamente dentro del objetivo ya negociado. Negocia sus objetivos globales en coordinación con otros holones y, una vez establecidos, posee la autonomía operativa para alcanzarlos mediante la selección de métodos, secuencias y parámetros específicos. En el MES, esto se traduce en que, por ejemplo, un recurso productivo puede decidir autónomamente el orden de ejecución de tareas asignadas, siempre respetando las restricciones y objetivos acordados.
+	
+	
+	\item \textbf{Toma de Decisiones: Reactiva y Proactiva}
+	
+	El proceso de Toma de Decisiones puede ser \emph{reactivo}, respondiendo a eventos dentro de un marco bien establecido (por ejemplo, reaccionar ante una falla de equipo reasignando tareas), o \emph{proactivo} donde el holón toma decisiones orientadas al logro de objetivos futuros (por ejemplo, anticipar cuellos de botella y redistribuir carga). En ambos casos, el holón es \emph{racional}, las decisiones son evaluadas usando \emph{simulación} o \emph{modelos de optimización}. 
+	
+	Dado que el sistema holónico constituye una holarquía con anidamiento de holones, las decisiones pueden implicar varios niveles, haciendo el proceso inherentemente recursivo. Un holón de orden de producción puede negociar con holones de recursos, mientras que estos últimos, internamente, coordinan con holones de herramientas o componentes.
+	
+	\emph{Adaptabilidad ante cambios}. 
+	
+	Un holón debe ajustarse dinámicamente a \textbf{cambios que ocurren en el ambiente} y que pueden modificar sus objetivos o condiciones operativas, estableciendo nuevos comportamientos para lograr dichos objetivos. Esta característica es fundamental en el contexto de PyMEs industriales, donde las interrupciones, cambios de prioridad y variabilidad son frecuentes. El MES holónico debe ser capaz de reconfigurar planes, reasignar recursos y modificar secuencias de producción sin intervención manual intensiva.
+	
+	\item \textbf{Cooperación e Interacción}  
+	
+	Los holones no operan en aislamiento sino que \textbf{cooperan} para alcanzar objetivos comunes del sistema. Esta cooperación se materializa mediante protocolos de negociación, intercambio de información y coordinación de acciones. En el MES, la cooperación permite, por ejemplo, que varios recursos negocien la secuencia óptima de procesamiento de un lote, que órdenes de producción coordinen el uso compartido de herramientas, o que el sistema responda colectivamente ante disrupciones manteniendo el rendimiento global.
+	 
+\end{enumerate}
+
+\subsubsection{Pertinencia Específica para PyMEs: Un Enfoque Pragmático}
+
+Para PyMEs industriales, este enfoque holónico implementado en un MES resulta especialmente pertinente por varias razones:
+\begin{description}
+	\item[Implementación Incremental:] El modelo permite comenzar con funcionalidades básicas (por ejemplo, seguimiento de órdenes y trazabilidad) e ir incorporando capacidades avanzadas (optimización, simulación predictiva) conforme la organización madura digitalmente y dispone de recursos.
+	\item[Escalabilidad Modular:] La arquitectura holónica facilita la incorporación progresiva de nuevos recursos, procesos o productos sin requerir rediseños completos del sistema, algo crítico para PyMEs en crecimiento.
+	\item[Menor Dependencia de Infraestructura Costosa:] Al distribuir la inteligencia en los holones, se reduce la necesidad de sistemas centralizados de alta capacidad, permitiendo implementaciones basadas en tecnologías más accesibles (edge computing, contenedores, servicios cloud).
+	\item[Resiliencia Operativa:] La autonomía y cooperación de los holones proporciona mayor robustez ante fallas o cambios, reduciendo la dependencia de personal altamente especializado para gestionar contingencias.
+	\item[Adaptación a Alta Variabilidad:] La capacidad de auto-organización del sistema holónico es ideal para PyMEs que enfrentan mezclas variables de productos, lotes pequeños y cambios frecuentes de configuración. 
+\end{description}
+  
+En las secciones siguientes se detalla la arquitectura específica del MES holónico propuesto, describiendo sus componentes, protocolos de interacción y mecanismos de implementación práctica en el contexto de una PyME industrial.
+
+
+
+La arquitectura de sistemas de información descrita en este capítulo, basada en un modelo de empresa colaborativa y materializada a través de holones, no es una propuesta puramente abstracta. Constituye, en la práctica, el diseño fundamental para el núcleo de un \textbf{Sistema de Gestión de Operaciones de Manufactura (MOM)} de nueva generación, concebido específicamente para superar las barreras de adopción en las PyMEs.
+
+En el ecosistema de aplicaciones de una empresa industrial, el MOM actúa como la \textbf{bisagra crítica entre el mundo de los negocios (IT) y el mundo de la producción (OT)}. Traduce las solicitudes de producción provenientes del sistema ERP en tareas ejecutables en el piso de planta y, en sentido inverso, agrega y contextualiza los datos operativos en tiempo real (consumos, estados, calidad) para ofrecer una visión precisa del rendimiento a los sistemas de negocio.
+
+Sin embargo, los sistemas MES tradicionales han sido históricamente monolíticos, costosos y rígidos, lo que los hace inviables para la mayoría de las PyMEs. La propuesta de este trabajo redefine al MOM no como un software rígido, sino como un \textbf{sistema inteligente y distribuido} cuyo comportamiento emerge de la interacción de los holones:
+
+
+\begin{enumerate}
+	\item \textbf{Inteligencia Descentralizada vs. Lógica Centralizada:} En un MES tradicional, la lógica de planificación y scheduling reside en un módulo central. En el MOM holónico, esta inteligencia está distribuida. Cada \textbf{Holón Recurso} conoce sus propias capacidades y disponibilidad, y cada \textbf{Holón Tarea/Orden} gestiona sus propios objetivos. El scheduling no se calcula, sino que \textbf{emerge de la negociación} entre ellos.
+	\item  \textbf{Modularidad y Escalabilidad Inherentes:} Las PyMEs pueden implementar esta arquitectura de forma incremental. Pueden comenzar por modelar solo los recursos más críticos como holones y extender el sistema gradualmente. Añadir una nueva máquina a la planta equivale a ``instanciar'' un nuevo Holón Recurso en el sistema, el cual se integra de forma natural al ecosistema de negociación sin necesidad de reconfigurar un complejo sistema central.
+	\item \textbf{Adaptabilidad y Resiliencia:} Mientras que un MES tradicional opera con flujos de trabajo predefinidos y estáticos, el MOM holónico es inherentemente adaptativo. Como se vio en el caso de \textbf{Pinturas Alcor}, eventos inesperados como una corrección de calidad son manejados localmente por los holones afectados, permitiendo una resiliencia y una capacidad de respuesta que los sistemas rígidos no pueden ofrecer.
+\end{enumerate}
+
+Al enmarcar la arquitectura holónica como el motor de un MOM, se establece un camino claro para que las PyMEs aborden su transformación digital de manera pragmática. Les permite construir una capacidad de gestión de operaciones ``inteligente'' desde la base (bottom-up), respetando sus limitaciones de inversión y partiendo de la heterogeneidad de su piso de planta existente, para luego integrarse fluidamente con sus sistemas de gestión empresarial.
+
+\subsection{Diagrama del Ecosistema de Aplicaciones}
+
+Para visualizar la posición central del MOM holónico, se propone el diagrama de arquitectura de la Figura \ref{fig:arquitecturaaplic}. Este ilustra las capas de aplicación en una PyME industrial y cómo el MOM actúa como el intermediario inteligente, conectando la estrategia con la ejecución.
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figArquitectura/ArquitecturaAplic}
+	\caption{Arquitectura de Aplicaciones}
+	\label{fig:arquitecturaaplic}
+\end{figure}
+
+
+El diagrama se estructura en tres capas horizontales principales:
+
+\begin{enumerate}
+	\item \textbf{Capa Superior (IT / Procesos de Negocio):} 
+	\begin{itemize}
+		\item \textbf{Contenido:} Representa los sistemas empresariales que gestionan la estrategia y las transacciones comerciales. Aquí se ubican el \textbf{ERP (Enterprise Resource Planning)}, el \textbf{CRM (Customer Relationship Management)}, y otros sistemas de gestión (Finanzas, SCM).
+		\item  \textbf{Flujo:}  Genera las órdenes de producción y los requerimientos de alto nivel que son enviados hacia abajo, al MOM.
+	\end{itemize}
+	\item \textbf{Capa Intermedia (MOM / Inteligencia de Operaciones):}
+	\begin{itemize}
+		\item \textbf{Contenido:} Este es el dominio del \textbf{MOM Holónico}. Actúa como la \emph{bisagra}. Contiene los holones de producto, recurso y tarea.
+		\item \textbf{Función:} Recibe las órdenes del ERP y las descompone en tareas detalladas. Orquesta la ejecución a través de la negociación entre holones. Agrega, contextualiza y monitoriza los datos del piso de planta.
+		\item \textbf{Visualización:} Esta capa debe ser resaltada visualmente para mostrar que es el núcleo de la arquitectura propuesta.
+	\end{itemize}
+	\item \textbf{Capa Inferior (OT / Piso de Planta):}
+	\begin{itemize}
+		\item \textbf{Contenido:} Representa los sistemas físicos y de control directo. Aquí se encuentran los \textbf{PLCs}, \textbf{SCADA}, sensores, actuadores y las máquinas.
+		\item \textbf{Flujo:} Ejecuta las tareas físicas coordinadas por el MOM y genera un flujo masivo de datos en tiempo real (temperaturas, ciclos, unidades producidas, etc.) que es enviado hacia arriba, al MOM.
+		
+	\end{itemize}
+\end{enumerate}
+
+
+\section{Conclusión al capítulo}
+
+
+Este capítulo ha establecido los fundamentos teóricos y conceptuales para comprender a la empresa industrial moderna, específicamente la ´\textbf{PyME}, como un \textbf{sistema colaborativo complejo}. Partiendo de una revisión histórica de la evolución paralela de las tecnologías de la información (IT) y las tecnologías de operación (OT), se ha evidenciado la creciente necesidad de su convergencia, un imperativo que los marcos de referencia tradicionales (como ISA-95 o TOGAF) no logran abordar de manera accesible para organizaciones con recursos limitados.
+
+La propuesta central presentada es la \textbf{arquitectura holónica} como modelo organizativo y funcional idóneo para una PyME industrial. A través del caso detallado de \textbf{Pinturas Alcor}, se ha demostrado cómo la complejidad inherente a la manufactura moderna --caracterizada por procesos alternativos, recursos compartidos, decisiones dinámicas basadas en calidad y objetivos de optimización múltiples y conflictivos-- no puede ser gestionada eficazmente por esquemas jerárquicos y centralizados.
+
+El modelo holónico resuelve esta complejidad al concebir la empresa como una red de \textbf{Unidades Autónomas} (sean de producción o de soporte) que cooperan entre sí. Estas unidades, o holones, combinan autonomía local con integración global, permitiendo que el sistema exhiba propiedades emergentes de adaptabilidad, resiliencia y eficiencia. Los tres ejes fundamentales de la empresa colaborativa --\textbf{Ciclo de Vida del Producto}, \textbf{Cadena de Valor} y \textbf{Toma de Decisiones}-- encuentran en este modelo un marco unificador donde el flujo de materiales, información y conocimiento se articula de manera coherente y ágil.
+
+Como síntesis y materialización operativa de este modelo, se ha posicionado al \textbf{Sistema de Ejecución de Manufactura (MES)} --entendido como el núcleo de un sistema de Gestión de Operaciones de Manufactura (MOM) pragmático-- como el \textbf{integrador crítico} entre el mundo del negocio (IT) y el piso de planta (OT). Este MES holónico no es una aplicación monolítica, sino un ecosistema de agentes digitales (gemelos digitales de recursos, órdenes y productos) que negocian, se auto-organizan y ejecutan de manera descentralizada, ofreciendo a las PyMEs un camino viable hacia la agilidad y la inteligencia operativa.
+
+Por lo tanto, se concluye que la adopción de una \textbf{arquitectura holónica} no es una opción teórica, sino una \textbf{condición necesaria} para que las PyMEs industriales puedan competir en un entorno de personalización masiva, variabilidad de la demanda y cadenas de suministro dinámicas. Este modelo proporciona el marco conceptual robusto que permite cerrar la brecha IT/OT de manera práctica, escalable y alineada con los principios de la Industria 4.0.
+
+En el próximo capítulo \textbf{Arquitectura Tecnológica del Holón Recurso} se trasladarán estos principios conceptuales a la descripción de una metodología que permita levantar los modelos de los componentes de la arquitectura holónica para alcanzar una implantación independientemente del nivel de automatización en el piso de planta centrándonos principalmente en el Holón Recurso. 

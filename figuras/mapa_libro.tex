@@ -1,0 +1,44 @@
+\begin{tikzpicture}[
+	node distance=1.2cm and 1.0cm,
+	box/.style={rectangle, draw=black!70, fill=blue!5, rounded corners=3pt, thick, text width=4.5cm, align=center, minimum height=1.1cm, font=\small},
+	partbox/.style={rectangle, draw=black!80, fill=blue!15, rounded corners=4pt, very thick, text width=4.8cm, align=center, minimum height=0.9cm, font=\bfseries\small},
+	annbox/.style={rectangle, draw=gray!60, fill=gray!10, rounded corners=3pt, dashed, text width=15.2cm, align=center, minimum height=0.9cm, font=\small},
+	arrow/.style={-{Stealth[scale=1.0]}, thick, color=blue!60!black},
+	darrow/.style={{Stealth[scale=1.0]}-{Stealth[scale=1.0]}, thick, color=orange!80!black}
+]
+
+% PARTE 1: Conceptos y Ontología
+\node[partbox] (p1) {\textbf{PARTE I}\\Fundamentos y Ontología};
+\node[box, below=0.4cm of p1] (c1) {\textbf{Capítulo 1}\\Transformación Digital en PyMEs Industriales};
+\node[box, below=0.4cm of c1] (c2) {\textbf{Capítulo 2}\\Ontología Formal del Sistema de Producción (PPR / BFO)};
+
+% PARTE 2: Arquitectura Holónica
+\node[partbox, right=1.2cm of p1] (p2) {\textbf{PARTE II}\\Arquitectura Holónica};
+\node[box, below=0.4cm of p2] (c3) {\textbf{Capítulo 3}\\De PROSA y ARTI al Recurso con Conocimiento};
+\node[box, below=0.4cm of c3] (c4) {\textbf{Capítulo 4}\\Arquitectura Tecnológica del Holón Recurso (3 Capas)};
+
+% PARTE 3: Sistema de Gestión Fénix
+\node[partbox, right=1.2cm of p2] (p3) {\textbf{PARTE III}\\Sistema de Gestión Fénix};
+\node[box, below=0.4cm of p3] (c5) {\textbf{Capítulo 5}\\Formalismo AB-TPPN, Costeo ABC y Control Predictivo};
+\node[box, below=0.4cm of c5] (c6) {\textbf{Capítulo 6}\\Lazo Cerrado SCADA, EWMA y Monitor EDR};
+
+% Agrupaciones de fondo
+\begin{scope}[on background layer]
+	\node[draw=blue!40, fill=blue!2, rounded corners=5pt, fit=(p1) (c1) (c2), inner sep=0.25cm] (bg1) {};
+	\node[draw=teal!40, fill=teal!2, rounded corners=5pt, fit=(p2) (c3) (c4), inner sep=0.25cm] (bg2) {};
+	\node[draw=purple!40, fill=purple!2, rounded corners=5pt, fit=(p3) (c5) (c6), inner sep=0.25cm] (bg3) {};
+\end{scope}
+
+% Flujos entre partes
+\draw[arrow] (c2.east) -- node[above, font=\scriptsize, text=black!70] {Semántica PPR} (c3.west);
+\draw[arrow] (c4.east) -- node[above, font=\scriptsize, text=black!70] {Capacidades y Agendas} (c5.west);
+\draw[darrow] (c5.south) to[out=-45, in=-135] node[below, font=\scriptsize, text=black!70] {Lazo Cerrado Telemetría / Calibración} (c6.south);
+
+% Apéndices
+\node[annbox, below=1.2cm of c4] (app) {\textbf{APÉNDICES:}\quad A. Fundamentos de Redes de Petri \quad$\bullet$\quad B. Tablas de Rutas Industriales \quad$\bullet$\quad C. Especificación Declarativa YAML};
+
+\draw[arrow, dashed, color=gray!80] (bg1.south) to[out=-90, in=170] (app.west);
+\draw[arrow, dashed, color=gray!80] (bg2.south) to (app.north);
+\draw[arrow, dashed, color=gray!80] (bg3.south) to[out=-90, in=10] (app.east);
+
+\end{tikzpicture}

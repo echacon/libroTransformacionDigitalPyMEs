@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="202.08083mm"
+   height="73.922203mm"
+   viewBox="0 0 202.08083 73.922203"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   sodipodi:docname="rutaProducto.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="0.92856151"
+     inkscape:cx="399.00426"
+     inkscape:cy="383.92718"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="cm"
+       originx="-116.4983"
+       originy="-177.52325"
+       spacingx="4.9999999"
+       spacingy="5.0000001"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="8"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect15"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-2"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-7" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-4"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-8"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-4" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-1"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-41" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-9"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-80"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-1-4"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-41-2" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-9-2"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-3"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-8" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-2"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-1-2"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-41-9" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-9-4"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-1-4-1"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-41-2-5" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-9-2-9"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-4-6"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-8-3"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-4-5" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-6"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect15-7"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+  </defs>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-30.823509,-46.969693)">
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.32997;paint-order:stroke fill markers"
+       id="rect1"
+       width="44.977921"
+       height="28.727919"
+       x="60.01104"
+       y="65.01104" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow);paint-order:stroke fill markers"
+       d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       id="path1"
+       inkscape:path-effect="#path-effect1"
+       inkscape:original-d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-1);paint-order:stroke fill markers"
+       d="m 40.000002,69.999997 c 16.708334,0.208333 33.416667,0.416666 50.125004,0.624999"
+       id="path1-7"
+       inkscape:path-effect="#path-effect1-9"
+       inkscape:original-d="m 40.000002,69.999997 c 16.708334,0.208333 33.416667,0.416666 50.125004,0.624999"
+       transform="translate(64.874998,9.375002)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-1-4);paint-order:stroke fill markers"
+       d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       id="path1-7-2"
+       inkscape:path-effect="#path-effect1-9-2"
+       inkscape:original-d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       transform="translate(64.874998,-1.649995)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-2);paint-order:stroke fill markers"
+       d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       id="path1-1"
+       inkscape:path-effect="#path-effect1-4"
+       inkscape:original-d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       transform="translate(-0.04791867,9.875001)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-8);paint-order:stroke fill markers"
+       d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       id="path1-4"
+       inkscape:path-effect="#path-effect1-8"
+       inkscape:original-d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       transform="translate(3.8055819e-7,20)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow);paint-order:stroke fill markers"
+       d="m 105,89.999996 h 10 v 5.000001"
+       id="path2" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow);paint-order:stroke fill markers"
+       d="m 69.355741,54.52341 -0.06106,9.846056"
+       id="path3" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       x="70"
+       y="49.999996"
+       id="text3"><tspan
+         sodipodi:role="line"
+         id="tspan3"
+         style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+         x="70"
+         y="49.999996">Reglas</tspan><tspan
+         sodipodi:role="line"
+         style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+         x="70"
+         y="54.233326"
+         id="tspan4">Servicio</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="42.460007"
+       y="75.520569"
+       id="text5"><tspan
+         sodipodi:role="line"
+         id="tspan5"
+         style="stroke-width:0.2"
+         x="42.460007"
+         y="75.520569">Producto</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="42.460007"
+         y="79.753899"
+         id="tspan6">en</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="42.460007"
+         y="83.987228"
+         id="tspan7">Proceso</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="122.3829"
+       y="73.531563"
+       id="text5-1"><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="122.3829"
+         y="73.531563"
+         id="tspan7-7">Producto</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="122.3829"
+         y="77.764893"
+         id="tspan13">o</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="122.3829"
+         y="81.998222"
+         id="tspan14">Prod. en Pro.</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="42.455872"
+       y="89.109093"
+       id="text8"><tspan
+         sodipodi:role="line"
+         id="tspan8"
+         style="stroke-width:0.2"
+         x="42.455872"
+         y="89.109093">Energía</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="45.332172"
+       y="61.979588"
+       id="text9"><tspan
+         sodipodi:role="line"
+         id="tspan9"
+         style="stroke-width:0.2"
+         x="45.332172"
+         y="61.979588">Requerimiento</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="45.332172"
+         y="66.212921"
+         id="tspan10">de</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="45.332172"
+         y="70.446243"
+         id="tspan11">Servicio</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="117.69335"
+       y="89.11116"
+       id="text12"><tspan
+         sodipodi:role="line"
+         id="tspan12"
+         style="stroke-width:0.2"
+         x="117.69335"
+         y="89.11116">Desperdicio</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="122.45731"
+       y="66.149132"
+       id="text15"><tspan
+         sodipodi:role="line"
+         id="tspan15"
+         style="stroke-width:0.2"
+         x="122.45731"
+         y="66.149132">Información</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.32997;paint-order:stroke fill markers"
+       id="rect1-7"
+       width="44.977921"
+       height="28.727919"
+       x="156.83626"
+       y="65.718513" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-3);paint-order:stroke fill markers"
+       d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       id="path3-8"
+       inkscape:path-effect="#path-effect1-2"
+       inkscape:original-d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       transform="translate(95.000001,-0.231262)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-1-2);paint-order:stroke fill markers"
+       d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       id="path1-7-9"
+       inkscape:path-effect="#path-effect1-9-4"
+       inkscape:original-d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       transform="translate(162.37501,10.636041)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-1-4-1);paint-order:stroke fill markers"
+       d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       id="path1-7-2-9"
+       inkscape:path-effect="#path-effect1-9-2-9"
+       inkscape:original-d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       transform="translate(162.37501,-0.38895643)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-8-3);paint-order:stroke fill markers"
+       d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       id="path1-4-5"
+       inkscape:path-effect="#path-effect1-8-6"
+       inkscape:original-d="m 40.000002,69.999997 c 6.666666,0 13.333332,0 19.999999,0"
+       transform="translate(95.000001,20)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-3);paint-order:stroke fill markers"
+       d="m 202.50001,91.261032 h 10 v 5"
+       id="path4" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;marker-end:url(#DartArrow-3);paint-order:stroke fill markers"
+       d="m 169.38631,54.600388 -0.0611,9.84605"
+       id="path5" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       x="167.50002"
+       y="51.261036"
+       id="text3-3"><tspan
+         sodipodi:role="line"
+         id="tspan3-3"
+         style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+         x="167.50002"
+         y="51.261036">Reglas</tspan><tspan
+         sodipodi:role="line"
+         style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+         x="167.50002"
+         y="55.494366"
+         id="tspan4-6">Servicio</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="219.88292"
+       y="74.792603"
+       id="text5-1-0"><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="219.88292"
+         y="74.792603"
+         id="tspan7-7-7">Producto</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="219.88292"
+         y="79.025932"
+         id="tspan13-9">o</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="219.88292"
+         y="83.259262"
+         id="tspan14-3">Prod. en Pro.</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="215.19337"
+       y="90.372208"
+       id="text12-1"><tspan
+         sodipodi:role="line"
+         id="tspan12-7"
+         style="stroke-width:0.2"
+         x="215.19337"
+         y="90.372208">Desperdicio</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="219.95734"
+       y="67.410172"
+       id="text15-8"><tspan
+         sodipodi:role="line"
+         id="tspan15-7"
+         style="stroke-width:0.2"
+         x="219.95734"
+         y="67.410172">Información</tspan></text>
+    <g
+       id="g15"
+       transform="matrix(0.91134375,0,0,1.0002038,13.546249,-0.0213534)">
+      <path
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+         d="m 40.000002,99.728627 c 1.666665,1.757123 3.333328,3.514243 16.666913,4.392813 C 70.000499,105 95.000002,105 108.33335,105.83335 121.6667,106.6667 123.33333,108.33333 125,110"
+         id="path15"
+         inkscape:path-effect="#path-effect15"
+         inkscape:original-d="m 40.000002,99.728627 c 1.666665,1.757123 3.333331,3.514243 4.999997,5.271373 25.0005,0 50.000003,0 75.000001,0 1.6667,1.6667 3.33333,3.33333 5,5" />
+      <path
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+         d="m 40.000002,99.728627 c 1.666665,1.757123 3.333328,3.514243 16.666913,4.392813 C 70.000499,105 95.000002,105 108.33335,105.83335 121.6667,106.6667 123.33333,108.33333 125,110"
+         id="path15-0"
+         inkscape:path-effect="#path-effect15-7"
+         inkscape:original-d="m 40.000002,99.728627 c 1.666665,1.757123 3.333331,3.514243 4.999997,5.271373 25.0005,0 50.000003,0 75.000001,0 1.6667,1.6667 3.33333,3.33333 5,5"
+         transform="matrix(-1,0,0,1,250.00013,-0.15353979)" />
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="126.04542"
+       y="116.50896"
+       id="text16"><tspan
+         sodipodi:role="line"
+         id="tspan16"
+         style="stroke-width:0.2"
+         x="126.04542"
+         y="116.50896">Cadena de Valor</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="126.04542"
+         y="120.74229"
+         id="tspan17">Ruta del Producto</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="82.569244"
+       y="80.889114"
+       id="text18"><tspan
+         sodipodi:role="line"
+         id="tspan18"
+         style="stroke-width:0.2"
+         x="82.569244"
+         y="80.889114">Servicio i</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="176.9117"
+       y="81.178009"
+       id="text19"><tspan
+         sodipodi:role="line"
+         id="tspan19"
+         style="stroke-width:0.2"
+         x="176.9117"
+         y="81.178009">Servicio j</tspan></text>
+  </g>
+</svg>

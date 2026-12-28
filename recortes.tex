@@ -1,0 +1,98 @@
+% Recortes del arquitectura holónica
+
+Planificación programación \parencite{Gou1998,McFarlane2000,Wyns1999,Valckenaers2005}
+MES holónico \parencite{Cheng2004}
+
+\parencite{Chirn2000a}
+
+\parencite{VanBrussel1999}
+\parencite{Indriago2016}
+\parencite{Leitao2004}
+\parencite{Zhang2003,Graesler2017,Valckenaers2020,Barbosa2015b}
+
+
+
+
+\subsubsection{Comparación con otros arquitecturas}
+
+\parencite{Baptista2021,Dutta2022,Li2018}
+
+\cite{Doumeingts1995,Doumeingts1996} State-of-the-art on models, architectures and methodologies
+
+
+
+\cite{Ulieru2000} Fault recovery in distributed manufacturing systems by emergent holonic re-configuration: A fuzzy multi-agent modeling approach
+\cite{Ulieru2000a} A multi-resolution collaborative architecture for web-centric global manufacturing
+
+\cite{Ulieru2001} The Holonic Enterprise as a Collaborative Information Ecosystem
+
+\cite{Ulieru2001a} FIPA holon
+
+
+
+\cite{Ortiz1999} Geram \cite{Bernus1996}
+
+
+\cite{Bernus2015} GERAM
+
+\cite{Gampfer2018} Past, current and future trends in enterprise architecture--A view beyond the horizon
+
+
+\cite{Kang2010, Uysal2021, Li2025, Uysal2021, Stelzer2010}
+
+\cite{Franck2018, Uysal2021, Gong2019, Moghaddam2018a,Lu2016a,Ilin2021}
+
+\cite{Vargas2016} Inter-enterprise architecture as a tool to empower decisionmaking in hierarchical collaborative production planning
+
+
+
+\section{Manufactura Integrada por el Computador (CIM)}
+
+
+El establecimiento de una arquitectura de referencia para la integración de los sistemas de automatización del piso de planta con los sistemas de información empresarial ha estado presente desde la década de los 80 del siglo y dio como resultado varias propuestas de arquitecturas de referencia para la Manufactura Integrada por el Computador (\textbf{CIM}). Estas arquitecturas trataban de establecer una arquitectura de redes de comunicación y equipos de procesamiento específicos para la actividad de control desarrollada y que tenía una estructura jerárquica del proceso de toma de decisiones, reflejada en la pirámide de automatización y que se entiende como el área de Manufactura Apoyada por el Computador (\textbf{CAM}).
+
+\cite{Hitomi1994} describe los principales grupos de funciones apoyadas por el computador para una empresa automatizada en la década de los 80, y que son englobadas dentro del concepto de Automatización (Operación automática), donde automatización es la realización de tareas físicas por máquinas (mecanización), donde el control de la mecanización es ejercido también por máquinas, existiendo tres tipos de automatización: $i$) Mecánica, asociada a la manufactura; $ii$) automatización de procesos, asociada a procesos con transformación continua, por ejemplo la industria química; $iii$) Oficina / Negocios asociada a los procesos del negocio en la empresa. La integración de la automatización de la fábrica con la automatización de los procesos del negocio resulta en la automatización de la empresa.
+
+La automatización de la empresa es apoyada por el computador en las áreas siguientes:
+
+\begin{description}
+	\item[Diseño Asistido por el Computador (Computer-aided Design CAD)] Es el conjunto de aplicaciones utilizadas en el desarrollo de nuevos productos y procesos, con el fin de establecer la viabilidad de un procesos o un producto. Los resultados del CAD son insumos para la ejecución posterior de las actividades de manufactura y producción en general. 
+	\item[Manufactura Asistida por el Computador (Computer-aided Manufacturing CAM)] Es el apoyo al flujo de materiales a lo largo de la cadena de producción. Incluye: adquisición, transporte, manejo de almacenes, control de la producción, procesos, calidad, control de costos, distribución y ventas.
+	\item[Planificación Apoyada por el Computador (Computer-aided planning CAP)] Basado en la elaboración de predicciones de venta, uso de materiales, planificación de: compras, órdenes de producción, ventas, programación de las actividades de producción. 
+\end{description}
+
+La relación entre estas tres áreas se muestra en la Figura \ref{fig:marcoreferenciacimhitomi}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figArquitectura/MarcoReferenciaCIMHitomi}
+	\caption{Marco de Referencia CIM. (Tomado de \cite{Hitomi1994}) }
+	\label{fig:marcoreferenciacimhitomi}
+\end{figure}
+
+
+La manufactura Integrada por el Computador (\textbf{CIM})es entonces un sistema de fabricación estratégico flexible y adaptable al mercado que integra tres funciones y sistemas diferentes --diseño, producción y gestión-- a través de la red de información, utilizando ordenadores \parencite{Hitomi1994}.
+
+El modelo de referencia PERA \parencite{Williams1989} presenta un marco de referencia para CIM ubicándolo en las funciones ligadas directamente con las actividades de producción tal como se ve Figura \ref{fig:cimmodelodereferencia}. 
+Este modelo presenta la empresa con una estructura jerárquica de 6 niveles que van desde el piso de planta hasta los procesos de negocio de más alto nivel. En la Tabla \ref{tab:pera} (Capítulo \ref{cap:la_empresa_de_producción}) se señalan los 6 niveles propuestos en la Arquitectura de Referencia PERA.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figArquitectura/CIMmodelodereferencia}
+	\caption{Marco de Referencia CIM segun PERA. (Tomado de \cite{Williams1989})}
+	\label{fig:cimmodelodereferencia}
+\end{figure}
+
+Este marco de referencia se basa en un conjunto de principios que son: \parencite{Williams1989}
+
+\begin{enumerate}
+	\item El control es jerárquico, aunque el número de niveles sea arbitrario.
+	\item Las funciones de control deben ser estandarizadas.
+	\item Los objetos como partes, materiales, máquinas, herramientas, energía, tiempo, personal deben ser codificados para su identificación y localización.
+	\item Los métodos de adquisición y procesamiento de la información deben ser transparentes.
+	\item Las interfaces e interacciones entre niveles del sistema de gestión deben ser estandarizadas para el control, transferencia de datos y comunicación.
+	\item Los datos usados por los sistemas que generan controles deben tener formatos estándares.
+	\item Deben existir procedimientos estándares para la recuperación tanto del ``hardware'' como de los sistemas.    
+\end{enumerate}
+
+

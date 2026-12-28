@@ -1,0 +1,206 @@
+
+\begin{verbatim}
+	
+# ============================================================
+# TAXONOMÍA DEL NEGOCIO - PINTURAS ALCOR
+# Versión: 1.0
+# Fecha: 2024
+# ============================================================
+# Este archivo define las familias de productos, los patrones
+# de ruta y los recursos de la planta.
+#
+# Instrucciones de modificación:
+# - Mantener la indentación (espacios, no tabs)
+# - Respetar los nombres de las operaciones (DIS, MOL, etc.)
+# - No eliminar secciones completas, solo modificar contenido
+# ============================================================
+
+# 1. FAMILIAS DE PRODUCTO
+familias:
+	- nombre: "Látex"
+		descripcion: "Pinturas al agua para interiores y exteriores. Base acrílica o vinílica."
+
+	- nombre: "Esmalte Sintético"
+	  descripcion: "Pinturas al solvente base resina alquídica. Alto brillo y resistencia."
+
+	- nombre: "Sellador/Imprimante"
+	  descripcion: "Productos para sellado y preparación de superficies. Alta carga de sólidos."
+
+	- nombre: "Barniz/Laca"
+	  descripcion: "Productos transparentes o traslúcidos para protección y acabado."
+
+	- nombre: "Alta Calidad"
+	  descripcion: "Pinturas de alto rendimiento, acabado automotriz o similares."
+
+	- nombre: "Texturada"
+	  descripcion: "Revestimientos con textura, plásticos, antiadherentes."
+
+# 2. TIPOS DE OPERACIÓN
+tipos_operacion:
+	- codigo: "DIS"
+      descripcion: "Dispersión - Mezcla inicial de alta velocidad para formar pasta"
+
+	- codigo: "MOL"
+	  descripcion: "Molienda - Reducción del tamaño de partícula de pigmentos"
+
+	- codigo: "DIL"
+	  descripcion: "Dilución/Ajuste - Llevar a viscosidad y color final"
+
+	- codigo: "DIS2"
+	  descripcion: "Segunda Dispersión - Redispersión de pasta ya molida"
+
+	- codigo: "DIS_BAJA"
+ 	  descripcion: "Dispersión baja velocidad - Para incorporar texturizantes sin romperlos"
+
+# 3. PATRONES DE RUTA
+patrones:
+	# Familia Látex
+	- nombre: "DIS-DIL"
+	  descripcion: "Ruta estándar para látex. Dispersión directa y dilución."
+	  familia: "Látex"
+	  operaciones: ["DIS", "DIL"]
+	  transiciones:
+		- nombre: "DIS_a_DIL"
+		  desde: "DIS"
+		  hacia: "DIL"
+
+	# Familia Esmalte Sintético
+	- nombre: "DIS-MOL-DIL"
+	  descripcion: "Ruta completa para esmaltes. Dispersión, molienda y dilución."
+	  familia: "Esmalte Sintético"
+	  operaciones: ["DIS", "MOL", "DIL"]
+	  transiciones:
+		- nombre: "DIS_a_MOL"
+		  desde: "DIS"
+		  hacia: "MOL"
+		- nombre: "MOL_a_DIL"
+		  desde: "MOL"
+		  hacia: "DIL"
+
+	# Familia Sellador/Imprimante
+	- nombre: "DIS-MOL-DIL (Grueso)"
+	  descripcion: "Ruta para selladores. Similar a esmaltes pero con molienda menos exigente."
+	  familia: "Sellador/Imprimante"
+	  operaciones: ["DIS", "MOL", "DIL"]
+	  transiciones:
+	  	- nombre: "DIS_a_MOL"
+		  desde: "DIS"
+		  hacia: "MOL"
+		- nombre: "MOL_a_DIL"
+		  desde: "MOL"
+		  hacia: "DIL"
+
+	# Familia Barniz/Laca
+	- nombre: "DIS-DIL (Sin Molienda)"
+	  descripcion: "Ruta para barnices. No requieren molienda de pigmentos."
+	  familia: "Barniz/Laca"
+	  operaciones: ["DIS", "DIL"]
+	  transiciones:
+		- nombre: "DIS_a_DIL"
+		  desde: "DIS"
+		  hacia: "DIL"
+
+	# Familia Alta Calidad
+	- nombre: "DIS-MOL-DIS-DIL"
+	  descripcion: "Ruta para alta calidad. Doble dispersión para óptimo acabado."
+	  familia: "Alta Calidad"
+	  operaciones: ["DIS", "MOL", "DIS2", "DIL"]
+	  transiciones:
+		- nombre: "DIS_a_MOL"
+		  desde: "DIS"
+		  hacia: "MOL"
+		- nombre: "MOL_a_DIS2"
+		  desde: "MOL"
+		  hacia: "DIS2"
+		- nombre: "DIS2_a_DIL"
+		  desde: "DIS2"
+		  hacia: "DIL"
+	
+	# Familia Texturada
+	- nombre: "DIS-DIL-DISBAJA"
+	  descripcion: "Ruta para texturadas. Dispersión final a baja velocidad para incorporar textura."
+	  familia: "Texturada"
+	  operaciones: ["DIS", "DIL", "DIS_BAJA"]
+	  transiciones:
+		- nombre: "DIS_a_DIL"
+		  desde: "DIS"
+		  hacia: "DIL"
+		- nombre: "DIL_a_DISBAJA"
+		  desde: "DIL"
+		  hacia: "DIS_BAJA"
+
+# 4. RECURSOS DE PLANTA
+recursos:
+	- nombre: "Dispersor Principal"
+	  tipo: "DISPERSOR_ALTA"
+	  descripcion: "Dispersor Cowles de 50 HP. Ideal para pastas concentradas de esmaltes y látex."
+	  puede_hacer: ["DIS", "DIS2"]
+
+	- nombre: "Dispersor Secundario"
+	  tipo: "DISPERSOR_MEDIA"
+	  descripcion: "Dispersor de 25 HP para ajustes y productos de menor viscosidad."
+	  puede_hacer: ["DIS", "DIL"]
+	
+	- nombre: "Dispersor de Texturas"
+	  tipo: "DISPERSOR_BAJA"
+	  descripcion: "Equipo de baja velocidad con paleta ancha. Para incorporar texturas sin romper."
+	  puede_hacer: ["DIS_BAJA", "DIL"]
+	
+	- nombre: "Molino de Bolas Horizontal"
+	  tipo: "MOLINO_BOLAS"
+	  descripcion: "Molino horizontal de bolas. Para molienda fina (esmaltes de alta calidad)."
+	  puede_hacer: ["MOL"]
+	
+	- nombre: "Molino Vertical"
+	  tipo: "MOLINO_VERTICAL"
+	  descripcion: "Molino vertical de arena. Para molienda media (selladores, imprimantes)."
+	  puede_hacer: ["MOL"]
+	
+	- nombre: "Tanque de Dilución 5000L"
+	  tipo: "TANQUE_MEZCLA"
+	  descripcion: "Tanque de 5000 L con agitador. Para ajustes finales y diluciones de lotes grandes."
+	  puede_hacer: ["DIL"]
+	
+	- nombre: "Tanque de Dilución 2000L"
+	  tipo: "TANQUE_MEZCLA"
+	  descripcion: "Tanque de 2000 L con agitador. Para lotes pequeños y productos especiales."
+	  puede_hacer: ["DIL"]
+\end{verbatim}
+
+
+\subsection*{Instrucciones de uso}
+
+Para cargar este archivo en el sistema FÉNIX, el personal de planta debe:
+
+\begin{enumerate}
+	\item Acceder al módulo de administración del sistema
+	\item Seleccionar ``Importar Taxonomía'' en el menú de configuración
+	\item Elegir el archivo \emph{taxonomia\_pinturas.yaml}
+	\item Revisar el resumen de importación (número de familias, patrones, recursos)
+	\item Confirmar la operación
+\end{enumerate}
+
+El sistema validará automáticamente la consistencia del archivo:
+\begin{itemize}
+	\item Que todas las familias referenciadas en patrones existan
+	\item Que todas las operaciones referenciadas en transiciones existan
+	\item Que los recursos tengan tipos válidos
+\end{itemize}
+
+En caso de error, el sistema mostrará un mensaje indicando la línea y el tipo de error, permitiendo la corrección directa del archivo YAML.
+
+\subsection*{Ejemplo de extensión: Nuevo producto}
+
+Cuando se incorpora un nuevo producto, por ejemplo un "Esmalte Acrílico de Alta Resistencia", el personal de planta solo necesita:
+
+\begin{enumerate}
+	\item Verificar si pertenece a una familia existente (Esmalte Sintético)
+	\item Si es así, no requiere modificar la taxonomía; solo crear el producto en el sistema asignándole la familia correspondiente
+	\item Si la familia no existe, agregar una nueva entrada en la sección `familias` y su patrón asociado
+\end{enumerate}
+
+Esta flexibilidad permite que la taxonomía evolucione con el negocio sin intervención técnica especializada.
+
+\subsection*{Correspondencia con la tabla de rutas}
+
+El lector puede verificar que los patrones definidos en el archivo YAML corresponden exactamente a las rutas presentadas en la Tabla \ref{tab:rutas_pinturas} del Anexo A. Esta correspondencia no es casual: el archivo es la implementación directa de la taxonomía identificada durante la elicitación en campo, y constituye el ``modelo del producto'' que FÉNIX utilizará para planificar y supervisar la producción según lo descrito en la sección \ref{sec:propuesta-ontologia}.

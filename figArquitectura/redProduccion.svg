@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="250.11038mm"
+   height="50.541481mm"
+   viewBox="0 0 250.11038 50.541481"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   sodipodi:docname="redProduccion.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="0.79107744"
+     inkscape:cx="504.3754"
+     inkscape:cy="248.3954"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="cm"
+       originx="-56.999984"
+       originy="-111.71724"
+       spacingx="5.0000001"
+       spacingy="4.9999999"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="8"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <marker
+       style="overflow:visible"
+       id="Triangle"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Triangle-7"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-3" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Triangle-7-5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-3-6" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Triangle-7-2"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-3-3" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Triangle-7-4"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-3-69" />
+    </marker>
+  </defs>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-15.081246,-29.55852)">
+    <g
+       id="g2">
+      <rect
+         style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+         id="rect1"
+         width="79.999992"
+         height="40"
+         x="39.999996"
+         y="40" />
+      <path
+         style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+         d="M 39.999997,60.000001 H 119.99999"
+         id="path1" />
+      <text
+         xml:space="preserve"
+         style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+         x="79.998955"
+         y="50"
+         id="text1"><tspan
+           sodipodi:role="line"
+           id="tspan1"
+           style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+           x="79.998955"
+           y="50">Sistema Decisorio</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+         x="79.92144"
+         y="70"
+         id="text2"><tspan
+           sodipodi:role="line"
+           id="tspan2"
+           style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+           x="79.92144"
+           y="70">Proceso físico</tspan></text>
+    </g>
+    <g
+       id="g2-2"
+       transform="translate(120)">
+      <rect
+         style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+         id="rect1-9"
+         width="79.999992"
+         height="40"
+         x="39.999996"
+         y="40" />
+      <path
+         style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+         d="M 39.999997,60.000001 H 119.99999"
+         id="path1-6" />
+      <text
+         xml:space="preserve"
+         style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+         x="79.998955"
+         y="50"
+         id="text1-6"><tspan
+           sodipodi:role="line"
+           id="tspan1-2"
+           style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+           x="79.998955"
+           y="50">Sistema Decisorio</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+         x="79.92144"
+         y="70"
+         id="text2-7"><tspan
+           sodipodi:role="line"
+           id="tspan2-4"
+           style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+           x="79.92144"
+           y="70">Proceso físico</tspan></text>
+    </g>
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;marker-end:url(#Triangle);paint-order:stroke fill markers"
+       d="m 15.719594,70.049609 24.280405,-0.04961"
+       id="path2" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;marker-end:url(#Triangle-7);paint-order:stroke fill markers"
+       d="m 240.20101,70.098495 24.28041,-0.04961"
+       id="path2-5" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;marker-end:url(#Triangle-7-5);paint-order:stroke fill markers"
+       d="m 240.20101,50.102629 24.28041,-0.04961"
+       id="path2-5-0" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;marker-end:url(#Triangle-7-2);paint-order:stroke fill markers"
+       d="m 15.08145,50.141506 24.28041,-0.04961"
+       id="path2-5-8" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;marker-start:url(#Triangle-7);marker-end:url(#Triangle-7);paint-order:stroke fill markers"
+       d="m 121.31419,50.053742 h 34.78378"
+       id="path3" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;marker-start:url(#Triangle-7-4);marker-end:url(#Triangle-7-4);paint-order:stroke fill markers"
+       d="m 121.31419,70.000002 h 34.78378"
+       id="path3-6" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="138.67818"
+       y="49.006779"
+       id="text3"><tspan
+         sodipodi:role="line"
+         id="tspan3"
+         style="stroke-width:0.2"
+         x="138.67818"
+         y="49.006779">Flujo de</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="138.67818"
+         y="53.240108"
+         id="tspan4">mensajes</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="138.67818"
+       y="69.373688"
+       id="text5"><tspan
+         sodipodi:role="line"
+         id="tspan5"
+         style="stroke-width:0.2"
+         x="138.67818"
+         y="69.373688">Flujo de</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="138.67818"
+         y="73.607018"
+         id="tspan6">materiales</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="52.023647"
+       y="32.688824"
+       id="text7"><tspan
+         sodipodi:role="line"
+         id="tspan7"
+         style="stroke-width:0.2"
+         x="52.023647"
+         y="32.688824">Unidad</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="52.023647"
+         y="36.922153"
+         id="tspan8">autónoma i</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="172.42926"
+       y="32.688824"
+       id="text7-3"><tspan
+         sodipodi:role="line"
+         id="tspan7-1"
+         style="stroke-width:0.2"
+         x="172.42926"
+         y="32.688824">Unidad</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="172.42926"
+         y="36.922153"
+         id="tspan8-0">autónoma j</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="25.702703"
+       y="66.837097"
+       id="text9"><tspan
+         sodipodi:role="line"
+         id="tspan9"
+         style="stroke-width:0.2"
+         x="25.702703"
+         y="66.837097">Insumos</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="25.702703"
+         y="71.070427"
+         id="tspan10">+</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="25.702703"
+         y="75.303757"
+         id="tspan11">energía</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="253.36931"
+       y="68.408371"
+       id="text12"><tspan
+         sodipodi:role="line"
+         id="tspan12"
+         style="stroke-width:0.2"
+         x="253.36931"
+         y="68.408371">Productos</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="27.602497"
+       y="44.916889"
+       id="text13"><tspan
+         sodipodi:role="line"
+         id="tspan13"
+         style="stroke-width:0.2"
+         x="27.602497"
+         y="44.916889">Solicitudes</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="255.68579"
+       y="48.015625"
+       id="text14"><tspan
+         sodipodi:role="line"
+         id="tspan14"
+         style="stroke-width:0.2"
+         x="255.68579"
+         y="48.015625">Reportes</tspan></text>
+  </g>
+</svg>

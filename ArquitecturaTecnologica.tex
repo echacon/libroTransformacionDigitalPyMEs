@@ -1,0 +1,408 @@
+\chapter{La Arquitectura Interna de la Unidad Holónica de Producción: Del Conocimiento Operacional al Gemelo Digital}
+
+
+\section{Introducción}
+
+En los capítulos anteriores se construyó el vocabulario y el contexto. El lector conoce ya qué es un holón, cómo se relacionan entre sí el holón recurso, el holón producto y el holón proceso, y cómo esas relaciones se manifiestan en una planta concreta. Sabe, por ejemplo, que en la fábrica de pinturas una olla que recorre los postes de dispersión y molienda es un holón producto, que el molino es un holón recurso, y que la secuencia DIS-MOL-DIL que describe cómo se fabrica un esmalte específico es un holón proceso.
+
+Lo que no se ha abierto todavía es el holón recurso por dentro. Hasta aquí lo hemos tratado como una unidad --algo que tiene capacidades, que negocia compromisos, que ejecuta actividades--, la \textbf{Unidad Holónica de Producción}. En este capítulo se examina su arquitectura interna: cómo está organizado, qué funciones cumple cada parte, y cómo esas partes trabajan juntas para que el holón pueda hacer lo que se espera de él.
+
+Esa arquitectura tiene tres capas: $i)$ La capa superior gestiona los compromisos de producción; negocia qué va a producir, cuándo, y con qué recursos, cumpliendo las funciones que en la literatura se asocian al MES/MOM. $ii)$ La capa intermedia supervisa la ejecución y coordina las interacciones entre holones, operando como un centro de control interno, que en empresas con un cierto grado de automatización se asocian al SCADA. $iii)$ La capa inferior es donde ocurre la actividad física -- los equipos, los operadores, los sensores -- supervisada y conectada al resto de la arquitectura. En la Figura \ref{fig:arqholonrecurso} se muestra la arquitectura del \textbf{Holón Recurso} y como se relaciona con los otros holones de la arquitectura holónica utilizada. 
+
+\begin{figure}[th]
+	\centering
+	\input{figuras/arq_holon_recurso_tikz}
+	\caption{Arquitectura del Holón Recurso}
+	\label{fig:arqholonrecurso}
+\end{figure}
+
+
+Pero este capítulo no describe esa arquitectura de manera abstracta. La construye siguiendo el recorrido que haría un especialista en automatización que llega por primera vez a una PyME con el encargo de implementarla. Ese recorrido comienza por lo más general: la cadena de valor de la empresa y los modelos IDEF de sus procesos principales. Son herramientas sencillas y visuales que cumplen una función doble: $i)$ le dan al especialista una visión estructurada del negocio, y $ii)$ le demuestran al jefe de planta y a los operadores que están siendo escuchados y comprendidos en su propio lenguaje. Esa confianza es el prerequisito de todo lo que viene después.
+
+Desde ahí el recorrido se hace más específico: la identificación de las unidades funcionales  --los recursos de la planta-- y la descripción de sus procedimientos internos. El especialista guía esa conversación con preguntas precisas, y lo que emerge de ella es, sin necesidad de nombrarlo así, una red de Petri: estados, transiciones, condiciones de avance, duraciones. El operador describe su proceso, el especialista lo estructura formalmente. Finalmente, el modelo del producto --las etapas que debe atravesar para transformarse de materia prima en producto terminado-- conecta los recursos con lo que producen y completa la base sobre la cual se construye el gemelo digital del holón.
+
+Es importante precisar el propósito de este capítulo. La arquitectura holónica de tres capas no es aquí el objeto de estudio sino el destino. Lo que se describe es la metodología que permite construir, a partir del conocimiento operacional de una PyME concreta, el conjunto de modelos que esa arquitectura necesita para funcionar: el modelo del proceso, el modelo del producto, el modelo de los recursos y sus interacciones. Ese conjunto de modelos constituye el gemelo digital del sistema de producción, y es lo que finalmente se despliega sobre la plataforma tecnológica.
+
+Esa plataforma no es abstracta. A lo largo de este libro se ha desarrollado en paralelo un sistema de software genérico para PyMEs que implementa la arquitectura holónica descrita. La metodología que se presenta en este capítulo es precisamente el proceso mediante el cual una PyME concreta --con su proceso específico, sus recursos particulares y su nivel de automatización propio-- se convierte en una instancia operativa de ese sistema. El especialista que sigue esta metodología no está diseñando una solución desde cero: está configurando, a partir del conocimiento extraído de la planta, los modelos que el sistema necesita para gestionar, supervisar y planificar esa producción específica, entonces, el especialista es esencialmente un traductor: toma el conocimiento operacional en lenguaje natural y lo vierte en los moldes formales que el sistema puede interpretar. Sin ese trabajo previo de elicitación y formalización, la arquitectura existe como concepto pero no puede operar sobre ninguna realidad productiva concreta.
+
+El Ciclo de Vida del proceso de implantación del sistema se muestra en la Figura \ref{fig:ciclodevidamodelos}, que va desde $i)$ la recopilación de información denominada \textbf{Elicitación de los Modelos}, que luego será validada su completitud, coherencia de las relaciones en la etapa $ii)$ \textbf{Validación de la consistencia}, $iii)$ en la etapa siguiente se realiza el despliegue en la plataforma tomando en cuenta los modos de interacción con el piso de planta, en $iv)$ el sistema apoyará las actividades de planificación de la producción, su seguimiento y la evaluación de resultados  para finalmente en $v)$ generar ajustes a los modelos en cuanto a su parametrización. La introducción de modificaciones en la planta, incorporación de nuevos productos se hacen como una recopilación de información suplementaria para ser incorporados al conocimiento del sistema.
+
+\begin{figure}[th]
+	\centering
+	\input{figuras/ciclo_de_vida_modelos_tikz}
+	\caption{Ciclo de Vida de la Implantación del Sistema de Gestión de Operaciones}
+	\label{fig:ciclodevidamodelos}
+\end{figure}
+
+
+\section{La metodología de elicitación en campo}
+
+El especialista que llega por primera vez a una PyME con el encargo de implementar el sistema enfrenta un problema práctico: necesita información muy precisa ---estados, transiciones, capacidades, procedimientos--- de personas que nunca han pensado en su trabajo en esos términos. Un operador sabe perfectamente cómo opera su molino; no sabe, ni necesita saber, que lo que describe es una máquina de estados. La metodología de elicitación resuelve esa tensión: permite recoger el conocimiento operacional en el lenguaje natural de quienes lo poseen, y estructurarlo progresivamente en los modelos formales que el sistema necesita.
+
+El hilo conductor de esa conversación son cinco preguntas. Son preguntas que cualquier jefe de planta reconoce como legítimas y pertinentes, que no requieren ningún vocabulario técnico especial para ser respondidas, y que juntas cubren exactamente el espacio de información necesario para construir el gemelo digital del sistema de producción. Las primeras cuatro abren las dimensiones internas del modelo: la taxonomía del negocio, la estructura de sus rutas, el comportamiento interno de sus recursos, y las relaciones entre ellos. La quinta abre el modelo hacia afuera: cómo la producción se articula con el resto de la empresa.
+
+Para ilustrar la metodología seguiremos el caso de \textbf{Pinturas Alcor}, la empresa que hemos venido analizando en el capítulo anterior. Es una PyME con un proceso de fabricación por lotes, un portafolio diverso de productos ---esmaltes, látex, barnices--- y un nivel de automatización moderado, típico del segmento. Sus características la hacen un caso representativo: lo que el especialista aprende en Pinturas Alcor es transferible, con los ajustes propios de cada contexto, a la mayoría de las PyMEs industriales.
+
+\subsection{¿Qué tipos de producto fabrican? --- La taxonomía del negocio}
+\label{ss:taxonomia}
+
+La primera pregunta parece simple, y esa es precisamente su virtud. Preguntar qué tipos de producto fabrica la empresa abre una conversación sobre la diversidad del negocio que revela, sin necesidad de solicitarlo explícitamente, la estructura profunda de su operación.
+
+La respuesta inicial suele ser una lista. La empresa de pinturas fabrica esmaltes, látex, barnices, selladores. Pero cuando el especialista indaga más ---¿en qué se diferencian? ¿todos pasan por los mismos equipos? ¿todos requieren los mismos pasos?--- emerge algo más útil que una lista: una \textbf{taxonomía}. Los esmaltes alquídicos comparten una ruta que no comparten los látex; los barnices de alta viscosidad requieren un proceso de molienda que los selladores no necesitan. Esas diferencias no son anecdóticas; son la base sobre la cual el modelo distinguirá entre tipos de producto y asignará rutas.
+
+En términos del modelo que se está construyendo, lo que emerge de esta primera pregunta es el catálogo de \textbf{tipos de holón producto}: las familias de productos que la empresa fabrica, caracterizadas por las rutas que pueden seguir y los recursos que requieren. Dos productos del mismo tipo comparten estructura de ruta aunque difieran en sus parámetros específicos ---formulación, color, viscosidad objetivo. Identificar esos tipos es el primer paso para construir el modelo del producto, porque permite trabajar con patrones en lugar de casos individuales.
+
+La conversación en este punto es con la dirección o con el área técnica: quienes conocen el portafolio completo y pueden explicar las diferencias que importan desde el punto de vista del proceso. El resultado concreto de esta subsección es un mapa del portafolio organizado por familias, con las diferencias de proceso que justifican cada agrupación.
+
+\subsection{¿Cuál es la ruta de cada tipo? --- Los patrones estructurales del holón proceso}
+\label{ss:rutas}
+
+La segunda pregunta desciende desde la taxonomía del negocio hacia la estructura de cada familia de productos. Para cada tipo identificado en la pregunta anterior, el especialista pregunta: ¿por dónde pasa? ¿qué le ocurre en cada etapa? ¿en qué orden?
+
+La respuesta describe una secuencia de etapas: el producto entra al almacén de insumos, pasa a dispersión, luego a molienda, luego a dilución y ajuste, luego a envasado. Cada etapa tiene un nombre que los operadores conocen, ocurre en un recurso específico, y produce una transformación reconocible en el material. El especialista registra esa secuencia y pregunta por las variantes: ¿hay productos de esta familia que se salten alguna etapa? ¿hay etapas que puedan realizarse en más de un equipo? ¿hay condiciones que determinen qué camino toma el producto?
+
+Lo que emerge de esta conversación es el \textbf{holón proceso} de cada tipo de producto: la secuencia de etapas que define su ruta, con sus variantes y sus condiciones de bifurcación. En términos formales, es un grafo dirigido donde los nodos son etapas de transformación y los arcos representan el flujo del material entre ellas. Ese grafo es el patrón estructural del tipo; cada lote de producción será una instancia concreta de ese patrón, con sus parámetros específicos y sus recursos asignados.
+
+Esta segunda pregunta se responde mejor con el jefe de planta que con la dirección, y conviene hacerlo caminando por la planta: el recorrido físico del material es la ruta del producto expresada en el espacio, y verla en terreno ayuda a detectar etapas implícitas que el interlocutor no habría mencionado porque las da por obvias ---el enfriamiento entre dos procesos, la espera de resultado de laboratorio, el trasvase manual entre equipos.
+
+\subsection{¿Cómo se hace en el recurso? --- El procedimiento interno del holón recurso}
+
+La tercera pregunta es la más detallada y la que requiere más tiempo. Para cada recurso que aparece en las rutas identificadas, el especialista pregunta al operador que lo conoce: ¿cómo se hace aquí? ¿qué pasa desde que llega el material hasta que está listo para pasar a la siguiente etapa?
+
+La respuesta es una narración. El operador describe lo que hace: carga el equipo, verifica la temperatura, activa el agitador, espera que la mezcla alcance cierta consistencia, toma una muestra, la evalúa, ajusta si es necesario, descarga. Esa narración contiene, sin nombrarlo así, la estructura formal del proceso: una secuencia de \textbf{estados} por los que pasa el recurso ---cargando, procesando, verificando, ajustando, descargando---, las \textbf{condiciones} que determinan cuándo se pasa de un estado al siguiente, y las \textbf{duraciones típicas} de cada fase.
+
+El especialista escucha esa narración y la estructura en un diagrama que puede mostrar al operador para que lo valide: esto es lo que entendí, ¿es así? Esa validación es el momento más importante de la elicitación. El operador corrige lo que está mal, agrega lo que falta, y al hacerlo se convierte en coautor del modelo. Lo que emerge de esa conversación es el \textbf{modelo del proceso} del holón recurso: la representación formal de su comportamiento durante la ejecución de una etapa, que el sistema utilizará para supervisar la ejecución en tiempo real y detectar desviaciones.
+
+Una observación práctica: los operadores suelen omitir espontáneamente las situaciones de excepción ---qué pasa cuando el equipo falla, cuando el material no cumple la especificación, cuando falta un insumo. Esas situaciones deben preguntarse explícitamente, porque son las que determinan los estados de indisponibilidad y los procedimientos de recuperación que el modelo debe contemplar. Una técnica útil es, después de que el operador ha descrito el flujo normal, preguntar: ``Imaginemos que algo sale mal aquí. ¿Qué es lo peor que puede pasar? ¿Y entonces qué hace?'' Esto suele abrir la puerta a los estados de fallo y recuperación.
+
+\subsection{¿Cómo se relacionan los recursos entre sí? --- Las interacciones y el trasvase}
+\label{sec:cap4:conectividad}
+
+La cuarta pregunta amplía el foco desde el recurso individual hacia el sistema. Los recursos no operan de manera aislada: el producto se mueve entre ellos, y ese movimiento tiene su propia lógica, sus propias condiciones y sus propias fuentes de variabilidad. La pregunta es: ¿cómo pasa el material de un recurso al siguiente? ¿qué tiene que ocurrir en el primero para que el segundo pueda recibirlo? ¿qué pasa si el segundo no está disponible cuando el primero termina?
+
+Las respuestas revelan los \textbf{patrones de interacción} entre holones recurso: si el trasvase es sincronizado y el segundo recurso debe estar listo antes de que el primero termine, o si hay un tanque pulmón que desacopla su operación; si dos recursos operan en co-actividad sostenida sobre el mismo material, o si la siguiente etapa solo puede comenzar después de recibir un resultado externo ---el análisis de laboratorio, la medición de viscosidad. Esos patrones determinan la lógica de coordinación que el sistema debe implementar para planificar y supervisar la producción de manera coherente.
+
+Esta cuarta pregunta suele hacerse en conversación conjunta con varios operadores al mismo tiempo, porque las interacciones entre recursos son frecuentemente fuente de malentendidos: cada operador conoce bien su propio proceso pero tiene una visión parcial de lo que ocurre antes y después. La conversación conjunta permite que esas visiones parciales se complementen y que emerjan los acuerdos tácitos ---y los desacuerdos--- que gobiernan la coordinación en la planta. A menudo, en esas conversaciones conjuntas los propios operadores descubren que no estaban completamente alineados sobre cómo debía ocurrir una transferencia, y el modelo resultante no solo refleja la realidad sino que la mejora al hacer explícitos los acuerdos.
+
+Al finalizar las cuatro preguntas anteriores, el especialista tiene en sus manos el material necesario para construir los tres modelos internos del gemelo digital: el modelo del recurso, que describe las unidades funcionales de la planta y sus capacidades; el modelo del producto, que describe las rutas de cada familia y sus variantes; y el modelo del proceso, que describe el comportamiento interno de cada recurso durante la ejecución de una etapa. Pero ese modelo interno no es suficiente por sí solo. La quinta pregunta lo completa abriéndolo hacia el resto de la empresa.
+
+\subsection{¿Cómo se conecta la producción con el negocio? --- La integración con ventas, compras y planificación}
+
+La unidad de producción no opera en el vacío. Recibe solicitudes del negocio y devuelve compromisos que el resto de la empresa debe poder cumplir con sus clientes. Entender cómo ocurre esa interfaz es tan importante como entender el proceso productivo en sí, porque es ahí donde se originan algunas de las fricciones más costosas en una PyME industrial. De esta conversación emergen los \textbf{documentos de interfaz} que formalizan (o deberían formalizar) la relación entre producción y el resto de la empresa: la orden de producción, la solicitud de materiales, el parte de producción. Incluso si actualmente son informales --un correo, un mensaje de WhatsApp, una hoja manuscrita--, el especialista los identifica como los puntos de contacto que el sistema deberá estandarizar.
+
+La pregunta que el especialista formula en este punto es deliberadamente amplia: ¿cómo llega una solicitud de producción a la planta, y cómo sabe el resto de la empresa qué puede esperarse de ella? La respuesta revela los desajustes más comunes. Ventas suele comprometer fechas y volúmenes sin consultar la capacidad real disponible. Compras adquiere materiales sin saber con precisión cuándo y en qué cantidades los necesitará producción. La planificación opera sobre estimaciones que nadie ha validado contra la realidad del proceso. Esas fricciones no son fallas de las personas sino consecuencias naturales de operar sin un modelo compartido de la capacidad productiva.
+
+Lo que FÉNIX\footnote{\textbf{FÉNIX} es un sistema desarrollado para el apoyo a la gestión de operaciones de PyMEs. Fue iniciado en el año 2006, luego se hizo una versión para el seguimiento de operaciones en el año 2012 y ahora integra planificación y seguimiento de las operaciones y la integración con los procesos del negocio.} habilita, una vez que el modelo está completo, es precisamente ese modelo compartido. Ventas no estima: consulta al planificador y recibe una cotización basada en la capacidad real disponible y los compromisos existentes. Compras no adquiere por intuición: recibe de la planificación las necesidades de materiales derivadas de las órdenes confirmadas, con sus cantidades y sus fechas. La planificación no opera sobre supuestos: opera sobre el estado actual de los holones recurso, sus capacidades declaradas y su historial de ejecución.
+
+El especialista debe identificar en esta conversación los documentos que formalizan esa interfaz: la orden de producción que dispara la fabricación de un lote, la solicitud de materiales que activa una compra, el reporte de producción que actualiza el inventario de producto terminado. Esos documentos son los puntos de contacto entre el sistema de producción y el resto del negocio, y son también los que FÉNIX deberá generar, procesar y archivar para cerrar el ciclo de integración.
+
+Al completar las cinco preguntas, el especialista tiene una visión integral de la empresa: no solo cómo produce, sino cómo esa producción se articula con las decisiones de ventas, las necesidades de compras y los compromisos con los clientes. Ese es el perímetro completo del gemelo digital que el sistema necesita para operar como un MES integrado, y no simplemente como un sistema de seguimiento de planta. La sección siguiente describe cómo todo ese material, recogido en lenguaje natural, se transforma en representaciones formales que el sistema puede ejecutar.
+
+
+
+\section{Del procedimiento verbal al modelo formal}
+
+Las cinco preguntas han producido un volumen importante de información en lenguaje natural. Esa información, valiosa pero no ejecutable por un sistema, debe ahora transformarse en modelos formales, donde se especifican comportamientos, flujos e interacciones que deben ser validados para luego proseguir al paso de implementación, donde sistemas y equipos aseguran los flujos y una operación armónica entre todas las unidades que pertenecen a la organización. La visión global de la empresa viene dada por las interacciones entre \emph{procesos del negocio} y los \emph{procesos de producción}. La descripción formal representada mediante diagramas gráficos es fácilmente entendible por los participantes. 
+
+Centrándonos en las interacciones entre los procesos de producción y los procesos del negocio, la unidad enlace entre ambos mundos es la unidad o unidades que realizan las actividades de \emph{planificación y programación de la producción}. La respuesta a la quinta pregunta revela quién ocupa hoy ese rol y con qué herramientas. En Pinturas Alcor, es el jefe de producción quien se reúne cada lunes con ventas para ajustar la semana; en otras empresas puede ser el dueño o un comité. Para empresas más grandes es un \emph{departamento de planificación y programación} el que interactúa con las otras unidades del negocio.
+
+En el ejemplo que estamos desarrollando, la Unidad de Planificación y Programación de Producción trabaja como una Unidad de Apoyo Técnico que tiene intercambios periódicos con Ventas, Compras, y está vinculada al Departamento de Producción. En un inicio, para tener la visión general usaremos \textbf{IDEF0} para la descripción de las funciones en las distintas unidades con sus interacciones y la \textbf{Cadena de Valor} para describir el flujo de materiales / energía. Estos dos herramientas permiten la verificación de la información y la enumeración de los principales objetos/entidades a ser formalizados.
+
+\subsection{El modelado de alto nivel de los procesos del negocio usando los conceptos de Cadena de Valor e IDEF0}  
+
+En el capitulo \ref{cap:la_empresa_de_producción} se introducen los conceptos de \emph{cadena de valor} y de \emph{procesos del negocio} en una empresa de producción; y mediante un diagrama IDEF0 (ver Figura \ref{fig:actividadcadenavalor}) se muestra el conjunto de funciones necesarias a nivel macro para obtener los productos de la empresa. La realización de las funciones tiene asociados dos tipos de flujos, los flujos de documentos mediante los cuales se intercambian información del estado de procesos, entidades, y que se intercambian de acuerdo al proceso del negocio;  y el flujo de materiales que representa la \textbf{Cadena de Valor} de la empresa. Una breve introducción a esos conceptos se da a continuación.
+
+\subsubsection{IDEF0}
+
+IDEF es una metodología desarrollada por la Fuerza Aérea de Estados Unidos para la Manufactura Integrada por Computador (ICAM), de donde el nombre es \textbf{I-DEFinition}. Los IDEF van desde IDEF0 a IDEF14 \parencite{IDEF1993, Bravoco1985,Lingzhi1996}. Aunque desarrollados en los años 80, ver \parencite{SIWM1981} continúan siendo utilizados por su forma intuitiva de comprender el negocio. IDEF0 está orientado al modelado funcional de la empresa, donde las funciones, en la mayoría de los casos están asociadas a unidades del negocio, y en manufactura, a las unidades de producción, incluyendo su uso en la construcción de gemelos digitales de esas unidades \parencite{Su2024}. IDEF0 tiene un conjunto de características que los hacen útil para el modelado de una PyME: Fácil de aprender y usar, Fácil de modificar, con reglas precisas, escalable, flexible, estándar, entre otras \parencite{Waissi2015}. 
+
+Gráficamente, una función es representada por una caja (rectángulo) con entradas por la izquierda, ``controles'' en la parte superior, recursos en la parte inferior y salidas por la derecha, tal como se muestra en la Figura \ref{fig:idef0-caja}. 
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.4\linewidth]{figArqTec/IDEF0-caja}
+	\caption{Diagrama IDEF0 para la ejecución de una función.}
+	\label{fig:idef0-caja}
+\end{figure}
+  
+Las funciones pueden ser refinadas en funciones más simples y se conectan entre ellas para asegurar el logro de la función. En la Figura \ref{fig:idefejemplo} se muestra el refinamiento de la función \emph{fabricar pintura}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figArqTec/IDEFejemplo}
+	\caption{Ejemplo de la Función fabricar pintura con las funciones de Dispersión -- Molienda -- Dilución.}
+	\label{fig:idefejemplo}
+\end{figure}
+
+En el IDEF0 mostrado en la Figura \ref{fig:idefejemplo}, se indica el flujo de materiales como entradas y salidas de las cajas, pero no hay información sobre los instantes donde ocurren ni los procesos internos asociados a cada función. Entonces, se necesita información suplementaria para indicar en que momento ocurren los flujos, o como se desarrolla internamente cada función. 
+
+
+
+\subsubsection{Cadena de Valor}
+
+
+
+Las unidades interactúan mediante la transferencia de productos sobre la cadena de valor y de mensajes asociados a los procesos del negocio. Por lo general, las funciones de alto nivel están asociadas a Unidades del Negocio y estas unidades se representan por cajas (rectángulos) con entradas por la izquierda, ``controles'' en la parte superior y recursos por la parte inferior; las salidas son por la derecha tal como se muestra en al Figura
+
+
+
+
+\subsection{La cadena de valor para entender la taxonomía del negocio: productos / recursos}
+
+
+La \textbf{Cadena de Valor} incluye el flujo de materiales y como esos materiales van ganando valor a medida que transitan por las distintas unidades donde son recibidas, almacenadas, transformadas, hasta tener un producto final que es entregado a un cliente.
+
+Las funciones macro que manejan los materiales directamente son:
+
+\vspace{.2cm}
+
+Proveedores $\mapsto$  Almacén Ins. $\mapsto$ (talleres -- unidades -- $\ldots$) $\mapsto$ Almacén Term. $\mapsto$ cliente 
+
+\vspace{.2cm}
+
+El conjunto:
+\begin{center}
+	Almacén Ins. $\mapsto$ (talleres -- unidades -- $\ldots$) $\mapsto$ Almacén Term. 
+\end{center}
+\noindent
+es la \textbf{Ruta del Producto} dentro de la empresa, donde un producto puede tener una o más rutas, así como dos productos distintos pueden tener la misma ruta.
+
+Para el levantamiento del modelo de la PyME industrial, debemos considerar:
+
+\begin{enumerate}
+	\item El modelo del negocio y sus procesos. Estos son de alto nivel, representan las interacciones externas de la empresa, la gestión de las mismas y como responder internamente para asegurar una interacción beneficiosa. En este nivel los flujos son documentos, más precisamente \emph{Documentos del Negocio}; y el flujo del dinero, reflejado en el flujo de caja, costeo de las actividades, valor de los productos.
+	\item El proceso de fabricación, que es el corazón de la empresa, y que de acuerdo a la ontología presentada en el Capítulo \ref{cap:ontologia} incluye los elementos siguientes
+	\begin{enumerate}
+		\item Infraestructura física de producción y los recursos tanto humanos como el equipamiento que están alojados en la infraestructura, denominada de varias maneras, como el \emph{Modelo del Recurso}, o la \emph{Jerarquía del Equipamiento}.
+		\item Los productos que están definidos en las \textbf{Rutas de Producto} para cada uno de los productos fabricados y la fórmula o \emph{Lista de Materiales e Insumos} para cada ruta del producto y denominada \emph{Modelo del Producto}.
+		\item El procedimiento realizado en cada \emph{etapa} de la \emph{Ruta del Producto} por un \emph{Recurso} para completarla satisfactoriamente.
+	\end{enumerate}
+	Adicionalmente, los procedimientos necesarios para planificar, coordinar, registrar y evaluar el comportamiento de la producción en cada lote producido, y el cual responde a una solicitud de producción de alto nivel. 
+\end{enumerate}
+
+
+
+Para la fábrica \emph{Pinturas Alcor}, que estamos tomando como ejemplo, las rutas de producto se agrupan en 4 grandes tipos, DIS -- DIL, DIS -- MOL -- DIL y DIS -- MOL -- DIS -- DIL, (ver \ref{ss:ejemplo} ). Estos tipos de ruta tienen sus variantes de acuerdo al tamaño del lote a fabricar (capacidad de los equipos) y costos de producción (todos los equipos no tienen el mismo costo).  
+
+
+
+\section{Patrones de interacción entre recursos}
+
+\begin{verbatim}
+	La taxonomía del movimiento del producto como base para la composición:
+	
+	4.4.1 Batch discreto con trasvase sincronizado
+	4.4.2 Flujo continuo con co-actividad sostenida
+	4.4.3 Tanque pulmón como desacoplador
+	4.4.4 Recursos con limpieza posterior — el estado de indisponibilidad
+	4.4.5 Espera de resultado externo — laboratorio y medición local
+\end{verbatim}
+
+
+
+\section{El camino de maduración: del conocimiento a los datos, y de los datos a la decisión}
+
+
+La metodología de las cinco preguntas no sólo sirve para que el especialista entienda la planta. Su verdadero valor es que \textbf{estructura y organiza el conocimiento} de la empresa en una forma que puede ser progresivamente digitalizada. El objetivo final es que la PyME opere basada en datos, pero el camino hacia allí tiene etapas intermedias perfectamente viables y que ya generan valor.
+
+Lo que emerge de las cinco preguntas son tres activos intangibles pero fundamentales:
+\begin{enumerate}
+	\item \textbf{El ``cómo hacer'' (el procedimiento):} La secuencia de estados y condiciones que gobierna cada recurso. 
+	\item \textbf{El ``Qué estoy haciendo'' (el estado):}  El registro de en qué punto del procedimiento se encuentra cada recurso y cada lote.
+	\item \textbf{El ``qué me piden hacer'' (la demanda):} Las solicitudes de producción que vienen del negocio.
+\end{enumerate}
+
+
+La transformación digital consiste en que estos tres elementos pasen de estar en la mente de las personas a estar disponibles en un sistema que permita consultarlos, analizarlos y actuar sobre ellos. Este viaje puede entenderse en tres niveles de madurez:
+
+Para el diseñador, desde el inicio, cada modelo tiene el formalismo intrínsico que va a permitir construir procedimientos para saber la completitud de los modelos, la coherencia entre ellos y la vía para poder componer modelos, de manera tal a tener procedimientos matemáticos que permitan elaborar simulaciones y verificar que el comportamiento real se corresponde con lo planificado.
+
+\subsection{Nivel 1: La Formalización en Papel o Excel (El Primer Orden)}
+
+En este nivel, el más básico pero ya transformador, el conocimiento se explicita. El especialista, después de las conversaciones con los operarios, no programa un sistema, sino que entrega a la planta un conjunto de planillas bien diseñadas.
+\begin{itemize}
+	\item \textbf{¿Qué se logra?} Se abandona la pizarra y los post-it. El ``cómo hacer'' se convierte en un procedimiento escrito o una lista de verificación que el operador consulta y firma. El ``cómo estoy'' se registra en un Excel maestro donde, por ejemplo, se anota la hora de inicio y fin de cada etapa en cada recurso. Es un ``MES de papel'', pero con un orden y una disciplina que antes no existían. Estos datos pueden comenzar a ser capturados mediante sensores.
+	\item \textbf{Valor para la PyME:} Por primera vez, la empresa tiene un historial. El jefe de planta puede ver, al final de la semana, cuánto tiempo estuvo el molino realmente produciendo y cuánto parado por setups o averías. Los datos empiezan a existir, aunque sea en una hoja de cálculo.
+	\item \textbf{Conexión con la metodología:} Este nivel ya es posible con las respuestas a las preguntas 3 (el procedimiento) y 4 (las interacciones para saber qué registrar).
+	
+\end{itemize}
+
+\subsection{Nivel 2: La Integración con un ERP Sencillo (El Intercambio de Documentos)}
+
+Cuando la empresa ya tiene cierto orden en Excel, el siguiente paso es conectar la producción con el negocio. Muchas PyMEs ya cuentan con un ERP básico (por ejemplo, para facturación y gestión de compras). El desafío es que ese ERP ``hable'' con los datos de planta.
+
+\begin{itemize}
+	\item \textbf{¿Qué se logra?} Se definen los documentos de interfaz que se identificaron en la quinta pregunta. El sistema de producción (que aún puede ser Excel muy bien estructurado, o ya un MOM básico) recibe del ERP las órdenes de producción y devuelve al ERP los partes de producción y los consumos de materiales. La integración puede ser manual al principio (un administrativo que pasa los datos de un sistema a otro), pero lo importante es que los flujos de información están mapeados y estandarizados.
+	\item \textbf{Valor para la PyME:} Ventas ya no promete a ciegas. El planificador puede mirar el Excel de planta y decir ``esta semana tenemos carga completa, la próxima entrega sería el jueves''. Compras puede ver los consumos históricos y planificar mejor. Se acaban los diferencias entre lo que se dijo y lo que se hizo.
+	\item \textbf{Conexión con la metodología:} Este nivel se construye sobre la quinta pregunta y los documentos de interfaz.
+	
+\end{itemize}
+
+\subsection{Nivel 3: La Operación sobre una Plataforma Integrada (FÉNIX)}
+\label{ss:modelo_producto}
+
+Este es el destino. Los modelos formales que surgieron de las preguntas 1 a 4 ya no están en papel ni en Excel, sino que se han cargado como \textbf{configuración en una plataforma de software} como FÉNIX.
+\begin{itemize}
+	\item \textbf{¿Qué se logra?} El sistema se convierte en el ``cuarto de control''.
+	\begin{itemize}
+		\item \textbf{El modelo del proceso en el recurso (la máquina de estados)} permite que FÉNIX interprete los datos que llegan del piso. Si un operador manual marca ``Iniciando molienda'' desde un panel, el sistema sabe que el molino entra en estado ``Procesando'' y comienza a contabilizar el tiempo. Si la planta está más automatizada, esa señal puede venir directamente de un sensor o un autómata (SCADA).
+		\item \textbf{El modelo del producto (las rutas)} permite que, al ingresar una orden de producción desde el ERP, FÉNIX genere automáticamente qué etapas debe seguir ese lote y qué recursos puede utilizar. (planificación apoyada por el sistema)
+		\item \textbf{Las reglas de coordinación (de la pregunta 4)} permiten que FÉNIX $i)$ detecte conflictos: ``No puedes programar el lote B en el molino porque el lote A está ocupándolo y necesita dos horas más, según el modelo de proceso del molino y el tiempo de ciclo restante''. $ii)$ Cómo se transfiere el producto entre recursos, y generar mecanismos de supervisión distribuida.
+		
+	\end{itemize}
+	\item \textbf{Valor para la PyME:} La empresa opera con un gemelo digital de sí misma. Puede simular escenarios, optimizar la programación y reaccionar en tiempo real a las incidencias. Los datos que antes se registraban manualmente en Excel ahora se capturan automáticamente (o con un clic) y alimentan indicadores de gestión que ayudan a la mejora continua.
+	
+\end{itemize}
+
+
+
+
+
+\section{La arquitectura interna del holón recurso}
+
+Un holón recurso representa una unidad de producción con autonomía (ver sección \ref{sec:relaciones_entre_entidades} las relaciones entre recurso y proceso). El holón está conformado por tres capas tal como se muestra en la Figura \ref{fig:capasholrec}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figArqTec/capasHolRec}
+	\caption{Capas del Holón Recurso}
+	\label{fig:capasholrec}
+\end{figure}
+
+Para entender por qué esas tres capas son necesarias y cómo se articulan entre sí, conviene seguir el recorrido completo de una orden de producción desde que nace como solicitud hasta que queda registrada como lote fabricado. Ese recorrido atraviesa las tres capas en ambas direcciones y hace tangible lo que de otro modo sería una taxonomía abstracta.
+
+\subsection*{La capa de gestión: servicios, negociación y gemelos digitales}
+
+La capa de gestión opera al nivel del MES y es la interfaz inteligente del holón hacia el exterior. Contiene tres elementos que trabajan de manera integrada: los \textbf{servicios} que el holón declara y ofrece a la planificación, la capacidad de \textbf{negociación} mediante la cual el holón participa en el proceso de asignación de órdenes, y los \textbf{gemelos digitales} del proceso y del producto que sustentan tanto la negociación como el seguimiento posterior.
+
+Todo comienza cuando el planificador de FÉNIX necesita construir un plan de producción para atender una solicitud. En Pinturas Alcor, eso ocurre cuando ventas recibe un pedido y necesita saber si la empresa puede producirlo, en qué plazo y a qué costo. El planificador emite una \textbf{llamada a ofertas} dirigida a todos los holones recurso que declaran capacidad para ejecutar cada etapa de la ruta del producto. Cada holón recibe esa llamada en su capa de gestión, consulta sus gemelos digitales para evaluar disponibilidad y condiciones, y formula una \textbf{oferta} con tres componentes: el tiempo estimado de ejecución, el costo asociado y la ventana de disponibilidad en la que podría comenzar.
+
+Con las ofertas recibidas, el planificador compone las configuraciones posibles ---una por cada combinación viable de unidades que cubre la ruta completa--- y selecciona la óptima según el criterio vigente: costo mínimo, tiempo mínimo, o una ponderación de ambos. Esa configuración se eleva a ventas como cotización: fecha de entrega, costo de producción, unidades asignadas. Solo cuando el cliente acepta se convierte en una orden de producción confirmada.
+
+En ese momento la capa de gestión cumple una segunda función igualmente importante: construye y distribuye el \textbf{acuerdo de coordinación} entre los holones que participarán en la ejecución. Ese acuerdo es el resultado de la negociación previa y especifica, para cada punto de interacción entre unidades, las condiciones que deben verificarse antes de que el proceso pueda avanzar: qué debe haber ocurrido en la unidad anterior, qué señales deben estar activas, qué confirmaciones deben recibirse. Una vez distribuido ese acuerdo, la capa de gestión no necesita intervenir en tiempo real durante la ejecución: ha delegado la supervisión a las capas de ejecución de cada holón involucrado.
+
+Esta arquitectura tiene una consecuencia que vale la pena señalar explícitamente. El vendedor no negocia compromisos sobre la base de estimaciones propias sino sobre la capacidad real disponible en la planta en ese momento. Y el sistema queda abierto a una extensión natural: si ninguna unidad interna puede atender una etapa en las condiciones requeridas, la llamada a ofertas puede dirigirse a unidades externas. Esa posibilidad es el fundamento de lo que se conoce como \textbf{Manufactura Orientada por Servicios}, y representa una de las direcciones de extensión natural de FÉNIX hacia entornos de manufactura distribuida.
+
+\subsection*{La capa de ejecución: coordinación y supervisión local}
+
+Una vez confirmada la orden y distribuido el acuerdo de coordinación, el control pasa a la \textbf{capa de ejecución}. Esta capa opera al nivel del SCADA y tiene dos responsabilidades complementarias: la \textbf{supervisión local} del proceso físico de la unidad, y la \textbf{coordinación} con los demás holones que participan en la ejecución del mismo lote.
+
+La supervisión local consiste en verificar que el proceso de la unidad avanza según lo previsto: que las condiciones de inicio se cumplen, que la secuencia de pasos se ejecuta en el orden correcto, que las duraciones se mantienen dentro de los rangos esperados, y que las situaciones de excepción se detectan y gestionan oportunamente. La base sobre la cual opera esta supervisión es el modelo del proceso construido durante el levantamiento en campo: la representación formal de los estados, transiciones y condiciones que caracterizan el comportamiento normal de la unidad.
+
+La coordinación con otros holones es la ejecución distribuida del acuerdo que la capa de gestión construyó durante la planificación. La forma concreta que toma esa coordinación depende del nivel de automatización disponible en cada unidad. En una planta con PLCs, el acuerdo se traduce en \textbf{permisivos}: señales que deben estar activas para que el equipo pueda arrancar la siguiente fase, implementadas directamente en la lógica de control. En una planta con SCADA compartido, se traduce en \textbf{condiciones de habilitación}: el operador de sala verifica que la unidad anterior completó su etapa antes de autorizar el avance de la siguiente. En una planta operada manualmente, se traduce en \textbf{instrucciones de coordinación}: el operador de la unidad B sabe que no puede comenzar hasta recibir confirmación de la unidad A, ya sea por el sistema, por comunicación directa o por protocolo establecido.
+
+El mecanismo subyacente es el mismo en los tres casos: un acuerdo preestablecido en la capa de gestión que se ejecuta de manera distribuida y autónoma en la capa de ejecución de cada holón, sin necesidad de intervención del MES en tiempo real. Eso es lo que hace posible la \textbf{supervisión distribuida}: cada unidad verifica sus propias condiciones y reporta su propio estado, y el conjunto se coordina sin un controlador central que deba arbitrar cada transición.
+
+\subsection*{La capa física: recursos de transformación, almacenamiento y transporte}
+
+La capa física es la parte del holón que toca la materia. Comprende los recursos reales que participan en el ciclo productivo, divididos funcionalmente en tres categorías:
+\begin{enumerate}
+	\item \textbf{Recursos de Transformación Física:} Equipos de proceso ---dispersores, molinos, reactores, diluidores, hornos, líneas de envasado--- que modifican el estado físico o químico de la materia.
+	\item \textbf{Recursos de Almacenamiento y Amortiguamiento:} Bodegas de materias primas, silos de sólidos, tanques pulmón intermedios (\emph{WIP buffers}) y estanterías de producto terminado que desacoplan las velocidades de producción entre talleres contiguos.
+	\item \textbf{Recursos de Transporte y Manejo Intralogístico:} Montacargas, transpaletas, carros de tambores, bombas de trasvase y sistemas de tuberías que ejecutan las \textbf{Órdenes de Movimiento ($\mathcal{M}$)}. Estos recursos conectan físicamente los almacenes con las bocas de carga de las máquinas y trasladan el producto procesado hacia el siguiente taller o a bodega final.
+\end{enumerate}
+
+La relación entre la capa física y la capa de ejecución varía según el nivel de automatización. En el límite inferior, el operador es el nexo: recibe las órdenes de trabajo y las órdenes de movimiento desde paneles o terminales móviles, actúa sobre los equipos y reporta los eventos. En el límite superior, las bombas dosificadoras, básculas automáticas y sensores están integrados directamente con la capa de ejecución mediante PLC y buses industriales, y el operador supervisa sin intervenir en cada maniobra. Entre esos dos extremos existe un continuo de configuraciones posibles, que la metodología de implementación de FÉNIX reconoce y acomoda sin imponer tecnologías que la planta no requiere.
+
+
+\subsection*{El ciclo completo}
+
+Las tres capas no operan de manera independiente sino como un ciclo que se cierra con cada lote producido. La capa de gestión negocia y planifica, apoyándose en los gemelos digitales y en el historial acumulado de ejecuciones anteriores. La capa de ejecución supervisa y coordina, traduciendo el plan en acciones concretas sobre la capa física y verificando que el acuerdo de coordinación se cumple. Lo que ocurre en la capa física sube a través de la capa de ejecución hacia la capa de gestión, que actualiza los gemelos digitales y enriquece el historial sobre el cual se basarán las próximas negociaciones.
+
+Con cada ciclo, el holón recurso conoce mejor sus propias capacidades: los tiempos reales de cada fase, las condiciones que los afectan, las desviaciones recurrentes. Esa acumulación de conocimiento es lo que convierte al gemelo digital en una representación viva que evoluciona con la operación, no una fotografía fija tomada en el momento de la implementación. Es también lo que hace que las ofertas que el holón formula con el tiempo sean más precisas y más confiables, mejorando progresivamente la calidad de la planificación y la credibilidad de las cotizaciones que llegan al cliente.
+
+
+
+\section{El gemelo digital del holón recurso}
+\label{sec:cap4:gemelo_digital}
+
+El concepto de \textbf{Gemelo Digital} (\emph{Digital Twin}) en el marco de la arquitectura FÉNIX no se concibe como una simulación visual tridimensional de alto costo computacional, sino como una \textbf{imagen ejecutable y semántica del comportamiento del proceso y del estado del recurso}. 
+
+\subsection{Definición funcional mínima para PyMEs}
+En una pequeña o mediana empresa, el gemelo digital debe ser ligero, comprensible y directamente acoplado a la toma de decisiones operativas. Para cada holón recurso $R$, su gemelo digital se compone formalmente de:
+\begin{enumerate}
+	\item \textbf{La Máquina de Estados del Recurso:} Un modelo formal (subred de Petri $\mathcal{N}_S(R)$) que define los estados operacionales válidos: \texttt{DISPONIBLE}, \texttt{CONFIGURANDO/SETUP}, \texttt{CARGANDO}, \texttt{PROCESANDO}, \texttt{VERIFICANDO/QA}, \texttt{DESCARGANDO}, \texttt{LIMPIEZA} e \texttt{INDISPONIBLE/FALLO}.
+	\item \textbf{El Vector de Parámetros Dinámicos:} Tiempos reales de ciclo aprendidos ($\bar{\tau}_R$), rendimiento volumétrico/másico ($\bar{\gamma}_R$), y tarifa horaria efectiva ajustada por degradación ($\kappa_R^{\mathrm{eff}}$).
+	\item \textbf{El Historial y Registro de Compromisos ($\Psi_R$):} La agenda temporal donde se registran las ventanas reservadas para órdenes confirmadas, el estado de avance del lote en curso y el historial de desviaciones pasadas.
+\end{enumerate}
+
+\subsection{Composición holárquica y seguimiento de la orden}
+Cuando una orden de producción $\mathcal{O}$ entra en ejecución, los holones individuales asignados a cada etapa de la ruta (por ejemplo, el dispersor \texttt{DIS-A}, el molino \texttt{MOL-1} y el tanque \texttt{DIL-1}) se integran holárquicamente en un \textbf{Holón Recurso Compuesto}. 
+
+El gemelo digital del holón compuesto es el grafo sincronizado de la ruta del producto. A medida que el lote avanza físicamente por la planta, el avance del token en la red de Petri representa en tiempo real la evolución de la materia prima hacia producto terminado. El seguimiento consiste en comparar los eventos reales emitidos por la planta (inicio de agitación, confirmación de pesaje, liberación de calidad) contra las marcas temporales proyectadas por el gemelo digital, detectando retrasos de forma temprana para disparar los mecanismos de ajuste local o reprogramación.
+
+\subsection{Del tiempo nominal al tiempo aprendido: Trazabilidad y mejora continua}
+El gemelo digital no es estático. Tras la culminación de cada lote, el sistema registra la duración efectiva de cada estado y la contrasta con el valor nominal. A través de filtros estadísticos (como el filtro EWMA introducido en capítulos posteriores), los tiempos de ciclo y los consumos energéticos se recalibran. De este modo, el gemelo digital aprende de la experiencia acumulada en la planta, volviendo progresivamente más exactas las cotizaciones a clientes y más ajustadas las programaciones de producción.
+
+
+\section{Arquitectura de redes y equipos: Del piso manual a la automatización distribuida}
+\label{sec:cap4:redes_equipos}
+
+Una de las barreras críticas para la digitalización de las PyMEs industriales ha sido el supuesto tradicional de que un sistema MOM/MES requiere de forma obligatoria una infraestructura previa de automatización pesada, cableados dedicados de campo y licencias costosas de software SCADA. La arquitectura FÉNIX rompe este paradigma al concebir una infraestructura de comunicaciones desacoplada y adaptable a tres realidades tecnológicas bien diferenciadas (Figura~\ref{fig:arqredesequipos}).
+
+\begin{figure}[th]
+	\centering
+	\input{figuras/arq_redes_equipos_tikz}
+	\caption{Arquitecturas de redes y equipamiento físico: (1) Gran Industria clásica basada en PLCs y buses de campo, (2) PyME sin SCADA con red inalámbrica Wi-Fi y tablets, y (3) PyME con SCADA ligero y hardware abierto (Raspberry Pi y Arduino).}
+	\label{fig:arqredesequipos}
+\end{figure}
+
+\subsection{La referencia clásica: Gran industria y pirámide de automatización}
+En las grandes corporaciones de manufactura continua y discreta, la captura de datos y el control responden rígidamente a la pirámide de automatización del estándar ISA-95:
+\begin{itemize}
+	\item \textbf{Controladores y Hardware de Campo:} Controladores Lógicos Programables (\textbf{PLC}) de alta gama (Siemens S7-1500, Allen-Bradley ControlLogix, Schneider Electric M580) y Computadores Industriales (\textbf{IPC}) instalados en armarios eléctricos climatizados con grado de protección IP65/IP66.
+	\item \textbf{Redes y Buses de Campo Cableados:} Redes industriales cableadas y apantalladas con switches Ethernet administrables de montaje en riel DIN bajo protocolos determinísticos en tiempo real como \textbf{Profinet}, \textbf{EtherNet/IP}, \textbf{Modbus TCP} o \textbf{Profibus DP}.
+	\item \textbf{Supervisión y Gestión Centralizada:} Servidores SCADA comerciales redundantes (Wonderware InTouch, WinCC, FactoryTalk) con miles de variables (\emph{tags}) licenciadas individualmente, comunicados hacia el MES mediante middleware OPC-UA.
+\end{itemize}
+Si bien esta infraestructura ofrece determinismo y robustez extrema, su costo de adquisición, licenciamiento e ingeniería de integración resulta inasumible para la gran mayoría de las pequeñas y medianas empresas.
+
+\subsection{PyME Tipo A (Sin SCADA): Red inalámbrica y el operador como sensor inteligente}
+En talleres y plantas con baja o nula automatización previa ---donde las máquinas son puramente electromecánicas y no existen buses de campo ni autómatas programables--- la digitalización se logra apoyándose en la infraestructura más económica y extendida: las \textbf{redes inalámbricas estándar} y los \textbf{dispositivos móviles de consumo}.
+
+\begin{enumerate}
+	\item \textbf{Infraestructura de Red Inalámbrica:} Se despliega una red Wi-Fi de planta (estándares 802.11n/ac en 2,4 GHz o 5 GHz) utilizando puntos de acceso (\emph{Access Points}) comerciales o semi-industriales estratégicamente ubicados en las naves de producción. No se requiere ningún tipo de cableado de datos hacia las máquinas.
+	\item \textbf{Terminales de Operador (IHM de Bajo Costo):} Cada puesto de trabajo o cuadrilla de operadores cuenta con una \textbf{tablet comercial económica} (Android o iPad básico) o un smartphone industrializado en funda de protección de alto impacto, o bien una pantalla táctil montada en un poste junto al recurso.
+	\item \textbf{El Operador como Sensor y Actuador Ciberfísico:} A través de una interfaz web responsiva (HTML5/WebSockets/REST) provista por el servidor FÉNIX, el operador visualiza su lista de tareas programadas y reporta las transiciones de estado del recurso mediante un simple toque en pantalla:
+	\begin{itemize}
+		\item Confirma el inicio y fin de la carga de materias primas.
+		\item Registra las lecturas manuales de variables críticas (por ejemplo, finura en escala Hegman o viscosidad Copa Ford).
+		\item Declara eventos de indisponibilidad, paradas de mantenimiento o falta de insumos seleccionando motivos tipificados.
+	\end{itemize}
+\end{enumerate}
+Bajo este esquema, la PyME accede de forma inmediata a los beneficios de un MES holónico (programación dinámica, costeo por token de lote y trazabilidad total) con una inversión en hardware que no suele superar unos pocos cientos de dólares.
+
+\subsection{PyME Tipo B (Con SCADA Ligero): Hardware abierto y computación en el borde (Edge)}
+Cuando la PyME necesita capturar variables físicas continuas (consumo de corriente de motores, temperaturas de reacción, velocidades de eje) para alimentar el monitor de salud EDR o evitar desviaciones de calidad, pero no dispone del presupuesto para un SCADA comercial, la solución consiste en implementar una \textbf{capa de telemetría basada en hardware abierto}:
+
+\begin{enumerate}
+	\item \textbf{Nivel de Adquisición de Señales (Microcontroladores):}
+	Se utilizan placas de desarrollo de bajo costo basadas en microcontroladores, tales como \textbf{Arduino} (Nano, Mega) o módulos \textbf{ESP32} con conectividad Wi-Fi integrada. Estos dispositivos se conectan a sensores industriales no invasivos de bajo costo:
+	\begin{itemize}
+		\item \emph{Transformadores de Corriente (TC) tipo pinza (SCT-013):} Abrazan las líneas de alimentación de los motores de dispersores y molinos para medir la corriente $I(t)$ y estimar la potencia $P(t)$, alimentando el cálculo del Ratio de Desviación Energética (\textbf{EDR}).
+		\item \emph{Sondas de Temperatura (DS18B20 o PT100 con interfaz MAX31865):} Monitorean la temperatura de pastas y camisas de refrigeración para verificar las invariantes térmicas ($T < 55^\circ\text{C}$).
+		\item \emph{Sensores Ópticos / Inductivos:} Miden las revoluciones por minuto ($\mathrm{RPM}$) en los ejes de mezclado.
+		\item \emph{Entradas Digitales Optoacopladas:} Detectan el estado de marcha/paro desde los contactores y relés térmicos del cuadro electromecánico existente.
+	\end{itemize}
+
+	\item \textbf{Nivel de Concentración y Pasarela de Borde (Edge Gateway):}
+	Las lecturas de los microcontroladores se envían hacia un computador de placa reducida (\textbf{Raspberry Pi 4 / 5} o mini-PC industrial con Linux) ubicado en la planta. La Raspberry Pi actúa como:
+	\begin{itemize}
+		\item \textbf{Broker de Mensajería Local:} Ejecuta un broker ligero \textbf{MQTT} (como Eclipse Mosquitto) que desacopla la frecuencia de muestreo de los sensores de la red principal.
+		\item \textbf{Preprocesamiento y Filtrado en el Borde:} Promedia y filtra las señales de alta frecuencia, detecta umbrales de alarma instantáneos y empaqueta las métricas de energía por lote.
+		\item \textbf{Cliente de Integración hacia FÉNIX:} Publica los eventos discretos y las métricas agregadas hacia la capa de supervisión de FÉNIX a través de la red local Wi-Fi o Ethernet mediante peticiones seguras HTTP REST o WebSockets.
+	\end{itemize}
+\end{enumerate}
+
+Esta arquitectura híbrida permite a la PyME operar un verdadero lazo cerrado ciberfísico con monitoreo predictivo de salud de activos y ajuste automático de tiempos de ciclo, combinando la flexibilidad de las redes inalámbricas con la economía y modularidad del hardware libre.
+
+\section{Conclusión}
+
+Este capítulo ha recorrido el camino que va desde la primera conversación con la dirección de una PyME hasta la configuración operativa de su sistema de gestión de producción. Ese camino no es lineal ni puramente técnico: es un proceso de elicitación, formalización e implementación progresiva que requiere tanto rigor conceptual como capacidad de escucha. Las cuatro preguntas fundacionales ---qué fabrican, cuál es la ruta, cómo se hace en cada recurso, cómo se relacionan entre sí--- son el hilo conductor que permite recoger el conocimiento operacional de la planta en el lenguaje de quienes lo poseen, y transformarlo en los modelos formales que FÉNIX necesita para planificar, supervisar y registrar la producción.
+
+La arquitectura de tres capas del holón recurso ---gestión, ejecución y física--- es el resultado de aplicar esa metodología de manera sistemática en plantas con niveles de automatización muy diversos. Lo que la experiencia en Pinturas Alcor y en otras PyMEs similares ha confirmado es que esa arquitectura funciona precisamente porque no impone un nivel de automatización que la planta no tiene: el acuerdo de coordinación que la capa de gestión construye puede ejecutarse como permisivos en un PLC, como condiciones de habilitación en un SCADA, o como instrucciones entre operadores. El mecanismo es el mismo; la forma que adopta se adapta a la realidad de cada planta.
+
+Vale la pena situar este trabajo en un contexto más amplio, no para justificarlo teóricamente sino para que el lector pueda reconocer sus raíces y sus vecindades. La arquitectura holónica para manufactura tiene sus fundamentos en el trabajo desarrollado desde los años noventa en torno a los \textbf{Holonic Manufacturing Systems (HMS)}, que propone organizar los sistemas de producción como redes de holones autónomos y cooperativos. La idea de exponer las capacidades de los recursos como servicios con costo y disponibilidad negociables está emparentada con la \textbf{Manufactura Orientada por Servicios} y, más recientemente, con el concepto de \textbf{Asset Administration Shell (AAS)} propuesto en el marco de Industry 4.0, que es en esencia un gemelo digital con una interfaz de servicios estandarizada. La supervisión distribuida mediante acuerdos preestablecidos tiene parentesco con los \textbf{sistemas multiagente} aplicados a manufactura, donde los agentes negocian planes y luego los ejecutan de manera autónoma sin intervención de un controlador central.
+
+Lo que distingue el enfoque presentado aquí no es la novedad de sus componentes sino la síntesis práctica que los articula y, sobre todo, el contexto en que se aplica. La mayoría de las implementaciones de arquitecturas similares ocurren en plantas grandes ---automotriz, farmacéutica, semiconductores--- donde el costo y la complejidad de implementación se justifican por el volumen y los requerimientos regulatorios. Llevar esa lógica a una PyME industrial, con recursos limitados, operadores que no tienen formación en automatización y procesos que se gestionan en buena parte de manera manual, es una apuesta diferente. La clave está en no nombrar la filosofía: el jefe de planta no necesita saber que está implementando un sistema multiagente con gemelos digitales para que el sistema funcione. Necesita reconocer que el modelo que el especialista construyó con él describe fielmente su operación, y que el sistema que resulta le ayuda a producir mejor. El resto es instrumental.
+
+El capítulo siguiente desarrolla en detalle los mecanismos de captura de eventos que cierran el ciclo entre la capa física y la capa de gestión, y que determinan en buena medida la profundidad con que el gemelo digital puede reflejar la realidad de la planta en tiempo real.

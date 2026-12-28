@@ -1,0 +1,602 @@
+
+\chapter{Planificación y Programación de la Producción en Entornos Holónicos}
+\label{chap:planificacion}
+
+%%Seccion 5.1
+\section{Introducción}
+\label{sec:planificacion:intro}
+
+En los capítulos anteriores se han establecido los fundamentos de la arquitectura holónica para PyMEs industriales. El Capítulo 2 definió la ontología que describe los elementos del sistema de producción —recurso, proceso, producto— y las relaciones que los articulan. El Capítulo 3 presentó la arquitectura holónica como un modelo de organización para la empresa colaborativa, donde cada unidad (holón) es autónoma pero capaz de cooperar con las demás. El Capítulo 4 abrió el holón recurso para examinar su arquitectura interna: las tres capas (gestión, ejecución, física) que le permiten negociar compromisos, supervisar su operación y transformar materia.
+
+Este capítulo aborda la función que articula a todos los holones en un sistema de producción coherente: la \textbf{planificación y programación de la producción}. Mientras que en una organización jerárquica tradicional la planificación es una función centralizada que impone decisiones a los recursos, en la arquitectura holónica la planificación es un \textbf{proceso de negociación distribuida} en el que los holones recurso participan activamente, ofertando sus capacidades, costos y disponibilidades, y comprometiéndose con las asignaciones resultantes.
+
+El capítulo se organiza de la siguiente manera. La Sección~\ref{sec:planificacion:abc} introduce el modelo de costeo que servirá como criterio de optimización: el \textbf{Costeo Basado en Actividades} (ABC), adaptado al contexto de la manufactura por lotes. La Sección~\ref{sec:planificacion:abtppn} presenta el formalismo matemático sobre el cual se construye el modelo de ejecución: las \textbf{Redes de Petri Temporizadas con Atributos de Costo} (AB-TPPN), que permiten representar el comportamiento de cada recurso como una máquina de estados con costos asociados. La Sección~\ref{sec:planificacion:composicion} explica cómo se construye dinámicamente el modelo completo de una orden de producción a partir de los modelos de los holones recurso que participan en ella, mediante un mecanismo de \textbf{refinamiento de transiciones}. La Sección~\ref{sec:planificacion:filtros} describe los dos filtros —estructural y temporal— que reducen el espacio de búsqueda antes de la planificación. La Sección~\ref{sec:planificacion:algoritmo} presenta el algoritmo de planificación basado en \textbf{branch-and-bound} sobre el árbol de alcanzabilidad, que selecciona la asignación de recursos de mínimo costo sujeto a un plazo de entrega fijo y a la cota de valor económico viable. La Sección~\ref{sec:planificacion:ejemplo} ilustra el funcionamiento del algoritmo con el caso de Pinturas Alcor, comparando distintas asignaciones de recursos para una orden de producción real. Finalmente, la Sección~\ref{sec:planificacion:conclusion} resume las contribuciones del capítulo y establece su conexión con los mecanismos de refinamiento por datos de ejecución que se desarrollarán en el Capítulo 6.
+
+%% seccion 5.2
+\section{El Costeo Basado en Actividades como Criterio de Optimización}
+\label{sec:planificacion:abc}
+
+\subsection{Fundamentos del Costeo Basado en Actividades}
+\label{sec:planificacion:abc:fundamentos}
+
+La contabilidad de costos tradicional asigna los costos indirectos de fabricación (mano de obra indirecta, depreciación, energía, mantenimiento) en función de horas de mano de obra directa o volumen de producción. Esta metodología, adecuada para entornos con baja diversidad de productos y costos indirectos poco significativos, distorsiona el costo real cuando la variedad de productos aumenta y los costos indirectos se vuelven dominantes \parencite{Cooper1988}.
+
+El \textbf{Costeo Basado en Actividades} (ABC, por sus siglas en inglés) propone un enfoque alternativo: los costos se asignan a los productos a través de las \emph{actividades} que consumen recursos. En lugar de distribuir los costos indirectos mediante una base única (como las horas de mano de obra), el ABC identifica los \emph{inductores de costo} que reflejan el consumo real de cada actividad: tiempo de preparación de máquina, número de órdenes procesadas, cantidad de material movido, entre otros.
+
+En el contexto de una PyME como Pinturas Alcor, la adopción de un modelo ABC tiene una implicación práctica inmediata: permite conocer el costo real de producir un lote de esmalte de alto brillo versus un lote de látex estándar, considerando que ambos utilizan los mismos equipos pero con diferentes tiempos de procesamiento, diferentes consumos energéticos, aditivos específicos y diferentes pérdidas de material.
+
+\subsection{Componentes de Costo en la Manufactura por Lotes}
+\label{sec:planificacion:abc:componentes}
+
+En el modelo que se propone en este capítulo, el costo total de una operación de manufactura se descompone en los siguientes componentes fundamentales:
+
+\begin{enumerate}
+	\item \textbf{Energía y Servicios Industriales} ($C_{\text{energía}}$): el consumo de portadores energéticos durante el procesamiento (electricidad para motores de agitación, aire comprimido para válvulas y bombas neumáticas, vapor o agua de enfriamiento), valorado según las tarifas de cada vector energético. Diferentes recursos poseen perfiles de potencia distintos, e incluso un mismo equipo varía su consumo según el servicio (por ejemplo, dispersión de alta velocidad versus homogenización lenta).
+	
+	\item \textbf{Mano de obra directa} ($C_{\text{mano de obra}}$): el tiempo de operador asignado al recurso durante la preparación, procesamiento y limpieza, valorado a la tarifa laboral horaria correspondiente.
+	
+	\item \textbf{Depreciación y desgaste de capital} ($C_{\text{depreciación}}$): la amortización de la máquina y sus herramientas en función de su vida útil y régimen de trabajo.
+	
+	\item \textbf{Gastos generales y gestión operativa} ($C_{\text{gestión}}$): la alícuota de supervisión técnica, control de calidad y gestión operativa asignada al tiempo de ocupación del recurso.
+	
+	\item \textbf{Materias primas e insumos de etapa} ($C_{\text{materia}}$): el costo de las materias primas cargadas inicialmente más los aditivos, solventes o resinas incorporados específicamente en dicha etapa.
+	
+	\item \textbf{Absorción de pérdidas físicas (Mermas)}: la masa retenida en paredes de tanques, evaporación o descartes por ajuste. El modelo contable hace que la merma sea absorbida directamente por el producto sobreviviente, incrementando su costo unitario.
+\end{enumerate}
+
+El costo total acumulado al completar la etapa $E_i$ ejecutada en el recurso $R$ con duración $\Delta t = \tau(E_i, R)$ es:
+
+\begin{equation}
+	c_{\text{acc}}(t_{\text{salida}}) = c_{\text{acc}}(t_{\text{entrada}}) + c_{\text{raw\_add}}(E_i) + \Big( \kappa_R + \omega_R + \delta_R + \mu_R \Big) \cdot \Delta t
+	\label{eq:costo_etapa}
+\end{equation}
+
+donde $c_{\text{acc}}(t_{\text{entrada}})$ es el costo que el producto arrastra de la etapa anterior ($c_{\text{acc}} = C_{\text{raw\_0}}$ en la primera etapa), $c_{\text{raw\_add}}(E_i)$ es el costo de materias primas adicionales incorporadas en la etapa, $\kappa_R$ es la tarifa de servicios industriales/energía (UM/min), $\omega_R$ es la tasa laboral, $\delta_R$ es la amortización, y $\mu_R$ es la tasa de gestión de planta.
+
+\subsection{La Dependencia de Ruta en el Costo Total}
+\label{sec:planificacion:abc:path_dependence}
+
+Una propiedad crítica del modelo propuesto es que el costo total de un producto es \textbf{dependiente de la ruta} (\emph{path-dependent}). La causa reside en el rendimiento físico: si un recurso opera con un rendimiento $\gamma < 1$, la masa que debe ingresar a la etapa es mayor que la que egresa. Esa masa adicional debió ser procesada por todas las etapas previas, magnificando el costo de las materias primas y operaciones anteriores.
+
+Para un producto con $n$ etapas, rendimientos $\gamma_1, \gamma_2, \ldots, \gamma_n$ y cantidad requerida $q_n$, la cantidad inicial de materia prima requerida en el inicio de la línea es:
+
+\begin{equation}
+	q_0 = q_n \cdot \prod_{i=1}^{n} \frac{1}{\gamma_i}
+	\label{eq:material_requerido}
+\end{equation}
+
+El costo total de la ruta para una secuencia de asignación $\sigma = \langle R_1, \ldots, R_n \rangle$ resulta:
+
+\begin{equation}
+	C_{\text{total}}(\sigma) = u_{\text{mat}} \cdot \frac{q_n}{\prod_{i=1}^{n} \gamma_i(R_i)} + \sum_{i=1}^{n} \Big( c_{\text{raw\_add}}(E_i) + (\kappa_{R_i} + \omega_{R_i} + \delta_{R_i} + \mu_{R_i}) \cdot \tau(E_i, R_i) \Big)
+	\label{eq:costo_material_total}
+\end{equation}
+
+Esta formulación demuestra que dos recursos con idéntico tiempo y costo horario pueden generar costos totales radicalmente distintos si sus rendimientos difieren, pues una menor merma en una etapa inicial ahorra materia prima multiplicada a lo largo de toda la cadena.
+
+\paragraph{Consecuencia para la planificación.}
+Esta dependencia de ruta invalida la optimización miope o \emph{greedy} etapa por etapa. Se requiere una exploración global que pondere simultáneamente la conversión horaria y la preservación de masa, como realiza el algoritmo presentado en la Sección~\ref{sec:planificacion:algoritmo}.
+
+
+%% seccion 5.3
+\section{Redes de Petri Temporizadas con Atributos de Costo (AB-TPPN)}
+\label{sec:planificacion:abtppn}
+
+\subsection{Por qué Redes de Petri para Representar el Proceso}
+\label{sec:planificacion:abtppn:motivacion}
+
+En el Capítulo 4 se describió cómo el especialista, durante la elicitación, extrae de los operadores la secuencia de pasos que sigue cada recurso. Esa secuencia —cargar, procesar, verificar, descargar— tiene una estructura que puede representarse formalmente como una \textbf{red de Petri}. La red de Petri es un lenguaje gráfico con una semántica matemática precisa que permite modelar estados, transiciones, condiciones de avance y paralelismo.
+
+La variante utilizada en este trabajo es la \textbf{Red de Petri Temporizada con Atributos de Costo} (AB-TPPN), que extiende la red de Petri clásica con tres elementos adicionales: (i) el tiempo de residencia en los lugares, (ii) un vector de tasas de costo asociado a cada lugar de procesamiento, y (iii) un token coloreado activo que transporta y actualiza el costo acumulado, la masa física y el valor económico a medida que avanza por la red.
+
+\subsection{Definición Formal de la AB-TPPN}
+\label{sec:planificacion:abtppn:definicion}
+
+\begin{definition}[Red de Petri Temporizada con Atributos de Costo]
+	Una \emph{Activity-Based Timed Place Petri Net} (AB-TPPN) es una tupla:
+	\begin{equation}
+		\mathcal{N} = \langle P, T, F, \tau, \Phi, \mathcal{Q}, M_0 \rangle
+	\end{equation}
+	donde:
+	\begin{itemize}
+		\item $P = P^{\text{proc}} \cup P^{\text{wait}} \cup P^{\text{res}}$ es el conjunto finito de \textbf{lugares} particionado por rol semántico;
+		\item $T$ es un conjunto finito de \textbf{transiciones} de disparo instantáneo, con $P \cap T = \emptyset$;
+		\item $F \subseteq (P \times T) \cup (T \times P)$ es la \textbf{relación de flujo} (arcos dirigidos);
+		\item $\tau : P \to \mathbb{R}_{\geq 0}$ es la función de \textbf{tiempo de residencia} ($\tau(p)=0$ para $p \notin P^{\text{proc}}$);
+		\item $\Phi : P^{\text{proc}} \to \mathbb{R}_{\geq 0}^4$ es el \textbf{vector de tasas de costo} por unidad de tiempo:
+		\begin{equation}
+			\Phi(p) = \Big[ \kappa(p),\; \omega(p),\; \delta(p),\; \mu(p) \Big]^T
+		\end{equation}
+		donde $\kappa(p)$ representa los portadores energéticos y servicios industriales (electricidad, aire comprimido, vapor), $\omega(p)$ la mano de obra directa, $\delta(p)$ la amortización de maquinaria, y $\mu(p)$ la alícuota de gestión y supervisión de planta;
+		\item $\mathcal{Q}$ es el \textbf{conjunto de colores} del token: $q = \langle o, m, c_{\text{acc}}, c_{\text{raw\_add}}, t_{\text{arr}}, V_{\text{target}} \rangle$;
+		\item $M_0 : P \to \mathcal{Q}^*$ es el \textbf{marcado inicial}.
+	\end{itemize}
+\end{definition}
+
+\subsection{Tipos de Lugares}
+\label{sec:planificacion:abtppn:tipos}
+
+En el modelo AB-TPPN se distinguen tres tipos de lugares:
+
+\begin{enumerate}
+	\item \textbf{Lugares de procesamiento} ($P^{\text{proc}}$): representan el estado en que el producto está siendo transformado activamente por un recurso. Tienen tiempo de residencia $\tau(p) > 0$ y vector de costo no nulo $\Phi(p) \neq \mathbf{0}$.
+	
+	\item \textbf{Lugares de espera} ($P^{\text{wait}}$): representan el producto intermedio (WIP) entre etapas, mientras aguarda la disponibilidad del siguiente equipo o la liberación de un análisis de laboratorio. Tienen $\tau(p) = 0$ y $\Phi(p) = \mathbf{0}$.
+	
+	\item \textbf{Lugares de disponibilidad de recurso} ($P^{\text{res}}$): albergan fichas que representan la disponibilidad física del equipo, sincronizadas con las agendas dinámicas $\Psi_R$.
+\end{enumerate}
+
+\subsection{El Token como Acumulador de Costo, Masa y Valor}
+\label{sec:planificacion:abtppn:token}
+
+En el modelo AB-TPPN, el \textbf{token} es una entidad inteligente y activa que representa el lote de producción. En cada etapa, el producto utiliza el avance logrado en la etapa anterior arrastrando consigo su valor y costo acumulado previo, al cual se incorporan nuevas materias primas, costos operativos de transformación y la correspondiente absorción de mermas.
+
+\subsubsection{La Estructura del Token Coloreado}
+
+Cada token transporta la siguiente tupla de atributos:
+
+\begin{equation}
+	q = \langle o,\; m,\; c_{\text{acc}},\; c_{\text{raw\_add}},\; t_{\text{arr}},\; V_{\text{target}} \rangle
+\end{equation}
+
+\begin{itemize}
+	\item \textbf{$o$: identificador de la orden de producción}: asegura la trazabilidad unívoca del lote.
+	\item \textbf{$m$: masa física actual del producto}: representa los kilogramos o litros de material en proceso (WIP). Se actualiza con las adiciones de materia prima y las mermas por rendimiento.
+	\item \textbf{$c_{\text{acc}}$: costo financiero acumulado}: suma integral del costo de materias primas iniciales, aditivos incorporados y costos de conversión horaria acumulados.
+	\item \textbf{$c_{\text{raw\_add}}$: costo de materias primas de la etapa}: valor monetario de los reactivos o aditivos cargados en la etapa en curso.
+	\item \textbf{$t_{\text{arr}}$: marca temporal de arribo}: registra el momento de ingreso para calcular tiempos de ciclo y holguras.
+	\item \textbf{$V_{\text{target}}$: valor económico objetivo}: precio de venta o valor comercial meta del lote, que define el techo de rentabilidad ($c_{\text{acc}} \leq V_{\text{target}}$).
+\end{itemize}
+
+\subsubsection{Actualización de Costo, Masa y Costo Unitario}
+
+Al completar la permanencia en un lugar de procesamiento $p$ durante $\Delta t = \tau(p)$ en un recurso con rendimiento $\gamma_R \in (0,1]$ y adición de masa $\Delta m_{\text{raw}}$:
+
+\begin{enumerate}
+	\item \textbf{Actualización del Costo Acumulado del Lote:}
+	\begin{equation}
+		c_{\text{acc}}(t_{\text{salida}}) = c_{\text{acc}}(t_{\text{entrada}}) + c_{\text{raw\_add}}(p) + \Big( \kappa_R + \omega_R + \delta_R + \mu_R \Big) \cdot \Delta t
+		\label{eq:actualizacion_costo}
+	\end{equation}
+	
+	\item \textbf{Actualización de la Masa Física del Lote:}
+	\begin{equation}
+		m_{\text{salida}} = \Big( m_{\text{entrada}} + \Delta m_{\text{raw}} \Big) \cdot \gamma_R
+		\label{eq:actualizacion_material}
+	\end{equation}
+	
+	\item \textbf{Valoración Unitaria y Absorción de Mermas:}
+	El costo unitario $u_{\text{salida}} = \frac{c_{\text{acc}}(t_{\text{salida}})}{m_{\text{salida}}}$ del producto resultante refleja la absorción matemática de las pérdidas de proceso:
+	\begin{equation}
+		u_{\text{salida}} = \frac{c_{\text{acc}}(t_{\text{entrada}}) + c_{\text{raw\_add}}(p) + (\kappa_R + \omega_R + \delta_R + \mu_R) \cdot \Delta t}{(m_{\text{entrada}} + \Delta m_{\text{raw}}) \cdot \gamma_R}
+		\label{eq:costo_unitario_absorbido}
+	\end{equation}
+	
+	\item \textbf{Condición de Viabilidad Económica:}
+	\begin{equation}
+		c_{\text{acc}}(t_{\text{salida}}) \leq V_{\text{target}} \iff u_{\text{salida}} \leq P_{\text{venta}}
+		\label{eq:viabilidad_economica}
+	\end{equation}
+\end{enumerate}
+
+\subsubsection{Ejemplo Numérico: Un Token Recorre la Ruta DIS-DIL}
+
+Para ilustrar este mecanismo en condiciones reales de planta, sigamos un token que representa un lote de pintura base agua en Pinturas Alcor a través de la secuencia \texttt{DIS-A} $\to$ \texttt{DIL-1}. Nótese que tanto \texttt{DIS-A} como \texttt{DIL-1} son etapas compuestas integradas por múltiples pasos operacionales internos.
+
+\begin{table}[ht]
+	\centering
+	\caption{Parámetros operativos y económicos de los recursos.}
+	\label{tab:parametros_ejemplo}
+	\begin{tabular}{lccccccc}
+		\toprule
+		\textbf{Recurso} & $\kappa$ (UM/min) & $\omega$ (UM/min) & $\delta$ (UM/min) & $\mu$ (UM/min) & $\gamma$ & $\tau$ (min) \\
+		\midrule
+		\texttt{DIS-A} & 0,18 & 0,22 & 0,05 & 0,02 & 0,97 & 120 \\
+		\texttt{DIS-B} & 0,15 & 0,22 & 0,05 & 0,02 & 0,94 & 120 \\
+		\texttt{DIL-1} & 0,08 & 0,18 & 0,02 & 0,02 & 0,99 & 90 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\paragraph{Paso 1: Ingreso a la etapa de Dispersión (DIS-A).}
+El token se inicializa con la carga de materias primas iniciales (agua, pigmento dióxido de titanio y carbonato de calcio):
+\begin{align*}
+	o &= \text{ORD-001}, \quad m_0 = 1000\ \text{kg} \\
+	c_{\text{entrada}} &= C_{\text{raw\_0}} = 1000\ \text{kg} \times 0,50\ \text{UM/kg} = 500,00\ \text{UM} \\
+	t_{\text{arr}} &= 0\ \text{min}, \quad V_{\text{target}} = 1000,00\ \text{UM}
+\end{align*}
+
+En el dispersor \texttt{DIS-A}, el lote atraviesa sus pasos internos (lavado, carga de líquidos, adición de sólidos, dispersión de alta velocidad, control de finura y descarga) durante $\Delta t = 120$ minutos. La tasa horaria total es $\Phi = 0,18 + 0,22 + 0,05 + 0,02 = 0,47$ UM/min.
+
+Al concluir la etapa:
+\begin{align*}
+	C_{\text{proc}}(\text{DIS-A}) &= 0,47\ \text{UM/min} \times 120\ \text{min} = 56,40\ \text{UM} \\
+	c_{\text{salida}} &= 500,00 + 0 + 56,40 = 556,40\ \text{UM} \\
+	m_{\text{salida}} &= 1000\ \text{kg} \times 0,97 = 970,00\ \text{kg} \quad (\text{3\% de merma retenida en molino y tolvas}) \\
+	u_{\text{salida}} &= \frac{556,40\ \text{UM}}{970,00\ \text{kg}} = 0,5736\ \text{UM/kg}
+\end{align*}
+Observe cómo el costo unitario de la pasta dispersada se incrementó de $0,50$ a $0,5736$ UM/kg, absorbiendo tanto los $56,40$ UM de transformación como los $30$ kg de merma.
+
+\paragraph{Paso 2: Tránsito por el lugar de espera (Tanque Pulmón).}
+El token aguarda en el tanque pulmón intermedio ($p^{\text{wait}}$). Al ser un lugar pasivo, no acumula costo adicional:
+\begin{align*}
+	t_{\text{arr}}^{\text{nuevo}} &= 120\ \text{min}, \quad m = 970,00\ \text{kg}, \quad c = 556,40\ \text{UM}
+\end{align*}
+
+\paragraph{Paso 3: Ingreso a la etapa de Dilución y Ajuste (DIL-1).}
+En el diluidor \texttt{DIL-1}, se agregan $30$ kg de resina vinil-acrílica y aditivos espesantes con un costo unitario de $1,20$ UM/kg ($c_{\text{raw\_add}} = 30 \times 1,20 = 36,00$ UM). El equipo ejecuta sus pasos internos (recepción de pasta, adición de resina, agitación lenta, control de viscosidad y descarga) durante $\Delta t = 90$ minutos con una tasa $\Phi = 0,08 + 0,18 + 0,02 + 0,02 = 0,30$ UM/min.
+
+Al finalizar la dilución:
+\begin{align*}
+	C_{\text{proc}}(\text{DIL-1}) &= 0,30\ \text{UM/min} \times 90\ \text{min} = 27,00\ \text{UM} \\
+	c_{\text{salida}} &= 556,40 + 36,00 + 27,00 = 619,40\ \text{UM} \\
+	m_{\text{salida}} &= (970,00 + 30,00) \times 0,99 = 1000 \times 0,99 = 990,00\ \text{kg} \\
+	u_{\text{salida}} &= \frac{619,40\ \text{UM}}{990,00\ \text{kg}} = 0,6257\ \text{UM/kg} \\
+	t_{\text{salida}} &= 120 + 90 = 210\ \text{min}
+\end{align*}
+
+\paragraph{Verificación de Viabilidad Económica:}
+El costo total acumulado $c_{\text{salida}} = 619,40$ UM es estrictamente inferior al valor objetivo $V_{\text{target}} = 1000,00$ UM (precio de venta de $1,00$ UM/kg), generando un margen operativo bruto de $380,60$ UM.
+
+\subsubsection{El Efecto del Rendimiento en el Costo Total (Comparación DIS-A vs. DIS-B)}
+
+Si la primera etapa se hubiera asignado a \texttt{DIS-B}, un equipo con motor más eficiente ($\kappa = 0,15$ UM/min) pero con mayor merma por adherencia ($\gamma = 0,94$):
+\begin{align*}
+	C_{\text{proc}}(\text{DIS-B}) &= (0,15 + 0,22 + 0,05 + 0,02) \times 120 = 0,44 \times 120 = 52,80\ \text{UM} \\
+	c_{\text{salida}} &= 500,00 + 52,80 = 552,80\ \text{UM} \\
+	m_{\text{salida}} &= 1000 \times 0,94 = 940,00\ \text{kg} \implies u_{\text{salida}} = \frac{552,80}{940} = 0,5881\ \text{UM/kg}
+\end{align*}
+
+Al pasar por \texttt{DIL-1} con las mismas adiciones:
+\begin{align*}
+	c_{\text{final}} &= 552,80 + 36,00 + 27,00 = 615,80\ \text{UM} \\
+	m_{\text{final}} &= (940 + 30) \times 0,99 = 960,30\ \text{kg} \implies u_{\text{final}} = \frac{615,80}{960,30} = 0,6412\ \text{UM/kg}
+\end{align*}
+
+Para producir los mismos $990$ kg requeridos por el cliente, la ruta con \texttt{DIS-B} exige ingresar inicialmente $1030,9$ kg de materia prima, elevando el costo efectivo del lote a $638,50$ UM frente a los $619,40$ UM de \texttt{DIS-A}. El ahorro aparente en energía ($3,60$ UM) causó un sobrecosto neto de $19,10$ UM en material desperdiciado. Esta es la manifestación cuantitativa de la dependencia de ruta.
+
+
+%% sección 5.4
+\section{Composición Dinámica de Redes por Refinamiento de Transiciones}
+\label{sec:planificacion:composicion}
+
+\subsection{Del Modelo de Etapa al Modelo de Paso}
+\label{sec:planificacion:composicion:hierarquia}
+
+El modelo de una orden de producción se construye en dos niveles jerárquicos:
+
+\begin{itemize}
+	\item \textbf{Red de etapa} ($\mathcal{N}_E$): definida por el Product Holon (ver Capítulo 2, Sección~\ref{sec:ontologia:producto}), describe la secuencia de etapas que debe seguir el producto, con sus precedencias y posibles paralelismos. Cada etapa es una transición en esta red.
+	\item \textbf{Red de paso} ($\mathcal{N}_S$): definida por el Resource Holon (Capítulo 2, Sección~\ref{sec:ontologia:recurso}), describe el procedimiento interno que el recurso ejecuta para realizar la etapa: la secuencia de pasos, sus duraciones y las condiciones de avance.
+\end{itemize}
+
+La conexión entre ambos niveles se realiza mediante el \textbf{refinamiento de transiciones}: cada transición de etapa es sustituida por la red de paso correspondiente al recurso asignado.
+
+\subsection{Mecanismo de Refinamiento}
+\label{sec:planificacion:composicion:refinamiento}
+
+\begin{definition}[Refinamiento de Transición]
+	Sea $\mathcal{N}_E$ la red de etapa y sea $t_i \in T_E$ una transición que representa la etapa $E_i$. El \emph{refinamiento} de $t_i$ por la red de paso $\mathcal{N}_S(R)$ produce una red compuesta $\mathcal{N}_E \otimes_{t_i} \mathcal{N}_S$ que:
+	\begin{enumerate}
+		\item elimina $t_i$ de $T_E$;
+		\item inserta todos los lugares y transiciones de $\mathcal{N}_S(R)$;
+		\item conecta los lugares de entrada de $t_i$ con la transición fuente de $\mathcal{N}_S$;
+		\item conecta la transición sumidero de $\mathcal{N}_S$ con los lugares de salida de $t_i$.
+	\end{enumerate}
+\end{definition}
+
+\subsection{Composición por Demanda}
+\label{sec:planificacion:composicion:demanda}
+
+Un aspecto clave de la implementación es que la red compuesta no se construye para todas las combinaciones posibles de recursos, sino únicamente para aquellas que pasan los filtros de factibilidad descritos en la Sección~\ref{sec:planificacion:filtros}. Este mecanismo de \textbf{composición por demanda} es la principal estrategia para controlar la explosión del espacio de estados, un problema conocido en la planificación basada en redes de Petri.
+
+
+\subsection{Ejemplo Gráfico: Composición de la Ruta DIS-DIL}
+\label{sec:planificacion:composicion:ejemplo}
+
+Para ilustrar el mecanismo de composición por refinamiento, utilizaremos las redes desarrolladas para el caso de Pinturas Alcor durante el proceso de formalización descrito en el Capítulo 4. El proceso de fabricación de una pintura base agua que sigue la ruta DIS-DIL requiere la ejecución secuencial de dos servicios: dispersión y dilución. Cada uno de estos servicios es ofrecido por distintos holones recurso: dispersores (como \texttt{DIS-A}) y diluidores (como \texttt{DIL-1}).
+
+\subsubsection{Las Redes de Paso: Procedimientos Internos de los Recursos}
+
+El procedimiento interno de un dispersor se formalizó en la \textbf{Red de Dispersión} (Figura~\ref{fig:red_dispersion}), que consta de 16 lugares y 18 transiciones. Esta red captura el conocimiento operacional del operador del dispersor:
+
+\begin{itemize}
+	\item \textbf{Lavado del equipo} (\texttt{Lavando}): preparación del equipo entre lotes. Duración: 15 minutos.
+	\item \textbf{Carga de agua y aditivos} (\texttt{Cargando l\'{\i}quidos}): adición de la fase líquida. Duración: 10 minutos.
+	\item \textbf{Carga de pigmentos} (\texttt{Agregando s\'olidos}): incorporación de los sólidos. Duración: 12 minutos.
+	\item \textbf{Dispersión de alta velocidad} (\texttt{Dispersando}): etapa principal de disgregación de partículas. Duración: 45 minutos.
+	\item \textbf{Verificación de finura} (\texttt{Chequeando disp}): control de calidad intermedio. Duración: 8 minutos.
+	\item \textbf{Rama de ajuste} (\texttt{Ajustando}): si la finura no es la adecuada, se realiza un ajuste (15 minutos) y se repite la dispersión.
+	\item \textbf{Descarga} (\texttt{Descargando}): transferencia del producto al siguiente recurso. Duración: 10 minutos.
+\end{itemize}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.85\linewidth]{fig-cap5/DispersionHijaDIS-DIL}
+	\caption{Red de paso del dispersor (\texttt{DIS-A}) en WoPeD. Los lugares de procesamiento se muestran en gris; los lugares de espera en blanco. La estructura de decisión después de \texttt{Chequeando disp} implementa la rama de rework.}
+	\label{fig:red_dispersion}
+\end{figure}
+
+De manera análoga, el procedimiento interno del diluidor se formalizó en la \textbf{Red de Dilución} (Figura~\ref{fig:red_dilucion}), que consta de 12 lugares y 14 transiciones. Esta red captura:
+
+\begin{itemize}
+	\item \textbf{Recepción de base dispersada} (\texttt{Recibiendo base}): transferencia desde el dispersor. Duración: 5 minutos.
+	\item \textbf{Carga de resina y aditivos} (\texttt{Cargando resina}): adición de los componentes de acabado. Duración: 10 minutos.
+	\item \textbf{Mezcla y homogenización} (\texttt{Diluyendo}): integración de todos los componentes. Duración: 25 minutos.
+	\item \textbf{Verificación de laboratorio} (\texttt{Chequeando lab}): control de calidad final. Duración: 10 minutos.
+	\item \textbf{Descarte} (\texttt{Descarte}): rama para lotes fuera de especificación (no se utiliza en el flujo normal).
+\end{itemize}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.85\linewidth]{fig-cap5/DilucionHijaDIS-DIL}
+	\caption{Red de paso del diluidor (\texttt{DIL-1}) en WoPeD. La etapa de dilución incluye la mezcla final y la verificación de laboratorio.}
+	\label{fig:red_dilucion}
+\end{figure}
+
+\subsubsection{La Red de Evolución Conjunta: Integración de Etapas}
+
+La \textbf{Red de Evolución Conjunta} (Figura~\ref{fig:red_evolucion_conjunta}) es la red de etapa que describe el flujo macro del producto a través de la planta. Para la ruta DIS-DIL, esta red contiene los lugares que representan los estados del lote en el sistema y las transiciones que representan las etapas de transformación.
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.85\linewidth]{fig-cap5/DIS-DILIntegracion}
+	\caption{Red de evolución conjunta para la ruta DIS-DIL en Pinturas Alcor. Las transiciones \texttt{Dispersando} y \texttt{Diluyendo} representan las etapas que serán refinadas por las redes de paso de los recursos.}
+	\label{fig:red_evolucion_conjunta}
+\end{figure}
+
+La red contiene los siguientes elementos relevantes:
+
+\begin{itemize}
+	\item \texttt{Reposo} ($p_1$): marcado inicial, representa que el sistema está listo para iniciar un nuevo lote.
+	\item \texttt{Esperando inicio dispersión} ($p_2$): lugar de espera donde el lote aguarda antes de comenzar la dispersión.
+	\item \textbf{\texttt{Dispersando}} ($t_1$): transición que representa la etapa de dispersión. Será refinada por la red de paso del dispersor asignado.
+	\item \texttt{Esperando por dilución} ($p_3$): lugar de espera entre dispersión y dilución.
+	\item \textbf{\texttt{Diluyendo}} ($t_2$): transición que representa la etapa de dilución. Será refinada por la red de paso del diluidor asignado.
+	\item \texttt{Esperando por envasado} ($p_{23}$): lugar de espera antes del envasado.
+	\item \texttt{Envasando} ($t_3$): transición de envasado (no refinada en este ejemplo).
+\end{itemize}
+
+\subsubsection{La Interacción entre Redes: Transferencia de Producto}
+
+La conexión entre la red de dispersión y la red de dilución no es automática: requiere que el producto pase físicamente de un equipo al otro. Esta transferencia está modelada en la tabla de interacción que define cómo se comunican las redes. La Tabla~\ref{tab:interaccion_redes} muestra los puntos de interacción entre las redes de paso de los recursos y la red de evolución conjunta.
+
+\begin{table}[ht]
+	\centering
+	\caption{Tabla de interacción entre redes para la ruta DIS-DIL.}
+	\label{tab:interaccion_redes}
+	\small
+	\begin{tabular}{p{3cm} p{3cm} p{3cm} p{3cm}}
+		\toprule
+		\textbf{Red origen} & \textbf{Lugar/Transición origen} & \textbf{Red destino} & \textbf{Lugar/Transición destino} \\
+		\midrule
+		Red de dispersión & \texttt{Descargando} (transición final) & Red evolución & \texttt{Esperando por dilución} \\
+		Red evolución & \texttt{Esperando por dilución} & Red de dilución & \texttt{Recibiendo base} (transición inicial) \\
+		Red de dilución & \texttt{Descarga final} (transición final) & Red evolución & \texttt{Esperando por envasado} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Esta tabla establece que:
+
+\begin{enumerate}
+	\item Al finalizar la red de dispersión (cuando se dispara la transición \texttt{Descargando}), el token se deposita en el lugar \texttt{Esperando por dilución} de la red de evolución.
+	\item Desde \texttt{Esperando por dilución}, el token puede activar la red de dilución, entrando por su transición inicial \texttt{Recibiendo base}.
+	\item Al finalizar la red de dilución (transición \texttt{Descarga final}), el token se deposita en \texttt{Esperando por envasado} para continuar con la siguiente etapa.
+\end{enumerate}
+
+Esta estructura de interacción es la que permite que las redes de paso se encadenen correctamente al ser refinadas. El mecanismo de refinamiento, combinado con las reglas de interacción, produce la red compuesta completa para una asignación específica de recursos.
+
+\subsubsection{La Red Compuesta Resultante}
+
+Cuando el planificador asigna el dispersor \texttt{DIS-A} y el diluidor \texttt{DIL-1} a las etapas correspondientes, el refinamiento de las transiciones \texttt{Dispersando} y \texttt{Diluyendo} produce la red compuesta de la Figura~\ref{fig:red_compuesta_dis_dil}.
+
+\begin{figure}[ht]
+	\centering
+	\resizebox{\linewidth}{!}{\input{figuras/red_compuesta_dis_dil}}
+	\caption{Red compuesta resultante del refinamiento de ambas etapas. La transición \texttt{Dispersando} ha sido reemplazada por la red de dispersión; la transición \texttt{Diluyendo} ha sido reemplazada por la red de dilución. Los lugares de interacción (\texttt{Esperando por dilución}) conectan ambas subredes según la tabla de interacción.}
+	\label{fig:red_compuesta_dis_dil}
+\end{figure}
+
+En esta red compuesta, el token que representa el lote de producción:
+\begin{enumerate}
+	\item Entra por \texttt{Esperando inicio dispersión}.
+	\item Recorre toda la red de dispersión (lavado, cargas, dispersión, verificación, posible ajuste, descarga).
+	\item Emerge en \texttt{Esperando por dilución}.
+	\item Recorre toda la red de dilución (recepción, carga de resina, mezcla, verificación, descarga).
+	\item Finaliza en \texttt{Esperando por envasado}.
+\end{enumerate}
+
+El coste acumulado a lo largo de este recorrido es la suma de los costes de todas las actividades en ambas subredes, con la corrección por rendimiento que se aplica en cada etapa (la pérdida de material durante la dispersión afecta la cantidad que llega a la dilución).
+
+\subsubsection{Composición para Diferentes Asignaciones}
+
+La misma red de evolución conjunta se utiliza para todas las combinaciones de recursos. Lo que cambia es qué red de paso se inserta en cada refinamiento. Por ejemplo:
+
+\begin{itemize}
+	\item Si se asigna \texttt{DIS-A} y \texttt{DIL-1}, se refina \texttt{Dispersando} con la red de dispersión de \texttt{DIS-A} y \texttt{Diluyendo} con la red de dilución de \texttt{DIL-1}.
+	\item Si se asigna \texttt{DIS-B} y \texttt{DIL-2}, se refinan con las redes correspondientes a esos recursos.
+	\item Si la red de evolución tuviera más etapas (como DIS-MOL-DIL), se refinarían más transiciones.
+\end{itemize}
+
+Este diseño permite que el motor de planificación evalúe diferentes combinaciones sin necesidad de tener modelos precompilados para todas ellas. La red de evolución conjunta actúa como un \textbf{esqueleto} que se particulariza en tiempo de planificación con los procedimientos específicos de los recursos asignados.
+
+
+%% seccion 5.5
+\section{Filtros de Factibilidad Estructural y Temporal}
+\label{sec:planificacion:filtros}
+
+Antes de construir cualquier árbol de alcanzabilidad, el planificador aplica dos filtros sucesivos que reducen drásticamente el número de secuencias de recursos a evaluar.
+
+\subsection{Filtro de Conectividad Holónica}
+\label{sec:planificacion:filtros:conectividad}
+
+Para cada etapa $E_i$, sea $\mathcal{R}(s_i)$ el conjunto de recursos que ofrecen el servicio requerido $s_i$ (incluyendo la herencia de capacidades desde holones padre). Una secuencia de asignación $\sigma = \langle R_1, R_2, \ldots, R_n \rangle$ es \emph{estructuralmente factible} si y solo si:
+
+\begin{equation}
+	\forall i \in \{1,\ldots,n-1\} : (R_i, R_{i+1}) \in \mathcal{K}
+\end{equation}
+
+donde $\mathcal{K}$ es la relación de conectividad definida en el Capítulo 4, Sección~\ref{sec:cap4:conectividad}. Este filtro elimina secuencias que no respetan la disposición física de la planta: dos recursos que no están conectados no pueden recibir el producto consecutivamente.
+
+\subsection{Filtro de Disponibilidad Temporal}
+\label{sec:planificacion:filtros:disponibilidad}
+
+Para cada secuencia $\sigma$ que pasa el filtro estructural, el planificador verifica que los recursos estén disponibles en los intervalos de tiempo requeridos. Dada la duración nominal $\tau(p^{\text{proc}}_i)$ de cada etapa, el calendario de disponibilidad $\Omega_{R_i}$ y la \textbf{agenda dinámica} $\Psi_{R_i}$ que registra los intervalos ya reservados, el tiempo estimado de inicio más temprano $\mathrm{EST}_i(\sigma)$ se calcula recursivamente:
+
+\begin{align}
+	\mathrm{EST}_1(\sigma) &= t_{\text{liberación}} \\
+	\mathrm{EST}_i(\sigma) &= \max\left( \mathrm{EST}_{i-1}(\sigma) + \tau(p^{\text{proc}}_{i-1}),\; \mathrm{EAT}_i(\sigma) \right)
+\end{align}
+
+donde $\mathrm{EAT}_i(\sigma)$ es el tiempo disponible más temprano del recurso $R_i$ después de completar la etapa anterior:
+
+\begin{equation}
+	\mathrm{EAT}_i(\sigma) = \min \left\{ t \geq \mathrm{EST}_{i-1}(\sigma) + \tau(p^{\text{proc}}_{i-1}) \;:\; [t, t + \tau(p^{\text{proc}}_i)] \subseteq \Omega_{R_i} \setminus \Psi_{R_i} \right\}
+\end{equation}
+
+Una secuencia es \emph{temporalmente factible} si existe un $\mathrm{EAT}_i(\sigma)$ válido para cada etapa.
+
+%% sección 5.6
+\section{Algoritmo de Planificación por Árbol de Alcanzabilidad}
+\label{sec:planificacion:algoritmo}
+
+\subsection{Filosofía de Control Predictivo en Horizonte Deslizante (Rolling Horizon)}
+\label{sec:planificacion:algoritmo:mpc}
+
+En la literatura clásica de optimización de operaciones (como los modelos tradicionales de \emph{Job-Shop Scheduling}), se suele asumir un escenario estático donde todas las órdenes de producción ingresan simultáneamente en el instante inicial $t=0$. En la realidad de una PyME manufacturera, esta premisa es irreal y contraproducente: las órdenes de clientes y los pedidos de reposición llegan de manera \textbf{asíncrona y continua} a lo largo de la semana. Intentar resolver un problema de programación monolítico estático para cientos de órdenes acumuladas produce una explosión combinatoria en el espacio de estados ($O(m^n)$ asignaciones para una ruta de $n$ etapas con $m$ recursos candidatos por etapa) que desborda la capacidad computacional de la empresa.
+
+Para resolver este desafío de manera pragmática y matemáticamente rigurosa, el motor de planificación de FÉNIX opera bajo el principio de un \textbf{Controlador Predictivo con Horizonte Deslizante} (\emph{Receding-Horizon Predictive Scheduling}):
+
+\begin{enumerate}
+	\item \textbf{Estado Actual de la Planta $\mathcal{X}(t)$}: En cualquier instante de llegada $t_{\text{arr}}$, el estado del sistema no se modela desde cero, sino que está definido por:
+	\begin{itemize}
+		\item La ocupación activa de las máquinas que están ejecutando lotes en curso.
+		\item Los intervalos de reserva ya comprometidos en las agendas dinámicas $\Psi_R$ de cada recurso.
+		\item La condición de salud y degradación de los equipos, reflejada en su Ratio de Desviación Energética $\mathrm{EDR}(R)$.
+	\end{itemize}
+	
+	\item \textbf{Subproblema de Optimización Compacto}: La llegada de una nueva orden $\mathcal{O} = \langle \mathit{PH}, q_n, d, V_{\text{target}} \rangle$ activa una optimización puntual que busca la mejor ventana libre sobre el conjunto de capacidad no comprometida:
+	\begin{equation}
+		\Omega_R^{\text{libre}} = \Omega_R \setminus \Psi_R
+	\end{equation}
+	
+	\item \textbf{Compromiso y Avance del Horizonte}: El algoritmo \emph{Branch-and-Bound} explora únicamente el subárbol de alcanzabilidad de la orden entrante, garantizando la solución globalmente óptima para ese horizonte en cuestión de milisegundos. Al confirmarse la asignación $\sigma^*$, se reservan los intervalos correspondientes en $\Psi_R$ y el horizonte de control se desplaza hacia adelante.
+\end{enumerate}
+
+Este enfoque desacopla la complejidad computacional del número total de órdenes anuales de la planta, manteniendo el cálculo liviano, continuo y perfectamente ejecutable en la infraestructura informática modesta de una PyME.
+
+\subsection{El Árbol de Alcanzabilidad como Espacio de Soluciones}
+\label{sec:planificacion:algoritmo:arbol}
+
+Para cada secuencia factible $\sigma \in \Sigma^{\text{feas}}$, el planificador construye el árbol de alcanzabilidad de la red compuesta $\mathcal{N}_E \otimes \mathcal{N}_S(\sigma)$. Cada nodo $\nu$ del árbol representa un marcado alcanzable y lleva consigo un estado:
+
+\begin{equation}
+	\nu = \langle M, i, t_{\text{now}}, c_{\text{acc}}, m_{\text{curr}} \rangle
+\end{equation}
+
+donde $M$ es el marcado actual, $i$ es el índice de la última etapa completada, $t_{\text{now}}$ es el tiempo actual, $c_{\text{acc}}$ es el costo acumulado, y $m_{\text{curr}}$ es la cantidad de material actual.
+
+\subsection{Reglas de Poda}
+\label{sec:planificacion:algoritmo:poda}
+
+La expansión del árbol se guía por dos reglas de poda que evitan evaluar ramas que no pueden mejorar la mejor solución encontrada:
+
+\begin{enumerate}
+	\item \textbf{Poda por costo y valor}: si $c_{\text{acc}}(\nu) \geq c^*$ (donde $c^*$ es el costo de la mejor solución completa encontrada) o si $c_{\text{acc}}(\nu) > V_{\text{target}}$, el nodo se poda. Dado que los costos son no negativos y monótonamente crecientes, ningún descendiente de $\nu$ puede tener costo menor a $c^*$ ni resultar viable frente al valor meta.
+	
+	\item \textbf{Poda por plazo}: si $t_{\text{now}}(\nu) + \sum_{j=i+1}^{n} \tau^{\min}_j > d$, donde $d$ es el plazo de entrega y $\tau^{\min}_j$ es la duración mínima posible de la etapa $j$ entre todos los recursos, el nodo se poda. Este es un chequeo de cota inferior: incluso en el mejor caso, no se puede completar a tiempo.
+\end{enumerate}
+
+\subsection{Algoritmo Branch-and-Bound}
+\label{sec:planificacion:algoritmo:completo}
+
+El algoritmo completo recorre todas las secuencias factibles, construye sus árboles de alcanzabilidad con poda, y selecciona la secuencia de menor costo que cumple el plazo y la viabilidad económica. La estructura del algoritmo es la siguiente:
+
+\begin{enumerate}
+	\item \textbf{Entrada}: orden de producción $\mathcal{O} = \langle \mathit{PH}, q_n, d, V_{\text{target}} \rangle$, ontología $\mathcal{H}$, estado de reservas $\mathcal{X} = \{\Psi_R\}$.
+	\item \textbf{Fase 1}: aplicar filtro de conectividad holónica → $\Sigma^{\text{struct}}$.
+	\item \textbf{Fase 2}: aplicar filtro de disponibilidad temporal → $\Sigma^{\text{feas}}$.
+	\item \textbf{Precómputo}: calcular $\tau^{\min}_j$ para cada etapa.
+	\item \textbf{Branch-and-bound}: para cada $\sigma \in \Sigma^{\text{feas}}$:
+	\begin{itemize}
+		\item Inicializar nodo raíz.
+		\item Expandir nodos aplicando reglas de poda por plazo y costo/valor.
+		\item Si se alcanza un nodo hoja que cumple el plazo y tiene menor costo que $c^* \leq V_{\text{target}}$, actualizar $c^*$ y guardar $\sigma^*$.
+	\end{itemize}
+	\item \textbf{Salida}: secuencia óptima $\sigma^*$, costo $c^*$, holgura $\Delta_{\text{slack}}$.
+\end{enumerate}
+
+
+\section{Ejemplo Ilustrativo: Ruta DIS-DIL en Pinturas Alcor}
+\label{sec:planificacion:ejemplo}
+
+\subsection{Configuración del Problema}
+\label{sec:planificacion:ejemplo:configuracion}
+
+Tomemos el caso de Pinturas Alcor. Se recibe una orden para fabricar 5.000 kg de pintura base agua estándar, con un plazo de entrega de 480 minutos (un turno de 8 horas) y un valor objetivo de venta $V_{\text{target}} = 5.000$ UM. La ruta del producto es Dispersión – Dilución – Envasado (DIS-DIL-FILL). Los recursos disponibles son:
+
+\begin{itemize}
+	\item Dispersores: \texttt{DIS-A} (rendimiento 0,97, costo energético 0,18 UM/min), \texttt{DIS-B} (rendimiento 0,94, costo energético 0,15 UM/min), \texttt{DIS-C} (rendimiento 0,96, costo energético 0,17 UM/min).
+	\item Diluidores: \texttt{DIL-1}, \texttt{DIL-2}.
+	\item Líneas de envasado: \texttt{ENV-AUTO} (automática), \texttt{ENV-MAN} (manual).
+\end{itemize}
+
+\subsection{Aplicación del Filtro de Conectividad}
+\label{sec:planificacion:ejemplo:conectividad}
+
+Todos los dispersores y diluidores pertenecen al mismo taller (holón padre común), por lo que están conectados. Ambas líneas de envasado están conectadas a nivel de planta. Las 12 combinaciones posibles ($3 \times 2 \times 2$) pasan el filtro estructural.
+
+\subsection{Aplicación del Filtro de Disponibilidad}
+\label{sec:planificacion:ejemplo:disponibilidad}
+
+Al momento de la planificación, la agenda dinámica $\Psi_{\text{DIS-C}}$ muestra que \texttt{DIS-C} está reservado por otra orden durante los próximos 180 minutos. Con una duración nominal de dispersión de 145 minutos, la etapa de dilución comenzaría como mínimo en $180 + 145 = 325$ minutos. Sumando dilución (120 min) y envasado (90 min), la finalización sería a los 535 minutos, superando el plazo de 480 minutos. Todas las secuencias que incluyen \texttt{DIS-C} son eliminadas. Quedan 8 secuencias (dos dispersores × dos diluidores × dos líneas de envasado).
+
+\subsection{Evaluación de Costos y Selección Óptima}
+\label{sec:planificacion:ejemplo:evaluacion}
+
+La Tabla~\ref{tab:costes_ejemplo} muestra los resultados para las 8 secuencias factibles. Los costos se expresan en unidades monetarias normalizadas (UMR). La secuencia óptima es \texttt{DIS-A – DIL-1 – ENV-AUTO}, con un costo total de 1,00 UMR y una holgura de 70 minutos.
+
+\begin{table}[ht]
+	\centering
+	\caption{Costos acumulados para las asignaciones factibles.}
+	\label{tab:costes_ejemplo}
+	\small
+	\begin{tabular}{lll r r c}
+		\toprule
+		\textbf{Dispersor} & \textbf{Diluidor} & \textbf{Envasado} & \textbf{Tiempo (min)} & \textbf{Costo total} & \textbf{Plazo} \\
+		\midrule
+		DIS-A & DIL-1 & ENV-AUTO & 410 & 1,00 & \checkmark \\
+		DIS-A & DIL-1 & ENV-MAN  & 455 & 1,04 & \checkmark \\
+		DIS-A & DIL-2 & ENV-AUTO & 415 & 1,02 & \checkmark \\
+		DIS-A & DIL-2 & ENV-MAN  & 460 & 1,06 & \checkmark \\
+		DIS-B & DIL-1 & ENV-AUTO & 430 & 1,07 & \checkmark \\
+		DIS-B & DIL-1 & ENV-MAN  & 475 & 1,11 & \checkmark \\
+		DIS-B & DIL-2 & ENV-AUTO & 435 & 1,09 & \checkmark \\
+		DIS-B & DIL-2 & ENV-MAN  & 480 & 1,13 & \checkmark \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Nótese que \texttt{DIS-B} tiene un costo energético menor que \texttt{DIS-A}, pero su menor rendimiento (94\% frente a 97\%) eleva el costo total en un 7\% debido al mayor consumo de material que se propaga hacia atrás. Este resultado confirma la dependencia de ruta enunciada en la Sección~\ref{sec:planificacion:abc:path_dependence}.
+
+\section{Conclusiones del Capítulo}
+\label{sec:planificacion:conclusion}
+
+Este capítulo ha presentado el núcleo algorítmico del sistema de planificación de la producción en la arquitectura holónica. Los elementos clave son:
+
+\begin{enumerate}
+	\item El modelo de costo ABC con cuatro componentes operativos (energía/servicios industriales, mano de obra, depreciación, gestión de planta) y la valoración de materias primas que refleja la estructura de costos real de una PyME.
+	\item La dependencia de ruta introducida por los rendimientos de material, que obliga a una búsqueda global en lugar de una optimización greedy.
+	\item La representación formal mediante AB-TPPN (Redes de Petri Temporizadas con Atributos de Costo), que permite modelar el comportamiento de los recursos como máquinas de estados con costos asociados.
+	\item El mecanismo de composición dinámica por refinamiento de transiciones, que construye modelos específicos para cada orden a partir de los modelos de los holones recurso.
+	\item Los filtros de conectividad y disponibilidad que reducen el espacio de búsqueda antes de la planificación.
+	\item El algoritmo branch-and-bound sobre el árbol de alcanzabilidad que selecciona la asignación de mínimo costo sujeto a plazo y cota de valor económico.
+\end{enumerate}
+
+El ejemplo concreto de Pinturas Alcor ha ilustrado el funcionamiento del algoritmo y ha demostrado cómo una asignación que parece localmente óptima (menor costo energético) puede ser globalmente subóptima debido al efecto multiplicativo de los rendimientos.
+
+El capítulo siguiente (Capítulo 6) aborda el otro lado del ciclo: cómo los datos de ejecución capturados por la capa física se utilizan para refinar los modelos de costo y mejorar progresivamente la precisión de la planificación, cerrando así el bucle entre planificación y ejecución.
+
+\section*{Nota sobre implementación}
+La descripción formal de los modelos de recurso y producto mediante YAML, así como las plantillas para su especificación por parte de usuarios no expertos, se incluyen como material complementario en el Anexo A. Este anexo contiene los esquemas YAML completos y los ejemplos correspondientes al caso de Pinturas Alcor.

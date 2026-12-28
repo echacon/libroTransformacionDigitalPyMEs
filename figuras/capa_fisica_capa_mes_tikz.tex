@@ -1,0 +1,104 @@
+% Figura: Capas Física y Ciber para un Sistema de Gestión de Operaciones (TikZ nativo)
+% Reemplaza a capaFisicaCapaMES.svg / capaFisicaCapaMES.pdf
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    >=latex,
+    layerbox/.style={
+        draw=blue!70!black,
+        rounded corners=4pt,
+        line width=0.8pt,
+        inner sep=6pt,
+        minimum width=13.0cm,
+        align=left
+    },
+    submodule/.style={
+        draw=black!50,
+        rounded corners=2pt,
+        line width=0.6pt,
+        inner sep=5pt,
+        font=\sffamily\footnotesize,
+        align=center
+    },
+    layertitle/.style={
+        font=\sffamily\bfseries\small,
+        text=blue!90!black,
+        anchor=west
+    },
+    flowarrow/.style={
+        <->,
+        line width=1.1pt,
+        orange!80!black
+    },
+    physarrow/.style={
+        ->,
+        line width=1.3pt,
+        green!60!black
+    }
+]
+
+    % ================= CAPA SUPERIOR: CIBER / MES / VIRTUALIZACIÓN =================
+    \node[layerbox, fill=blue!5, minimum height=5.0cm] (mes) at (0, 4.2) {};
+    \node[layertitle] at ([shift={(8pt,-10pt)}]mes.north west) {Capa Ciber / MES (Gesti\'on de Operaciones y Gemelo Digital)};
+
+    \node[submodule, fill=blue!12, text width=3.4cm] (opt) at (-4.2, 4.6) {
+        \textbf{Anal\'{\i}tica y Decisi\'on}\\
+        $\bullet$ Optimizaci\'on MPC\\
+        $\bullet$ Simulaci\'on de escenarios\\
+        $\bullet$ Evaluaci\'on de costos
+    };
+
+    \node[submodule, fill=cyan!12, text width=3.4cm] (conoc) at (-0.2, 4.6) {
+        \textbf{Conocimiento}\\
+        $\bullet$ Recetas / F\'ormulas\\
+        $\bullet$ Capacidades de recursos\\
+        $\bullet$ Restricciones operativas
+    };
+
+    \node[submodule, fill=teal!12, text width=3.4cm] (gemelo) at (3.8, 4.6) {
+        \textbf{Gemelo Digital}\\
+        $\bullet$ Modelos del piso (AB-TPPN)\\
+        $\bullet$ Im\'agenes en tiempo real\\
+        $\bullet$ Estado de compromisos
+    };
+
+    \node[submodule, fill=blue!20, draw=blue!70!black, text width=6.0cm] (plan) at (0, 2.5) {
+        \textbf{Plan y Programaci\'on de Producci\'on}\\
+        Horizontes $k \dots k+H$, Secuencias y Asignaciones
+    };
+
+    \draw[->, thick, blue!80!black] (opt.south) -- ++(0,-0.2) -| (plan.north west);
+    \draw[->, thick, blue!80!black] (conoc.south) -- (plan.north);
+    \draw[->, thick, blue!80!black] (gemelo.south) -- ++(0,-0.2) -| (plan.north east);
+
+    % ================= CAPA INTERMEDIA: SUPERVISIÓN / COORDINACIÓN =================
+    \node[layerbox, fill=orange!8, draw=orange!80!black, minimum height=1.1cm] (scada) at (0, 1.0) {};
+    \node[layertitle, text=orange!95!black] at ([shift={(8pt,-8pt)}]scada.north west) {Supervisi\'on y Coordinaci\'on (SCADA / Middleware / OPC UA / MQTT)};
+
+    % ================= CAPA INFERIOR: FÍSICA =================
+    \node[layerbox, fill=green!5, draw=green!60!black, minimum height=3.4cm] (fisica) at (0, -2.2) {};
+    \node[layertitle, text=green!70!black] at ([shift={(8pt,-10pt)}]fisica.north west) {Capa F\'{\i}sica (Piso de Planta)};
+
+    \node[submodule, fill=green!12, text width=3.8cm] (recursos_fis) at (-3.2, -2.5) {
+        \textbf{Recursos de Producci\'on}\\
+        $\bullet$ Dispersores, Molinos, Tanques\\
+        $\bullet$ L\'{\i}neas de llenado y empaque\\
+        $\bullet$ Operadores y cuadrillas
+    };
+
+    \node[submodule, fill=green!12, text width=3.8cm] (proc_fis) at (2.2, -2.5) {
+        \textbf{Procesos de Transformaci\'on}\\
+        $\bullet$ Cargas de materia prima\\
+        $\bullet$ Molienda y dispersi\'on\\
+        $\bullet$ Control f\'{\i}sico (PLCs / PID)
+    };
+
+    % Flujo físico de materiales
+    \draw[physarrow] (-6.8, -2.5) -- node[above, font=\scriptsize\sffamily\bfseries, align=center, text=black!80] {Materia Prima\\y Energ\'{\i}a} (recursos_fis.west);
+    \draw[physarrow] (recursos_fis.east) -- node[above, font=\scriptsize\sffamily\bfseries, text=green!70!black] {WIP} (proc_fis.west);
+    \draw[physarrow] (proc_fis.east) -- node[above, font=\scriptsize\sffamily\bfseries, align=center, text=black!80] {Producto\\Terminado} (5.8, -2.5);
+
+    % ================= INTERACCIONES ENTRE CAPAS =================
+    \draw[flowarrow] (plan.south) -- node[right, font=\scriptsize\sffamily, text=orange!90!black] {Directivas de Ejecuci\'on} (scada.north);
+    \draw[flowarrow] (scada.south) -- node[right, font=\scriptsize\sffamily, text=orange!90!black] {Comandos / Adquisici\'on de Datos (EDR, Fallos)} (fisica.north);
+
+\end{tikzpicture}

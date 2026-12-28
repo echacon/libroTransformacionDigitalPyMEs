@@ -1,0 +1,1689 @@
+\chapter{Ontología para la descripción del Sistema de Producción}
+\label{cap:ontologia}
+
+\section{Introducción a las ontologías en manufactura}
+
+La compatibilidad e interoperabilidad entre los sistemas que sustentan la automatización organizacional son imperativos fundamentales para alcanzar la eficiencia y el éxito. La falta de conexión fluida entre estos sistemas genera silos de información, redundancia operativa y limita la capacidad de obtener una visión integral del negocio.
+
+En este contexto, la formalización del conocimiento del sistema de producción mediante una ontología emerge como una estrategia crucial y altamente ventajosa. Una ontología, al definir de manera explícita y estructurada los conceptos, sus interrelaciones y las restricciones inherentes al sistema, garantiza una comprensión unívoca tanto para los usuarios como para los desarrolladores.
+
+Más allá de la simple compatibilidad técnica, una ontología facilita la interoperabilidad semántica, permitiendo que los diferentes sistemas no solo intercambien datos, sino que también interpreten su significado de manera coherente. Esta comprensión compartida supera las barreras de comunicación entre sistemas dispares, allanando el camino para una integración efectiva y una automatización más inteligente.
+
+En definitiva, invertir en el desarrollo y la aplicación de una ontología para representar el conocimiento del sistema de producción no solo mejora la comprensión interna, sino que también establece una base sólida para la interoperabilidad, desbloqueando así el verdadero potencial de la automatización para impulsar la eficiencia, la flexibilidad y la innovación en toda la organización.
+
+La interoperabilidad permite que distintos sistemas ejecuten tareas complejas de forma cooperativa mediante el intercambio de información. Esta interacción fluida entre procesos físicos y/o lógicos se sustenta en una representación y semántica común de la información, así como en protocolos de intercambio definidos. Esta representación compartida se establece a través de una ontología del dominio en el que se desarrolla la cooperación.
+
+\cite{Friis2025} señalan: 
+\begin{quotation}
+	Una ontología es una representación formal del conocimiento que describe conceptos y relaciones dentro de un dominio específico. Las ontologías ayudan a la estandarización de la representación del conocimiento en un dominio particular facilitando, entonces, la comunicación y la interoperabilidad entre distintos sistemas y aplicaciones.
+\end{quotation}
+
+\cite{Friis2025} muestran la necesidad de tener una ontología para asegurar la interoperabilidad de los sistemas. La organización del conocimiento semántico puede ir desde las definiciones sencillas hasta un nivel donde se expresen los conceptos y sus relaciones tal como se muestra en la Figura \ref{fig:orgconsemantico}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.45\linewidth]{figuras/OrgCOnSemantico}
+	\caption{Organización del Conocimiento Semántico. (Tomado de \cite{Friis2025})}
+	\label{fig:orgconsemantico}
+\end{figure}
+
+Una ontología del dominio en el área de producción debe contemplar los tres elementos centrales
+\begin{description}
+	\item[Productos] Bienes físicos o servicios obtenidos en el proceso productivo
+	\item [Procesos] Secuencias de actividades que transforman unas entradas (insumos) en productos.
+	\item[Recursos] Elementos (humanos, tecnológicos, de conocimiento, materiales) que posibilitan la ejecución de los procesos
+\end{description}
+
+La Figura \ref{fig:relacionesppr} muestra las relaciones existentes entre los componentes fundamentales de un sistema de producción.
+
+\begin{figure}[th]
+	\centering
+	\input{figurasProceso/relacionesPPR_tikz}
+	\caption{Relaciones fundamentales en sistemas de producción}
+	\label{fig:relacionesppr}
+\end{figure}
+ 
+Existen varias ontologías que tratan de cubrir la empresa como un todo y se describen algunas a continuación.  \emph{Toronto Virtual Enterprise (TOVE)} \parencite{Fox1994, Fox1998, Gruninger2000} presenta un conjunto ontologías para describir distintos aspectos de la empresa, buscando la integración entre las distintas áreas; por ejemplo para los recursos \parencite{Fadel1994}, costos \parencite{Tham1994}; descripción de los procesos \emph{Process Specification Language} (\textbf{PSL}) \parencite{Schlenoff2000,Grueninger2004,Grueninger2009, Grueninger2019}. Otra ontología para la visión global es \emph{Enterprise Ontology} propuesta en \cite{Uschold1997}.
+El uso de de la especificación de los procesos es esencial para poder realizar las labores de planificación y programación de la producción. 
+
+El objetivo del presente capítulo es la de presentar una ontología que permita describir los procesos de manufactura de una manera clara y concisa, tanto para los usuarios de un sistema de planificación y control de la producción, como a su vez permitir a otros desarrolladores incorporar funcionalidades al sistema.
+
+\section{Ontologías en manufactura}
+
+En la sección \ref{sec:descr_sist_prod} del capítulo anterior, se indica que los sistemas de producción se describen basados en tres elementos: $i)$ el producto, que incluye la producción de servicios o partes de un producto; $ii)$ el proceso, que está asociado al conjunto de actividades que se desarrollan en un \emph{momento dado}, asociados en una \emph{orden de producción}; $iii)$ los recursos, que tienen una función activa en el proceso de producción, pues ellos cumplen las órdenes y; $iv)$ las relaciones existentes entre recursos, procesos y productos. La descripción, en algunos casos, solo trata las funciones asociadas a uno de los ejes asociados a la manufactura colaborativa; ver las Figuras \ref{fig:arccollaborativemanufacturing} y \ref{fig:smartmanufacturingecosystem}, lo que no garantiza la interoperabilidad entre los distintos sistemas, ni muchas veces la interacción válida entre actores humanos en la misma organización. Entonces, un glosario con las definiciones comunes es importante, pero mucho más es el tener una ontología que refleje el conocimiento asociado a la producción.
+ 
+Una arquitectura de información que enlace las distintas aplicaciones, debe garantizar la interoperabilidad entre los sistemas de gestión empresarial, con los sistemas de la capa de gestión de operaciones, los sistemas que apoyan el desarrollo de nuevos productos y los sistemas de gestión de mantenimiento. La existencia de Buses de Servicio que facilite la transferencia de información y apoye los procesos del negocio de alto nivel, cómo el mostrado en la Figura \ref{fig:busservicios} son necesarios para asegurar la interacción entre los procesos del negocio.
+
+\begin{figure}[th]
+	\centering
+	\input{figuras/bus_servicios_tikz}
+	\caption{Bus de Servicios para integrar procesos de alto nivel}
+	\label{fig:busservicios}
+\end{figure}
+
+Una ontología describe entonces: los datos a ser transferidos y los protocolos de interacción necesarios para asegurar la transferencia de información necesaria para la interacción entre los procesos.
+
+La capa MES es la entrada a la información detallada de los distintos objetos existentes que manejan directamente la producción. El \emph{Recurso} que agrupa el equipamiento y su jerarquía, por lo tanto la planta y sus distintas unidades y el recurso humano; los distintos materiales: productos, insumos, materia prima y combustibles / energía que son consumidos/generados en los procesos de producción; y el Proceso de Producción donde los recursos transforman, transportan materiales, se consume energía para obtener un producto y los desperdicios asociados.
+
+La capa MES debe poseer una ontología que permita el manejo de toda la información asociada a la producción en sus tres elementos principales y las relaciones entre ellos. Distintos autores han propuesto diferentes ontologías y que son vistas según un componente principal o una función a ser desarrollada.
+
+A continuación, profundizaremos en uno de los elementos clave dentro de las ontologías de manufactura: el recurso.
+
+\subsection{Ontologías para el recurso}
+
+El recurso, de manera general es aquello que es necesario para poder realizar una actividad de producción. Visto así, dentro del recurso se pueden incluir, \emph{equipos}, \emph{herramientas}, \emph{operarios}, \emph{conocimiento} dado en patentes, procedimientos, secretos de producción, etc. y los materiales y suministros. Usaremos el recurso asociado a todo el conjunto de elementos físicos que realizan actividades o son usadas en una actividad para conseguir un producto sin que formen parte del mismo. Por lo tanto se excluyen a la materia prima, componentes del producto y a los insumos utilizados para la realización de las actividades. 
+
+En \cite{ICS2004} se describe al recurso cómo:
+\begin{quote}
+	Cualquier dispositivo, herramientas y medios, con excepción de la materia prima y los productos componentes del producto terminado, que son disponibles en la empresa para obtener bienes y servicios.
+\end{quote}
+
+\cite{Cutting-Decelle2007} hacen un análisis de MANDATE (Estándar ISO 15531) sobre como realizar la gestión de la producción basado en dicho estándar. La propuesta ISO 15531 se basa en el uso del conocimiento de Productos, Procesos y Recursos, donde el conocimiento del Producto referido a su forma de consecución usa la información de los recursos, \emph{capacidades} y \emph{habilidades} para desempeñar las actividades necesarias para obtener el producto. El recurso existe independiente de cualquier actividad, pero un recurso puede participar en distintas actividades que necesitan sus habilidades, si está en capacidad de realizarlas y tiene conexión con los otros recursos en la misma orden de producción; siendo éste el principio para realizar la programación de la producción.
+
+
+\cite{ISA-952000} define recurso cómo: $\ldots$ \emph{una colección de personal, equipamiento, y/o material}. En este documento, utilizaremos de ISA-95 el sentido que le da al equipamiento y al personal como el recurso. Los modelos de equipamiento y personal son dados en la Figura \ref{fig:recursosISA95} donde el equipamiento se muestra en \ref{fig:isa-95-equipement} y el personal en \ref{fig:ISA95-Personnelmodel}.
+
+
+\begin{figure}[ht]
+	
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=0.95\linewidth]{figuras/ISA-95-equipement}
+		\caption{Modelo UML del equipamiento}
+		\label{fig:isa-95-equipement}
+	\end{subfigure}
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=0.95\linewidth]{figuras/ISA95-Personnelmodel}
+		\caption{Modelo UML del Personal}
+		\label{fig:ISA95-Personnelmodel}
+	\end{subfigure}
+	\caption{Modelos de Recurso en ISA -- 95. (Tomados de \cite{ISA-952000}) }
+	\label{fig:recursosISA95}
+\end{figure}
+
+El equipamiento forma una jerarquía que va desde el nivel de empresa hasta los equipos en el piso de planta. En cada  nivel se desarrollan distintas actividades de producción y que se muestra en la Figura \ref{fig:jerarquiaequipamiento}. Cada nivel puede estar formado por distintas unidades que incluyen equipos y personal. Existe una relación entre la jerarquía funcional y la jerarquía de equipamiento que se ve en la Figura \ref{fig:jerarquiasFuncionalEquipamiento}. 
+
+\begin{figure}[ht]
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=0.95\linewidth]{figuras/JerarquiaEquipamiento}
+		\caption{Jerarquía del Equipamiento segun ISA -- 95. }
+		\label{fig:jerarquiaequipamiento}
+	\end{subfigure}
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=0.95\linewidth]{figuras/ISA95Jerarquia}
+		\caption{Jerarquía del Equipamiento segun ISA -- 95. }
+		\label{fig:ISA95Jerarquia}
+	\end{subfigure}
+	\caption{Jerarquías de equipamiento y funcional en ISA 95. (Tomados de \cite{ISA-952000})}
+	\label{fig:jerarquiasFuncionalEquipamiento}
+\end{figure}
+
+Las relaciones existentes entre los recursos y los procesos son tratados en ISA-95 especificando las capacidades de los recursos necesarias para cada ``segmento'' de proceso. Un \emph{segmento de proceso} utiliza una capacidad de \emph{equipamiento}, una capacidad de \emph{personal} y una capacidad de \emph{material}. El conocimiento está dado por dicha relación y por el orden de la secuencia de procesos necesarios para obtener un objetivo de producción. \cite{Sanfilippo2019b} define el recurso necesario para un proceso a partir de la especificación, actividad\_ocurrencia y recursos, donde la actividad es una parte del proceso, un grupo de partes o el proceso completo. Un recurso es necesario para que se de la ocurrencia de una actividad de un proceso.
+
+\cite{Jaervenpaeae2019} proponen la ontología \textbf{MaRCO} (Manufacturing Resource Capability Ontology) para facilitar el intercambio entre proveedores de equipos de manufactura y responsables de procesos de producción. Toma en cuenta el dispositivo, la agrupación de dispositivos, las unidades de fabricación, la empresa. Las capacidades pueden resultar de la composición de dispositivos con sus capacidades. Un \emph{recurso} satisface \emph{capacidades} que son necesarias para la ejecución de \emph{procesos} usados en la obtención de un \emph{producto}. \cite{Sarkar2019} utilizan el conocimiento de las capacidades del recurso para ejecutar un proceso con el fin de establecer la planificación y programación de la producción.\cite{Sanfilippo2021} especifica la ontología en términos de necesidad de un \emph{recurso} para realizar una \emph{actividad} (capacidad del recurso).
+
+Otras ontologías se basan en el producto para describir el proceso de manufactura, algunas de las ellas serán mostradas a continuación.
+
+
+\subsection{Ontologías para el producto}
+\label{ss:ontoparaprod}
+
+Una de las primeras Ontología para el producto es \emph{e-commerce} \parencite{Lee2006} que está orientada a la comercialización del producto usando el comercio electrónico. La orientación de la ontología y sus definiciones de nivel meta se dan en la Figura \ref{fig:modelodelnegocioecomm} que representa el modelo de negocio de una empresa atendiendo por internet.
+
+\begin{figure}[th]
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{figuras/ModeloDelNegocioEComm}
+		\caption{Modelo del Negocio para e-commerce.}
+		\label{fig:modelodelnegocioecomm}
+	\end{subfigure}
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{figuras/metaNivelProdOntologia}
+		\caption{Modelo del Producto para e-commerce.}
+		\label{fig:metaNivelProdOntologia}
+	\end{subfigure}
+	\caption{ Ontología para e-commerce.(Tomado de \cite{Lee2006})}
+	\label{fig:lee2006}
+\end{figure}
+
+
+En producción \cite{ISA-952000} plantea la existencia de \emph{material} que describe las características del producto y \emph{modelo del producto} que describe el procedimiento para obtener un producto. En la Figura \ref{fig:modelomaterial} se da el modelo del material y en la Figura \ref{fig:modeloproducto} el modelo del producto sin tomar en cuenta la dependencia entre los segmentos de producto.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.65\linewidth]{figuras/modeloMaterial}
+	\caption{El material según ISA-95. (Tomado de \cite{ISA-952000})}
+	\label{fig:modelomaterial}
+\end{figure}
+ 
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figuras/modeloProducto}
+	\caption{Modelo del Producto según ISA. (Tomado de \cite{ISA-952000})}
+	\label{fig:modeloproducto}
+\end{figure}
+
+\cite{Gimenez2008} proponen \textbf{PRONTO} (PRoduct ONTOlogy) una ontología asociada a la planificación de actividades de logística necesarias para la obtención del producto. Describe el producto a partir de la estructura jerárquica de sus componentes. Ver Figura \ref{fig:prontoestructura}.
+
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/ProntoEstructura}
+	\caption{Estructura de un Producto en PRONTO. Tomado de \cite{Gimenez2008}}
+	\label{fig:prontoestructura}
+\end{figure}
+
+ 
+En la manufactura orientada por servicios, la definición de las etapas de manufactura de un producto como un servicio, implica una descripción distinta del producto. \cite{Lu2019a} propone ``ManuService ontology'' que describe las características de producto y el conjunto de servicios necesarios para obtenerlo. En la Figura \ref{fig:manuontologia} se describe la jerarquía de servicios para obtener un producto. Cada servicio es descrito mediante las características del producto o partes del mismo que deben ser obtenidas mediante el servicio correspondiente. Los recursos proveen dicho servicio según las especificaciones del mismo.
+
+
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/manuOntologia}
+	\caption{ManuOntology jerarquía del servicio}
+	\label{fig:manuontologia}
+\end{figure}
+
+
+La descripción del producto es utilizado por distintos sistemas en una empresa. El producto está asociado a los ERP para las relaciones comerciales de compra y venta de productos, al ciclo de vida del producto para su diseño, seguimiento en su producción (el proceso de fabricación), hasta su desincorporación.  En producción, se parte de la idea de que el producto es el resultado de un proceso utilizando recursos, el conocimiento se centra en como obtener un producto; este conocimiento es generado en el ciclo de vida del producto. La descripción del producto incluye las características del producto físicas, químicas, sus componentes, la ruta (secuencia sobre los recursos) que se debe utilizar para lograr su obtención. 
+
+\cite{Fortineau2013, Fortineau2013a} se centra en la Gestión del Ciclo de Vida del Producto (Product Lifecycle Management \textbf{PLM}), y como la ontología asegura la integración entre los distintos procesos a lo largo del PLM. \cite{Ji2023} también trabaja sobre PLM, e incluye el concepto del gemelo digital del producto en su ciclo de vida.
+
+PLM lleva la administración de los distintos procesos, desde el concepción del producto, el desarrollo de los métodos de producción, la ingeniería asociada a los procesos de fabricación en los distintos recursos, la gestión de la producción, el seguimiento en el mercado y, finalmente su desincorporación \parencite{Schuh2008a}.
+
+
+\subsection{Ontologías para el proceso}
+
+Dentro del dominio de las ontologías de procesos en una empresa están los procesos de alto nivel conocidos como procesos de negocio, los procesos asociados a la gestión de las operaciones de producción que interactúan con los procesos del negocio y los procesos de fabricación / manufactura / producción asociados a las actividades físicas / químicas / biológicas donde se obtiene un producto; estos procesos son conocidos como procesos de piso de planta. En el caso de los procesos de piso de planta  existen varios enfoques en las ontologías utilizadas como son ontologías: $a)$ ontologías orientadas al diseño de equipos para realizar un proceso, $b)$ ontologías para el diseño de los procesos para obtener un producto o parte de un producto en un recurso, $c)$ ontologías para la gestión de los procesos de piso de planta.
+
+\begin{description}
+	\item[Procesos del negocio] Definen las secuencias de actividades y los recursos necesarios para alcanzar un objetivo del negocio. Los procesos del negocio dependen de los modelos del negocio de la empresa. 
+	
+	El flujo de los procesos del negocio se conoce como \emph{Flujos de Trabajo (``Workflows'')} y existen diferentes técnicas para modelarlos. \cite{DerAalst2004} muestra un conjunto de patrones para representar los procesos del negocio y las definiciones de \emph{rol}, \emph{actor}, \emph{evento}, \emph{estado}, \emph{actividad} y las relaciones entre los conceptos para definir un proceso del negocio. Técnicas como \emph{ Business Process Modeling Notation} (\textbf{BPMN})\footnote{(BPMN) expresada en una notación gráfica estandarizada diseñada para representar la secuencia de actividades que conforman los procesos de negocio de una organización y los mensajes que fluyen entre los participantes y cada una de las actividades.}. Un lenguaje para la descripción de los procesos es \textbf{PSL} \parencite{Schlenoff2000}, el cuál forma parte del proyecto TOVE (antes mencionado), y que está orientado a asegurar la interoperabilidad entre sistemas. \cite{Nicola2007} describe la semántica usada en distintas herramientas para el modelado y descripción de procesos como son: \textbf{BPMN}, \textbf{BPEL}\footnote{Business Process Execution Language, es un lenguaje para la especificación de procesos del negocio} y \textbf{PSL}.
+	\cite{Thomas2009} hace un análisis sobre el modelado semántico y las equivalencias gráficas de las distintas herramientas.
+	    
+	\item[Procesos de manufactura] Los procesos físicos que ocurren en el piso de planta pueden ser modelados como una secuencia de macro-estados donde los distintos actores participando en el proceso tienen unos modos de operación que van cambiando en el tiempo de acuerdo a modificaciones en las condiciones de operación, finalización o inicio de tareas, etc. En estos procesos intervienen operarios, equipos, y estas tareas siguen un orden establecido. Distintas ontologías se definen para los procesos de manufactura como la mostrada por \cite{MartinezLastra2009} basado en el enfoque holónico. Herramientas para la descripción de los procesos se basan en formalismos asociados a los Sistemas Dinámicos a Eventos Discretos y pueden ser gráficas o textuales y actualmente se controla su evolución mediante tecnologías basadas en controladores digitales. 
+	
+\end{description}
+
+De acuerdo al estándar de referencia ISA-95, en el documento parte 2 \parencite{ISA952001} el modelo de proceso está conformado por uno o más subprocesos que dependen entre sí tal como se muestra en la Figura \ref{fig:ProcessModelISA95} y la relación entre un segmento del producto y un segmento del proceso y la dependencia entre los segmentos de producto en la Figura \ref{fig:ProductModelISA95}. Estos modelos presentan todas las relaciones entre productos  -- procesos -- recursos y el paralelismo que puede haber entre los procesos de fabricación.
+
+
+\begin{figure}[ht]
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=0.95\linewidth]{figuras/ProcessModelISA95}
+		\caption{Modelo de Segmento de Proceso}
+		\label{fig:ProcessModelISA95}
+	\end{subfigure}
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=0.95\linewidth]{figuras/ProductModelISA95}
+		\caption{Modelo del producto}
+		\label{fig:ProductModelISA95}
+	\end{subfigure}
+	\caption{Jeraquías de equipamiento y funcional en ISA 95. (Tomados de \cite{ISA952001})}
+	\label{fig:modelosSegmentoProductoProceso}
+\end{figure}
+
+En una empresa de producción es fundamental en enlace entre los procesos del negocio y los procesos de producción, por lo cual los modelos de interacción deben ser claros y que permitan la interacción entre ellos. Un procesos de planificación de la producción puede ser iniciado por un proceso de venta, de la misma manera que un proceso de compra puede ser iniciado por el proceso de planificación, o una labor de mantenimiento se lanza desde un proceso de producción cuando se detecta una falla o se predice una posible falla.  Para lograr que esta interacción se alcance, un esquema usado es el intercambio de mensajes entre los ``recursos'' que permita una evolución conjunta de los procesos, y en el caso de los procesos de piso de planta, el flujo de materiales entre los procesos. 
+
+La evolución de los procesos puede ser abordada mediante herramientas que permitan modelar ambos tipos de procesos como son las redes de Petri, y propuestas para la descripción de los procesos usando lenguajes de secuencia como el PSL en procesos de negocio \parencite{Grueninger2004,Grueninger2009} y luego asociados a una ontología en los procesos industriales  \parencite{Grueninger2019}.
+
+
+\section{Ontologías generales en manufactura}
+
+\subsection{DOLCE}
+En el caso de los sistemas de manufactura, además de las ontologías enumeradas en la sección  \ref{sec:descripcionSistProd} del capítulo anterior, existen varias ontologías que  tratan de establecer el conjunto de definiciones comunes para ser utilizadas por los sistemas que deben interoperar. DOLCE \emph{Descriptive Ontology for Linguistic and Cognitive Engineering} \parencite{Borgo2010, Borgo2022a} es una ontología fundacional para el área de las ingenierías y se muestra en la Figura \ref{fig:dolce}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figuras/DOLCE}
+	\caption{DOLCE: Ontología para el área de las ingenierías. (Tomado de \cite{Borgo2022a})}
+	\label{fig:dolce}
+\end{figure}
+
+DOLCE presenta 4 categorías principales: 
+
+\begin{description}
+	\item[Endurant] Entidades que persisten en el tiempo aunque algunas de sus características pueden variar en un proceso. Se dividen en  \emph{Physical}, \emph{Non-physical} y \emph{Arbitrary}. Un \emph{endurant} puede ser parte de otro, y las características de un \emph{endurant} son también \emph{endurants}. 
+	\item[Perdurant] Son aquellas que tienen una existencia definida en un lapso de tiempo. Una entidad \emph{endurant} puede \emph{participar} en una \emph{perdurant} y ser modificada o ser un agente en el proceso. La relación entre \emph{endurants} y \emph{perdurants} es llamada \emph{participation}. Dentro de los \emph{perdurants} están los \emph{statives} y los \emph{events}.
+	\item[Quality] Las \emph{calidades} están en los \emph{endurants} y \emph{perdurants} y pueden ser observadas y medidas. Tamaño, color, espesor, etc. son calidades que tiene un objeto físico. Un \emph{endurant} es \emph{portador} de una \emph{calidad}. 
+	\item[Abstract] Definen entidades conceptuales como una \emph{región espacial}, una \emph{región temporal}.
+\end{description}
+	 
+Además propone la categoría \emph{concept}, con subcategorías como \emph{role}, asignados a \emph{endurants}.
+
+\cite{Borgo2009} incorporan el concepto de \emph{artifact} a DOLCE. Un artefacto es un \emph{endurant} que puede ser \emph{físico} o \emph{no-físico} y que tiene un propósito. Un \emph{artefacto} tendrá capacidades y puede tener un \emph{role} en una entidad \emph{perdurant}.
+
+
+\cite{Kassel2010} desarrolla una ontología para artefactos basado en los trabajos anteriores de Borgo, y utiliza las primitivas de: \emph{artificial entity}, \emph{intentional production of entities}, \emph{(state of) capacity}, \emph{capacity to play a role in actions of a given type}, \emph{function} y \emph{functional object}. La \emph{función} de un \emph{artefacto} está dada por su capacidad asignada (según un observador) para permitir la realización de una acción \parencite{Kassel2010}.
+
+Un \emph{artefacto} que juega rol en un proceso es un \emph{agente}.
+
+\subsection{MRO}
+
+
+\cite{Usman2013} presentan una ontología de referencia para manufactura (\textbf{MRO}), que pretende ser el \emph{núcleo} para describir el conocimiento en el dominio de manufactura. MRO utiliza como ontología fundacional DOLCE \parencite{Borgo2010} usando los conceptos \emph{``Particular''}, \emph{``Endurant''}, \emph{``Perdurant''} y conceptos de otras ontologías fundacionales como \emph{``Concrete Entity''} y \emph{``Abstract Entity''} y de ontologías usadas en la manufactura que definen los conceptos de \emph{Recurso}, \emph{Parte} (Producto) y \emph{Proceso}. Ver Figura \ref{fig:mro-usman2013}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/MRO-Usman2013}
+	\caption{Ontología Central de Manufactura MRO. (Tomada de \cite{Usman2013})}
+	\label{fig:mro-usman2013}
+\end{figure}
+
+\subsection{Manufacturing Systems Ontology}
+
+\cite{Fumagalli2014} proponen una ontología para modelar los sistemas logísticos y de manufactura que tiene como principio el concepto de una Arquitectura Orientada por Servicios para Manufactura con el fin de concebir nuevo MES. La ontología se denomina \emph{Manufacturing Systems Ontology}.
+
+La ontología describe la producción en tres capas, la capa física donde se encuentran los distintos equipos que realizan y controlan la producción. una capa donde están representados los distintos equipos y procesos y finalmente una capa de supervisión que coordina (orquestan) los procesos de producción. Los recursos realizan los procesos con autonomía, lo que permite representar los procesos internos como una abstracción. La arquitectura se muestra en la Figura \ref{fig:mso-fumagalli}.
+
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.5\linewidth]{figuras/MSO-Fumagalli}
+	\caption{Metamodelo de ``Manufacturing Systems Ontology''. (Tomado de \cite{Fumagalli2014})}
+	\label{fig:mso-fumagalli}
+\end{figure}
+
+
+\subsection{OntoCommons}
+
+
+\textbf{OntoCommons} \parencite{OntoCommons2020} es un proyecto creado en la Comunidad Económica Europea orientado a la estandarización de la documentación de los datos relacionados con los materiales y la manufactura para asegurar la existencia de un mercado digital único para la industria europea. 
+
+OntoCommons trabaja en la definición de una Ontología de Alto Nivel (\textbf{TLO}) tratando el tiempo, espacio, instanciación, identidad, etc. y una Ontología de Nivel Medio  (\textbf{MLO}) que se deriva de la TLO. Utiliza como base las ontologías: Basic Formal Ontology (\textbf{BFO}) (\url{https://basic-formal-ontology.org.}), Descriptive Ontology for Linguistic and Cognitive Engineering (\textbf{DOLCE}) y Elemental Multiperspective Material Ontology (\textbf{EMMO}). La TLO se usará como base para una ontología del dominio en las áreas de Nanotecnología, Biotecnología, Materiales avanzados y Manufactura y Producción avanzada \parencite{Borgo2022}. 
+
+OntoCommons es miembro de \textbf{IOF}, donde una breve referencia de IoF se da a continuación.
+
+ 
+\section{Ontologías para la gestión producción en PyMEs}
+
+La programación de las actividades de la producción han ido cambiando de las propuestas iniciales de MRP (Material Resource Planning), que trabajaban bajo el esquema de capacidad de los equipos infinita, a los de Advanced Planning and Scheduling (\textbf{APS}) donde se toma en cuenta no solo el manejo de los materiales, sino que incorpora el manejo de los recursos y las secuencia de los procesos \parencite{Chen2007}. Es además el centro donde se integran los sistemas ERP con el manejo de la cadena de suministros y el manejo del piso de planta \parencite{Hvolby2010,Hvolby2010a}; estas funcionalidades son manejadas por diferentes aplicaciones que deben ser integradas. 
+
+En la gestión de la producción intervienen distintos actores --humanos y aplicaciones con funcionalidades específicas--, donde un elemento de integración entre los tres ejes es la planificación y programación de la producción, lo que apoya la búsqueda de tener una empresa colaborativa. APS asocia el conocimiento que refiere el ciclo de vida del producto, el conocimiento de los recursos y este conjunto permite establecer rutas para la elaboración del producto y, además, se integra con las actividades del negocio asociado al manejo de los suministros necesarios para la producción y la entrega de los productos.
+
+La producción se obtiene mediante la ejecución de un conjunto de actividades en un orden dado. Una actividad de producción se logra utilizando equipos, herramientas, operarios para realizar una \emph{función} necesaria para el proceso. Los equipos y herramientas tienen una \emph{capacidad} para cumplir la \emph{función}, al igual que los operarios tienen \emph{habilidades} para desempeñar la función. La planificación / programación de la producción son los mecanismos que se desarrollan en las empresas para establecer la secuencia de las actividades de producción, seleccionando los recursos disponibles de acuerdo al método (modelo de los procesos) necesarios para obtener un producto o servicio.
+
+\cite{Sormaz2010} describen como alcanzar la integración usando XML para la construcción de un conocimiento común para la planificación en manufactura. El proceso de planificación consiste en secuenciar las actividades de manufactura usando la descripción de características de las partes del producto y su agregación para obtener el producto, capacidades de los recursos (equipo) utilizados para la manufactura de cada parte, como se muestra en la Figura \ref{fig:actividadmanufacturasormaz}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/actividadManufacturaSormaz}
+	\caption{Planificación de un proceso de manufactura según Sormaz. (Tomado de \cite{Sormaz2010})}
+	\label{fig:actividadmanufacturasormaz}
+\end{figure}
+
+
+
+\subsection{Ontologías de Tarea: La planificación y programación de la producción}
+
+
+
+La planificación y programación de la producción son dos procesos que en algunas empresas los tratan por separado y otras lo abordan de manera integrada. Cuando se tratan por separado, la planificación se resuelve primero y condiciona a la programación. La planificación trata con la determinación de los procedimientos más adecuados que permitan alcanzar unos objetivos; mientras que la programación trata del manejo detallado del procedimiento seleccionado por la planificación buscando una optimización en tiempo y costos, mediante la selección de los recursos más apropiados. 
+
+En el caso de dos procesos diferentes, la planificación trabaja sobre estimados de la capacidad de producción y en la mayoría de los casos sobre una estimación de la demanda. De la misma manera los lapsos de tiempo son mucho mayores que los utilizados en la programación. La capacidad de producción, como estimado, no es precisa sobre la disponibilidad de los recursos de producción en un instante dado. 
+
+
+En el caso de la programación de producción, las tareas de programación tratan de responder a los objetivos establecidos en planificación estableciendo ``\emph{rutas de producto}'' para cada objetivo de producción -- \emph{orden de producción} --. La orden de producción debe descomponerse en un conjunto de tareas, que son determinadas por el \emph{modelo del producto} y cada tarea tiene un conjunto de pasos que tienen una duración y estos pasos y duraciones son específicos al recurso. Entonces, la planificación hecha de esta manera no es lo suficientemente confiable, pues los estimados son muy imprecisos. En \cite{Maravelias2009} muestran distintas estrategias para la integración en el caso de procesos químicos, y que se muestran en la Figura \ref{fig:maraveliasintegrationstrategies}
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.5\linewidth]{figuras/maraveliasIntegrationStrategie}
+	\caption{Estrategias para planificación y programación integradas de la producción. Tomado de \cite{Maravelias2009}}
+	\label{fig:maraveliasintegrationstrategies}
+\end{figure}
+
+
+Varias ontologías han sido propuestas para apoyar las actividades de planificación y programación de la producción. OZONE \parencite{Smith1997}, es una ontología para la programación de las tareas de manufactura, que se basa en el concepto de la \emph{actividad} y que trata de sincronizar el uso de los \emph{recursos} para las \emph{actividades} necesarias para satisfacer una \emph{demanda}. La \emph{demanda} hace referencia a una cantidad de \emph{productos} o \emph{servicios} que deben ser obtenidos, y existe un conjunto de \emph{restricciones}. La relación entre estos conceptos se muestran en la Figura \ref{fig:ozonemodel}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.5\linewidth]{figuras/OZONEmodel}
+	\caption{Modelo del Dominio de Producción. Tomado de \cite{Smith1997}}
+	\label{fig:ozonemodel}
+\end{figure}
+ 
+Para las definiciones asociadas al tiempo, cómo intervalos, puntos-en-el-tiempo; los autores utilizan los conceptos dados por \cite{Allen1984}. El tiempo permite darle algunas propiedades a los distintos conceptos usados en la ontología.
+\begin{description}
+	\item[Demanda] Requerimiento de un \emph{Producto} o \emph{servicio}. La demanda especifica:
+	\begin{itemize}
+		\item Producto/servicio que debe ser obtenido.
+		\item Fecha de inicio, Fecha de fin
+		\item Relaciones temporales respecto a otras demandas.
+		\item Prioridad
+		\item Conjunto de actividades asociadas a la demanda.
+		\item Cantidad
+		\item Insumos
+		\item Origen, destino
+	\end{itemize}  
+	\item[Productos] Bien o servicio que se solicita. Dentro de las propiedades están:
+	\begin{itemize}
+		\item Actividades. Lista de actividades necesarias para obtener el producto.
+		\item Recursos. Recursos necesarios para realizar las actividades anteriores.
+	\end{itemize}
+	\item[Recursos] Entidades que habilitan la ejecución de las actividades.
+	\begin{itemize}
+		\item Capacidad
+		\item Estado
+		\item Reutilizable / consumible
+		\item Atómico. Recurso que realiza una única actividad en un intervalo de tiempo.
+		\item Agregado
+	\end{itemize}
+	\item[Actividad] Representa un proceso que se ejecuta en un tiempo dado. Una actividad utiliza recursos y modifica el estado de los recursos. Una actividad puede descomponerse.
+	
+	Propiedades:
+	\begin{itemize}
+		\item Tiempo de Inicio, Tiempo de finalización, duración
+		\item Recursos asignados
+		\item Recursos requeridos
+		\item Relación entre las actividades. Orden
+		\item Parámetros de ejecución
+		\item Status
+	\end{itemize}
+	\begin{description}
+		\item[Restricciones] Restringen el conjunto de valores que pueden ser dados a una propiedad. Que recursos pueden ser usados en una actividad; relaciones entre recursos que puedan ser asignados.
+	\end{description}
+\end{description}
+  
+La ontología OZONE ha sido utilizada en distintos trabajos para el análisis de los recursos y su descripción \parencite{Cutting-Decelle2007, Moench2003}, o en la descripción de las actividades \parencite{Moench2003}. ``Generic Task Ontology'' \parencite{Rajpathak2001} es \emph{Ontología de tareas} orientada a la programación de actividades de manufactura, similar a OZONE.
+
+\subsection{PSL. Ontología para la descripción de los procesos de manufactura}
+
+El Lenguaje de Especificación de Procesos \textbf{PSL} (siglas en Inglés)  es un lenguaje orientado a la especificación de procesos de manufactura. Tiene un conjunto de símbolos y una gramática \parencite{Schlenoff2000}. En este lenguaje tiene cuatro clases primitivas:  \emph{OBJECT}, \emph{ACTIVITY}, \emph{ACTIVITY\_OCCURRENCE} and \emph{TIMEPOINT}; tres relaciones primitivas: \emph{PARTICIPATES-IN}, \emph{BEFORE}, y \emph{OCCURRENCE-OF} y dos funciones \emph{BEGINOF}, y \emph{ENDOF}.  Estos elementos forman el núcleo del lenguaje.
+
+Un \emph{OBJECT} es una entidad concreta o abstracta que puede participar en una \emph{ACTIVITY}. Cualquier \emph{ACTIVITY\_OCCURRENCE} está limitada a un hecho situado en un lapso de tiempo con un \emph{TIMEPOINT} de inicio y un \emph{TIMEPOINT} de finalización, en la cual participan un conjunto de \emph{OBJECT} entre los \emph{TIMEPOINTs} de inicio y fin.
+
+Los  \emph{TIMEPOINT} están ordenados por la relación \emph{BEFORE}. Esto implica que un punto puede comenzar en el \emph{INF-} y otro culminar en \emph{INF+}.
+
+Sobre este núcleo se han construido extensiones que permiten extender el lenguaje con definiciones como son la de \emph{SUBACTIVITY}, \emph{DURATION}, etc., y asocia el transporte de objetos incluyendo definiciones como \emph{localidad}, ver \parencite{Grueninger2004,Grueninger2009}. Finalmente, \cite{Grueninger2019} proponen el uso de PSL como una ontología en IOF (Industrial Ontology Foundry), que será explicada más adelante.
+
+
+\cite{Saha2023} presenta una ontología, que se muestra en la Figura \ref{fig:sahamanufoperationsmodel}, donde incluye un conjunto de términos relacionados con el proceso y las relaciones entre dichos términos.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.85\linewidth]{figuras/SahaManufOperationsModel}
+	\caption{Modelo de operaciones de manufactura según \cite{Saha2023}}
+	\label{fig:sahamanufoperationsmodel}
+\end{figure}
+
+\begin{description}
+	\item[Operación] Actividad o grupo de actividades que alteran/manipulan una entidad. Requiere una inicialización.
+	\item[Operación de manufactura] Actividades tales como: moldeado, mecanización, etc. utilizadas para obtener un producto terminado.
+	\item[Operación autónoma] Operaciones sin intervención humana, salvo en caso de emergencias.
+	\item[Operación semi-autónoma] Operaciones donde el humano interviene para modificar parcialmente la forma de ejecución de la operación.
+	\item[Operación manual] Realizada bajo el control de un operario.
+	\item[Proceso] Un evento o serie de eventos que resultan en un cambio de estado.
+	\item[Método] Proceso mediante el cual una tarea se completa.
+	\item[Método de manufactura] Secuencia de actividades necesarias para la manufactura de un componente.
+	\item[Método de Producción] Proceso para completar una tarea de manufactura,
+	\item[Plataforma] Conjunto de equipo (Máquina herramienta) y accesorios para realizar una tarea específica.
+	\item[Preparación] Ajuste de la plataforma para una operación.
+
+\end{description}
+
+
+\section{Ontologías de base para la manufactura}
+
+\subsection{Basic Formal Ontology (BFO)}
+
+BFO es una Ontología de alto--nivel desarrollada para ser usada en el dominio de las ciencias \parencite{Spear2016, Otte2021}, dividiendo las entidades en dos categorías disjuntas \emph{continuants} y \emph{ocurrents}. 
+
+La categoría \emph{continuants} que denominaremos \emph{persistentes}, definen a los objetos que son independientes del tiempo. Un objeto físico: equipo, persona, producto son \emph{persistentes}. De la misma manera un objeto inmaterial como una fórmula, un procedimiento también son \emph{persistentes}. Un objeto persistente está mientras exista, puede ser modificado por un proceso. 
+	
+	
+	\begin{figure}[th]
+		\centering
+		\includegraphics[width=0.75\linewidth]{figuras/BFO-Continuants}
+		\caption{Jerarquía de las entidades Persistentes. (Tomado de \cite{Spear2016})}
+		\label{fig:bfo-continuants}
+	\end{figure}
+	
+La jerarquía de las entidades \emph{persistentes} incluyen a las \emph{persistentes independientes}, es decir aquellas que existen sin estar asociadas a otras; a las \emph{específicamente dependientes}. y las \emph{genéricamente dependientes}. Por ejemplo, un \textbf{vehículo} es \emph{independiente} y la \textbf{calidad} es \emph{dependiente}, está asociada al vehículo. Las \emph{persistentes independientes} se dividen en \emph{Entidades Materiales} y \emph{Entidades Inmateriales}.
+
+\emph{Entidades Realizables} define a funciones, roles, habilidades y capacidades que están asociadas con ciertos tipos de procesos o actividades que son realizadas por una \emph{entidad persistente} \parencite{Arp2008,Spear2016}. Por ejemplo, un rol de operario es jugado por una persona (\emph{persistente}) en un \emph{proceso de manufactura}. 
+	
+La categoría \emph{ocurrents}, que denominaremos \emph{ocurrentes} implican aquellos objetos que tienen una duración determinada. Existen sólo durante un lapso de tiempo y pueden ser asociados a una localidad. Por ejemplo un traslado de un objeto tiene una duración determinada y ocurre en una región. Ejemplos de objetos ocurrentes son la ejecución de una tarea, un proceso. La jerarquía de las entidades persistentes en BFO se muestra en la Figura \ref{fig:bfo-ocurrent}.
+	
+	\begin{figure}[th]
+		\centering
+		\includegraphics[width=0.75\linewidth]{figuras/BFO-Ocurrent}
+		\caption{Ocurrentes universales en BFO. (Tomado de \cite{Spear2016})}
+		\label{fig:bfo-ocurrent}
+	\end{figure}
+
+\subsection{Industrial Ontologies Foundry}
+
+Para la Industria se ha propuesto ``The Industrial Ontologies Foundry'' (\textbf{IOF}) \parencite{Drobnjakovic2022} que está basada en BFO y que se analizarán a continuación. IOF se plantea como un mecanismo para crear ontologías que apoyen los procesos de manufactura digital. IOF es una unidad de  OAGi\footnote{\url{https://oagi.org/pages/about-oagi-and-iof}  es una organización sin fines de lucro, basada en Estados Unidos orientada a la creación de estándares para a integración de sistemas ERP.} \cite{Smith2019} dan las base para la creación de una lógica de primer orden para describir los procesos de manufactura en IoF usando BFO. 
+
+IOF divide todas las entidades en dos tipos ``\emph{continuants}'' (\emph{persistentes}) y \emph{ocurrents} tal como se ve en la Figuras \ref{fig:IOFBOF-1} y \ref{fig:IOFBOF-1}. La jerarquía para los \emph{ocurrentes} están los estados y los procesos, ver Figura \ref{fig:IOFBOF-1}. Los procesos de producción son planificados, es decir resultan de una decisión anterior y se dividen en:
+\begin{description}
+	\item [Medición] Asociados a la captura de datos para la determinación de valores de los otros procesos, y recursos.
+	\item [Manufactura] El proceso de obtención de un producto. El proceso puede ser de ensamblaje.
+	\item [Transporte] Movimiento de materiales o energía entre distintos lugares,
+	\item[Computación] Asociados a la ejecución de un algoritmo para realizar una tarea de toma de decisiones.
+	\item [Negocio] Procesos que no transforman o transportan materiales directamente. Se incluye a compras, mercadeo, gestión de la producción, ventas.
+\end{description} 
+
+Los procesos, como entidades que resultan de una tarea de planificación tienen asociadas un conjunto de clases que suministran información sobre los procesos. Estas son las \emph{Entidades Contenidos de Información} y son las \emph{persistentes dependientes genéricas}; ver lado derecho de la Figura \ref{fig:IOFBOF-1}. 
+
+En \cite{Drobnjakovic2022} señala que una \emph{Entidad Contenido de Información} describe una entidad ocurrente, y es genérica, pues esa información no es exclusiva de una entidad, pudiendo pertenecer a múltiples entidades. 
+Las \emph{Entidades Contenidos de Información} se agrupan en especificaciones y entidades descriptivas o de identificación. 
+
+Una \emph{Entidad Contenido de Información} que especifica se agrupan en: 
+\begin{enumerate}
+\item \emph{especificación de acción} \emph{prescribe} lo que los \emph{participantes} deben realizar en un \emph{proceso};
+\item \emph{definir} el objetivo de un \emph{proceso};
+\item \emph{plan de producción} \emph{definir} el conjunto de \emph{acciones parciales} y sus \emph{objetivos}
+\item \emph{prescribir} como se obtiene un \emph{producto}; 
+\item para un requerimiento, \emph{prescribir} el conjunto de requerimientos para un proceso.
+\end{enumerate}      
+
+Para nuestro propósito, las \emph{entidades contenidos de información} almacenan el conjunto de reglas que definen como se realiza un proceso, bien sea de negocio, fabricación, transporte, monitoreo o control, así como rutas de producto, configuraciones del piso de planta.  
+
+\begin{figure}[ht]
+		\centering
+		\includegraphics[width=0.75\linewidth]{figuras/IOFBOF-1}
+		\caption{Alineamiento entre las entidades ocurrentes independientes y las persistentes genéricas dependientes en IOF. (Tomado de \cite{Drobnjakovic2022})}
+		\label{fig:IOFBOF-1}
+\end{figure}
+
+Las \emph{entidades persistentes} se agrupan en \emph{entidades persistentes independientes} y \emph{entidades dependientes específicas}, ver Figura \ref{fig:IOFBOF-2}.  Las \emph{entidades persistentes} contienen a las \emph{entidades materiales} y estas se subdividen en varios tipos de entidades. Dentro de las \emph{Entidades Materiales} están \emph{Objeto} y \emph{Agregación de objetos} estas entidades pueden realizar acciones. Un tipo de \emph{Entidad Material} son los \emph{Artefactos}; un \emph{artefacto material} es un objeto que fue creado para cumplir una función específica; es decir, es \emph{prescrita por} una \emph{especificación de diseño}. 
+
+Las \emph{entidades persistentes independientes}, para \textbf{IOF} incluyen las \emph{entidades realizables}, con el sentido de algo que puede ser alcanzado, logrado, hecho, por otra entidad. Estas a su vez se dividen en \emph{disposición}, con el sentido de capacidad para realizar algo; y \emph{rol} 
+
+
+Otra definición importante es la de \emph{Rol}. Toda \emph{entidad material} tiene uno o más \emph{roles}. Los \emph{roles} indican la función que tiene la entidad material dentro del proceso. Materia prima, insumos son consumidos, trasladados y/o modificados en el proceso productivo por equipos / personas que utilizan herramientas.
+
+Las \emph{entidades persistentes}  tienen asociadas \emph{Persistentes Dependientes Específicas}. Una \emph{entidad persistente dependiente específica} está asociada a una única \emph{entidad persistente}.  
+
+\begin{figure}[ht]
+		\centering
+\includegraphics[width=0.75\linewidth]{figuras/IOFBOF-2}
+\caption{Alineamiento entre las entidades persistentes independientes y las persistentes específicas dependientes en IOF. (Tomado de \cite{Drobnjakovic2022})}
+\label{fig:IOFBOF-2}
+\end{figure}
+
+
+\subsubsection{Extensión de IOF a Gemelos Digitales}
+
+\cite{Drobnjakovic2023} plantean una extensión en IOF que incluye el concepto de gemelo digital como una \emph{entidad contenido de información}. El gemelo se corresponde con un OME (Elemento de Manufactura Observable) actualizada continuamente, tiene una especificación para una actividad de manufactura y un modelo, tal como se muestra en la Figura \ref{fig:dteniofdrobnjakovic2023}.  
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.5\linewidth]{figuras/DTenIOFDrobnjakovic2023}
+	\caption{Gemelo Digital y sus componentes como parte de IOF. Tomado de \cite{Drobnjakovic2023}}
+	\label{fig:dteniofdrobnjakovic2023}
+\end{figure}
+
+
+
+\section{Propuesta de una Ontología para la Gestión de Procesos de Producción}
+\label{sec:propuesta-ontologia}
+
+El modelo de negocio de una empresa de producción se centra en la transformación de entradas físicas --como materia prima e insumos-- en una serie de productos terminados. Este proceso abarca el almacenamiento inicial de materiales, su transporte interno, su transformación y, finalmente, el transporte y entrega de los productos finales a los clientes.
+
+Este modelo general se especializa en distintas estrategias de producción para responder a las demandas del mercado. Las principales son:
+
+\begin{description}
+	\item[Producción para Inventario (Make to Stock):]   Fabricación de productos propios para mantener un stock disponible.
+	\item[Producción bajo Pedido (Make to Order):]  Fabricación para satisfacer un pedido específico de un producto fabricado por la empresa.
+	\item[Ingeniería bajo Pedido (Engineering to Order):] Un modelo más complejo que incluye el diseño, la fabricación y la entrega de un producto personalizado para un cliente.
+	
+\end{description}
+ 
+La materialización de estos productos se logra mediante procesos de producción que gestionan la
+transformación y el flujo de materiales. Estos procesos se basan en el conocimiento de dominio de la
+empresa (know-how) y están respaldados por una serie de procesos de gestión que aseguran la eficiencia y continuidad en las distintas rutas de producción.
+
+Paralelamente, existen procesos que abarcan el ciclo de vida completo del producto: desde su concepción y el diseño de los procedimientos de fabricación, hasta el seguimiento de su calidad, su aceptación en el mercado y, finalmente, su desincorporación. Sobre todo ello, un conjunto de procesos de coordinación garantiza el cumplimiento de los objetivos de negocio, secuenciando las operaciones para mantener un flujo de producción eficiente, continuo y sostenible.
+
+La complejidad y la interconexión de estos flujos de materiales, estrategias y procesos de gestión hacen necesaria la creación de un modelo formal que capture de manera estructurada todo este conocimiento. Una ontología de producción ofrece el marco ideal para representar estas entidades, sus propiedades y sus relaciones, sentando las bases para un sistema MOM/MES robusto y adaptable para las PyMES. Esta ontología utiliza los conceptos encontrados en Industria 4.0 y los sistemas holónicos. Como ontología de base usaremos \emph{BFO} para definir entidades persistentes y ocurrentes y para el dominio se usarán las definiciones dadas por \emph{IOF}, como artefacto, agente, rol, descritas en la sección anterior.
+
+\subsection{La Empresa de Producción}
+
+En una empresa de producción integrada, el funcionamiento está basado en la interacción continua de sus procesos, donde existe una capa que funciona como la interfaz entre los procesos físicos y los procesos de gestión de alto nivel. En la capa física la materia prima es recibida, almacenada y transportada, para ser transformada en uno o más pasos hasta obtener los productos y servicios que serán transferidos para ser distribuidos a consumidores finales o intermedios.
+
+Para lograr su cometido, la empresa tiene una organización, maneja un conjunto de procesos, usa distintas tecnologías y recursos que están relacionados entre sí y que es necesario conocer para poder construir el conjunto de aplicaciones que permiten su automatización. En la Figura \ref{fig:funciones-tecnologiaempresa} se muestra un resumen de elementos que deben ser definidos y relacionados para tener la ontología de producción.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figurasSistema/funciones-TecnologíaEmpresa}
+	\caption{Mapa de funciones, entradas, salidas, organización que se encuentra en una empresa de producción.}
+	\label{fig:funciones-tecnologiaempresa}
+\end{figure}
+
+
+La capa intermedia asegura la integración mediante la utilización de datos actualizados de la información de procesos físicos, evalúa la factibilidad del logro de un objetivo de producción y genera un conjunto de actividades que se deben realizar físicamente para lograr el objetivo planteado.  Esta capa de integración está formada por un conjunto de sistemas: aplicaciones, personal, equipos de procesamiento, sistemas de adquisición y almacenamiento de información formando el Sistema de Gestión de la Producción Integrado (\textbf{SGPI}) tal como se muestra en la Figura \ref{fig:capafisicames-pneg}.
+
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.5\linewidth]{figurasSistema/capaFisicaMES-PNeg}
+	\caption{Procesos en un Sistema de Producción Integrado}
+	\label{fig:capafisicames-pneg}
+\end{figure}
+
+Las funciones principales del SGPI son:
+\begin{description}
+	\item[Programación de la Producción] El sistema de gestión de la manufactura, de acuerdo a la visión expuesta hasta el momento, es un sistema que recibe información del piso de planta: estado de los recursos, procesos en curso o planificados, descripción del producto, requerimientos de producción, disponibilidad de insumos / energía. Calcula las alternativas posibles y selecciona la mejor y la envía a los recursos seleccionados. Puede haber reprogramación de la producción cuando se presenta una falla en la ejecución de la producción.
+	\item[Monitoreo de la producción] El seguimiento de la ejecución de la producción se da con el fin de garantizar que se está cumpliendo el plan trazado.
+	\item[Calidad del producto] La verificación de la calidad del producto debe realizarse en línea, con el fin de eliminar la pérdida de materia / energía y trabajo. Realizada en laboratorio mediante muestreo o en línea mediante el uso de sensores apropiados. Cada producto tiene un conjunto de características que son evaluadas para determinar su calidad.
+	\item[Logística]  Asegura el traslado de insumos y materiales entre almacenes y talleres de manera eficiente.
+	\item[Gestión de los almacenes] El control del ingreso, egreso, localización, mantenimiento de materiales, insumos, productos intermedios y productos terminados es determinante para la buena operación del proceso de producción. El almacén puede ser automatizado, donde los artículos se guardan ubican mediante el uso de dispositivos robóticos, cintas de transporte, etc. La cantidad de productos y su ubicación es conocida por los sistemas de información. 
+	\item [Mantenimiento de los recursos] El cambio dado en los procesos de mantenimiento, del mantenimiento correctivo, al mantenimiento preventivo y al mantenimiento basado en condición (predictivo). La función del sistema de mantenimiento es la de establecer los flujos de trabajo para realizar las tareas de mantenimiento para cada equipo a partir del análisis de los datos que se obtienen del uso del recurso.  
+	\item [Mantenimiento del conocimiento de productos y métodos de producción] Los procesos de producción están compuestos por un conjunto de tareas que varían en el tiempo por la condición de los recursos, la calidad de los insumos, cambios en la tecnología, etc. Este conocimiento debe ser actualizado continuamente a partir de distintas fuentes, siendo una de las principales los datos de producción. Sistemas basados en analíticas de los datos van a permitir mejorar los modelos y tener una mayor precisión de los parámetros para afinar la calidad de los planes de producción. 
+\end{description}
+
+Estas distintas funciones comparten un conocimiento común y deben tener una representación común de las distintas entidades manejadas por ellos. El recurso es necesario para la descripción de los procesos, la programación y seguimiento de la producción, así como para las labores de mantenimiento. \cite{Sormaz2019} plantea la necesidad de una ontología que integre las funciones de Diseño, Planificación y Ejecución de la producción y que se muestra en la Figura \ref{fig:informacionplanificacionsormaz2019}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.5\linewidth]{figurasSistema/InformacionPlanificacionSormaz2019}
+	\caption{Información para Planificación. Tomado de \cite{Sormaz2019}}
+	\label{fig:informacionplanificacionsormaz2019}
+\end{figure}
+
+Una visión similar a la presentada por \cite{Sormaz2019}, es la desarrollada en \cite{Chacon2021a} donde se toman en cuenta la secuencia de las tareas asociadas al producto, las capacidades de lo recursos para cumplir las tareas y la conectividad de los recursos y que se muestra en la Figura \ref{fig:modelorecursocapacidadesproducto}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figurasSistema/ModeloRecursoCapacidadesProducto}
+	\caption{Relación entre Producto -- Recurso asociado a la capacidad del recurso y requerimiento del producto. Modificado de \cite{Chacon2021a}}
+	\label{fig:modelorecursocapacidadesproducto}
+\end{figure}
+
+De la figura se puede encontrar que para obtener el producto las rutas posibles son: $1\rightarrow3\rightarrow6\rightarrow9\rightarrow11$, $1\rightarrow4\rightarrow7\rightarrow10\rightarrow12$,
+$1\rightarrow4\rightarrow7\rightarrow10\rightarrow13$,
+$2\rightarrow4\rightarrow7\rightarrow10\rightarrow12$,
+$2\rightarrow4\rightarrow7\rightarrow10\rightarrow13$,
+$2\rightarrow5\rightarrow8\rightarrow10\rightarrow12$ y
+$2\rightarrow5\rightarrow8\rightarrow10\rightarrow13$ 
+
+\subsection{Relaciones fundamentales entre Producto, Proceso y Recurso (PPR) mediante Servicios}
+\label{ss:relacionesfundamentales}
+
+En la ontología propuesta, los elementos fundamentales - Recurso, Proceso y Producto - encuentran su articulación conceptual a través del Servicio, bajo el paradigma de Manufactura Orientada por Servicios (MOS) \parencite{Lu2019a}. Este enfoque se alinea naturalmente con los principios de Manufactura en la Nube (\emph{Cloud Manufacturing}), donde:
+
+\begin{enumerate}
+	\item Los \textbf{recursos físicos y capacidades} de producción se virtualizan y ofrecen como servicios bajo demanda \parencite{Zhong2017, Henzel2018}
+	\item Se habilita un \textbf{acceso ubicuo} mediante plataformas en red, con aprovisionamiento ágil y mínima gestión \parencite{Xu2012}
+	\item Se optimizan las \textbf{cadenas de suministro} mediante analítica de datos y colaboración multi-actor \parencite{Fisher2018}
+	\item Se integran \textbf{productos y servicios} a lo largo del ciclo de vida mediante composición inteligente \parencite{Liu2023a}
+\end{enumerate}
+
+Esta convergencia conceptual permite establecer las relaciones fundamentales del modelo PPR:
+
+\begin{itemize}
+	\item El \textbf{Recurso} provee \emph{servicios} necesarios para la obtención del Producto
+	\item El \textbf{Producto} emerge de la utilización ordenada de un conjunto de servicios
+	\item El \textbf{Proceso} materializa la prestación de servicios por parte del Recurso
+\end{itemize}
+
+Como señala \cite{Gaiardelli2024}, la MOS permite abstraer las funcionalidades del equipamiento en servicios estandarizados, trasladando la complejidad al ámbito de la configuración dinámica más que al diseño estático. Esta característica resulta particularmente valiosa para nuestra ontología, donde los servicios actúan como:
+
+\begin{itemize}
+	\item Interfaz estandarizada para interoperabilidad
+	\item Mecanismo de composición de capacidades
+	\item Unidad básica de planificación y ejecución
+\end{itemize}
+
+A continuación trataremos con mayor profundidad cada uno de los tres elementos para luego ir a las relaciones entre ellos.
+
+\subsection{El Recurso}
+\label{sec:ontologia:recurso}
+
+El recurso, que en la Figura \ref{fig:funciones-tecnologiaempresa} corresponde a la columna de la derecha, puede ser visto como la infraestructura de producción y está conformado por la empresa, sus departamentos, equipos de producción, herramientas, equipos, personal de operaciones y la tecnologías digitales asociadas. Un recurso debe poseer habilidades / competencias que le permitan cumplir o apoyar en el cumplimiento de la función que le corresponde según el tipo de procesos en la capa donde se desempeña.
+
+Un recurso puede ser simple o compuesto:
+\begin{description}
+	\item[Simples] $i$) físico (un ser humano, un equipo, una herramienta),  $ii$) un ``contenido de información'' (patente, procedimiento), un sistema de tecnología digital (algoritmos + dispositivo electrónico)
+	\item[Compuestos] es la agregación varios recursos simples formando un sistema para tener una habilidad que le permita cumplir con la función. La capacidad global resulta de la composición de las capacidades individuales de las entidades que forman la agregación.
+\end{description}
+
+Un \emph{recurso compuesto} se concibe para un fin; hablamos de un \emph{artefacto} relativamente simple como un robot o un \emph{ingenio (engineered system)}, por ejemplo una unidad de producción; que puede realizar tareas físicas o lógicas. En el caso de operaciones físicas, hablamos de extracción, transporte, almacenamiento, transformación de materiales hasta obtener un producto o un servicio. El conocimiento necesario para realizar una actividad u obtener un producto / servicio están asociados al producto o al tipo de recurso, o a un recurso específico. En el caso de un recurso es específicamente dependiente. 
+
+\subsubsection{El Recurso Autónomo}
+Un \emph{recurso autónomo} es un \emph{recurso compuesto} capaz de alcanzar objetivos de producción sin apoyo externo. Esto implica que tiene la capacidad física y el conocimiento para realizar la o el conjunto de actividades necesarias para alcanzar el objetivo. Este objetivo se denomina \emph{servicio de manufactura}. Ver el mapa de definiciones y sus relaciones asociadas al \emph{recurso} en la Figura \ref{fig:definicionesrecurso}.
+La relación entre el \emph{recurso} y el \emph{servicio de manufactura} incluye \emph{capacidad} del recurso para prestar el \emph{servicio}, el cual tiene un costo. 
+
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figurasSistema/definiciones_recurso}
+	\caption{Definiciones asociadas al recurso}
+	\label{fig:definicionesrecurso}
+	
+\end{figure}
+
+
+Un \emph{recurso autónomo}, para poder realizar sus objetivos, tiene puertos de entrada y salida donde recibe y transfiere materiales y energía para cumplir sus objetivos físicos y, tiene la capacidad de recibir y transferir información para negociar objetivos, sincronizar sus tareas con otros recursos. Un grupo de recursos conectados van a prestar un servicio de manufactura más complejo o completo, donde las conexiones van a permitir la transferencia de materia y la transferencia de información.
+
+La \emph{autonomía} de cada componente se logra suministrando a cada equipo su propio sistema de control. Cada componente de control tiene el conocimiento necesario para asegurar el \emph{comportamiento} deseado del equipo, y la capacidad de asegurar la interacción con los otros equipos para alcanzar el objetivo global.
+
+El concepto de autonomía debe estar asociado al concepto de cooperación en el caso de recursos autónomos que realizan una tarea que involucra varios recursos autónomos. 
+
+\subsubsection{Jerarquía en el Recurso}
+
+Existe una relación de jerarquía en el recurso compuesto, y que se relaciona con la jerarquía del servicio suministrado por el recurso y que se muestra en la Figura \ref{fig:relrecursoservicio}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figurasUML/RelRecursoServicio}
+	\caption{Relación de la Jerarquía del Recurso respecto a la Jerarquía del Servicio}
+	\label{fig:relrecursoservicio}
+\end{figure}
+
+En la jerarquía mostrada en la Figura \ref{fig:relrecursoservicio}, el recurso de mayor nivel es la planta. La planta es una localidad donde se prestan un conjunto de \emph{servicios}, por lo tanto se puede decir que el servicio se presta en un recurso, el servicio puede ser una agregación de servicios prestados al interior por un conjunto de recursos, donde algunos servicios se puede decir que son prestados \emph{por} o son prestados \emph{en}. Los recursos tienen unas conexiones (puertos) que permiten realizar transferencia de \emph{entidades materiales} o \emph{entidades de información}.
+
+\subsubsection{Ciclo de vida del recurso}
+
+Tanto los activos físicos: artefactos, equipos, localidades; como el talento humano, siguen un proceso estructurado de gestión: ambos requieren una incorporación planificada, una asignación estratégica, un desarrollo/mantenimiento continuo, y eventualmente una transición ordenada. La diferencia radica en que mientras los activos se optimizan, las personas se desarrollan y crecen. Este ciclo se muestra en la Figura \ref{fig:ciclovidarecurso}.
+
+\begin{figure}[th]
+	\centering
+	\input{figurasProceso/cicloVidaRecurso_tikz}
+	\caption{Ciclo de Vida del Recurso}
+	\label{fig:ciclovidarecurso}
+\end{figure}
+
+Un poco más en detalle las etapas en el Ciclo de Vida del Recurso son:
+\begin{description}
+	\item[Requerimiento del recurso] Un recurso es incorporado para desempeñar un \emph{rol} necesario en la producción. La incorporación pude ir desde la construcción de una línea / planta, la adquisición / construcción de artefactos que serán incorporados a la planta, así como la contratación de recurso humano con las competencias requeridas para desempeñar un rol necesario en el sistema productivo.
+	\item[Establecimiento del rol] Consiste en asociar el recurso a una unidad de producción donde va a desempeñar su rol. Se establece la capacidad para desempeñar el rol, y el rendimiento esperado.  La asignación a una localidad puede ser permanente para algunos recursos, pero para recursos como equipos multifuncionales, o muy costosos, y el recurso humano puede ser movilizado entre distintas unidades dependiendo de la necesidad de ese rol en cada unidad. 
+	\item [Planificación -- Programación y Ejecución de actividades] El recurso es planificado -- programado de acuerdo a su capacidad disponible para desempeñar su rol en un momento dado con el fin de satisfacer un requerimiento de producción.
+	\item[Seguimiento del recurso] Los resultados de la ejecución de las actividades dan una indicación sobre el rendimiento del recurso en el rol que está desempeñando. El recurso puede necesitar un mantenimiento en el caso de equipos para recuperar / mejorar su desempeño o un entrenamiento o descanso en el caso del recurso humano para alcanzar su condición óptima.
+	\item[Desincorporación] Una vez alcanzado su vida útil o el rol que venía desempeñando no ser necesario, el recurso será modificado para un nuevo rol, o desincorporado si ya alcanzo su vida útil.
+\end{description} 
+
+
+\subsubsection{Terminología utilizada al recurso}
+
+En la Figura \ref{fig:fenix-sgo-recurso} se muestran los principales términos asociados al recurso y que se describen en la tabla \ref{tab:term-recurso}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figurasProceso/Fenix-SGO-Recurso}
+	\caption{Relaciones entre los conceptos asociados al recurso}
+	\label{fig:fenix-sgo-recurso}
+\end{figure}
+
+
+
+\begin{longtable}{|p{2.5cm} | p{10cm} |}
+	\caption{Términos asociados a la descripción de los recursos}
+	\label{tab:term-recurso} \\
+	\hline
+	Término & Descripción \\ \hline
+	\hline
+	\endfirsthead
+	\hline
+	\multicolumn{2}{| c |}{Continuación} \\ \hline
+	Término & Descripción\\ \hline \hline
+	\endhead
+	\multicolumn{2}{|c|}{continúa en la página siguiente} \\ \hline
+	\endfoot
+	\endlastfoot
+	Recurso &  
+	\begin{minipage}{9.9cm}
+		Herramientas, equipos, componentes de software recursos humanos necesarios para llevar a cabo un proceso.
+		
+		Los podemos clasificar en
+		\begin{description}
+			\item[Recursos Simples] físico, contenido de información, sistema de tecnología digital.
+			\item [Recursos Compuestos] Resultados de la agregación de recursos simples o compuestos.
+			\item[Recurso Autónomo] Recurso con capacidad de decisión en la prestación de un servicio.
+		\end{description}
+		
+	\end{minipage} \\ \hline
+		Artefacto & Sistema relativamente simple como un robot, un sistema programado, una herramienta \\ \hline
+	Ingenio & (Engineered System). Sistema complejo, como una unidad de produccíon, una linea de ensamblaje, por lo general es autónomo. \\ \hline
+	Planta & Recurso de mayor nivel jerárquico donde se prestan servicios de manufactura \\ \hline
+	Puertos, conexiones & Elementos de un recurso para asegurar la transferencia de productos / servicios o información. \\ \hline
+	Rol & Función específica que desempeña un recurso en el sistema productivo \\ \hline
+	Servicio & 
+	\begin{minipage}{9.9cm}
+	Utilizado en Manufactura Orienta por Servicios (Servitización) integra las capacidades de producción con servicios para ofrecer a los consumidores soluciones completas. Un consumidor puede ser externo, o interno a la empresa. Un departamento puede ser cliente y proveedor de servicios a los otros departamentos. Se pueden clasificar en:
+	\begin{description}
+		\item[Servicos básicos] Operaciones de transformación, ensamblaje, procesamiento
+		\item [Servicios especializados] Capacidades específicas de recursos autónomos 
+		\item[Servicios compuestos] Combinación de múltiples servicios simples
+		\item[Servicios de diseño] Desarrollo y personalización de productos
+		\item[Servicios de mantenimiento] Soporte post-venta y mantenimiento predictivo
+		\item[Servicios de Logística] Gestión de cadena de suministro
+		\item[Servicios de consultoría]  Asesoramiento técnico y optimización
+	\end{description} 
+
+	\end{minipage}	\\ \hline
+	Capacidad &  Habilidad del recurso para prestar servicios \\ \hline
+	Comportamiento & Actuación deseada del equipo bajo control autónomo \\ \hline
+	Autonomía & Capacidad de alcanzar objetivos sin apoyo externo \\ \hline
+	Cooperación & Interacción entre recursos autónomos para tareas conjuntas \\ \hline
+	
+\end{longtable}
+
+\subsubsection{Logística Interna: Recursos de Almacenamiento, Transporte y Órdenes de Movimiento}
+\label{sec:ontologia:logistica_interna}
+
+En los sistemas de manufactura por lotes, las operaciones de transformación física no ocurren de forma aislada e instantánea: requieren el suministro oportuno de materias primas desde las bodegas hacia los puestos de trabajo, el almacenamiento temporal de productos semielaborados en zonas de amortiguamiento (\emph{WIP buffers}), y el traslado final del producto terminado hacia el almacén de despacho. La \textbf{Logística Interna} o \textbf{Intralogística} resuelve este desacoplamiento espacial y temporal mediante dos clases especializadas de recursos y una entidad formal de despacho:
+
+\begin{enumerate}
+	\item \textbf{Holones de Almacenamiento ($\mathit{SH}$ -- \emph{Storage Holon}):}
+	Son recursos pasivos o activos cuya función primaria es la custodia, preservación y control de inventario de entidades materiales. Se clasifican funcionalmente en:
+	\begin{itemize}
+		\item \emph{Almacén de Materias Primas e Insumos ($\mathit{SH}_{\mathrm{MP}}$):} Gestiona el inventario de entrada (resinas, solventes, pigmentos, aditivos, envases vacíos) con control de lotes de proveedor, caducidades y condiciones ambientales.
+		\item \emph{Tanques Pulmón y Zonas de Amortiguamiento ($\mathit{SH}_{\mathrm{WIP}}$):} Desacoplan etapas con ritmos de procesamiento dispares (e.g., el tiempo de dispersión frente a la disponibilidad de diluidores), evitando bloqueos aguas arriba y desabastecimientos aguas abajo.
+		\item \emph{Almacén de Producto Terminado ($\mathit{SH}_{\mathrm{PT}}$):} Custodia los lotes aprobados por control de calidad antes de su distribución y despacho comercial.
+	\end{itemize}
+
+	\item \textbf{Holones de Transporte y Manejo de Materiales ($\mathit{TH}$ -- \emph{Transport Holon}):}
+	Son recursos móviles o sistemas continuos de transferencia encargados de desplazar la masa de producto o materias primas entre puertos de conexión físicamente separados. Comprenden:
+	\begin{itemize}
+		\item \emph{Equipos de Manutención y Acarreo Discreto:} Montacargas, transpaletas manuales o eléctricas, carros porta-tambores y vehículos de guiado automático (AGV).
+		\item \emph{Sistemas Continuos de Trasvase:} Líneas de tuberías rígidas/flexibles, bombas neumáticas de doble diafragma, bombas de engranajes y transportadores de rodillos.
+	\end{itemize}
+	Cada holón de transporte $\mathit{TH}$ posee una capacidad máxima de carga $m_{\max}$, una velocidad media de desplazamiento $v_{\mathrm{transp}}$, un tiempo de enganche/desenganche $\tau_{\mathrm{setup}}$ y tasas horarias de costo energético y laboral $(\kappa_{\mathrm{transp}}, \omega_{\mathrm{operador}})$.
+\end{enumerate}
+
+\paragraph{La Orden de Movimiento ($\mathcal{M}$ -- \emph{Movement Order}).}
+Para coordinar el flujo intralogístico sin generar interferencias en las líneas de producción, el sistema formaliza la \textbf{Orden de Movimiento} como una tupla:
+
+\begin{equation}
+	\mathcal{M} = \Big\langle \mathrm{id}_{\mathrm{mov}},\; \mathrm{id}_{\mathrm{orden}},\; \mathrm{lote},\; \mathrm{origen},\; \mathrm{destino},\; m_{\mathrm{req}},\; [t_{\mathrm{earliest}}, t_{\mathrm{latest}}],\; \mathit{TH}_{\mathrm{asignado}},\; \mathrm{estado} \Big\rangle
+	\label{eq:orden_movimiento}
+\end{equation}
+
+donde:
+\begin{itemize}
+	\item $\mathrm{origen}, \mathrm{destino} \in \mathcal{R}$ identifican los puertos de carga y descarga (e.g., desde $\mathit{SH}_{\mathrm{MP}}$ hasta el puerto de entrada del dispersor \texttt{DIS-A}).
+	\item $m_{\mathrm{req}}$ es la masa exacta de material o componentes a trasladar.
+	\item $[t_{\mathrm{earliest}}, t_{\mathrm{latest}}]$ es la ventana temporal admisible de entrega, sincronizada estrictamente con la fecha más temprana de inicio ($\mathrm{EST}$) de la Orden de Trabajo asociada en el recurso de destino:
+	\begin{equation}
+		t_{\mathrm{arrival}}(\mathcal{M}) \le \mathrm{EST}_{\mathrm{etapa}}(\sigma)
+	\end{equation}
+	\item $\mathrm{estado} \in \{\texttt{CREADA}, \texttt{ASIGNADA}, \texttt{EN\_TRANSITO}, \texttt{ENTREGADA}, \texttt{CANCELADA}\}$.
+\end{itemize}
+
+Esta formalización permite que el sistema de gestión FÉNIX trate a la logística no como un imprevisto de planta, sino como una actividad programable con consumo de tiempo y recursos, evitando que las máquinas de producción permanezcan ociosas por falta de material a pie de equipo.
+
+
+\subsection{El proceso}
+
+Un proceso es un conjunto de actividades humanas que siguen un orden, algunas veces las actividades son ejecutadas en paralelo, y algunas otras deben ser repetidas para alcanzar el objetivo. La ejecución de las actividades requieren el uso de equipos, tecnologías y, en la ejecución de cada actividad se utilizan procedimientos similares o idénticos para lograr un resultado significativo \parencite{Gao2011}. Esta definición se puede extender y decir que un proceso es el desarrollo de un conjunto de actividades (pasos) que se realizan en un orden definido para transformar unas entradas: materiales, energía, información en un producto; utilizando los recursos (operarios y artefactos) adecuados para cada paso;  el producto puede ser material, y/o información, y/o un servicio para satisfacer un objetivo dado; en el proceso se puede generar desperdicios. 
+
+Los procesos se pueden clasificar según su naturaleza dinámica y según su alcance organizacional.
+
+Según su naturaleza dinámica tenemos:
+\begin{description}
+	\item[Procesos Discretos] Estados que permanecen constantes durante cierto período de tiempo y cambian a un nuevo estado mediante saltos.
+	\item[Procesos Continuos] Evolución temporal descrita por ecuaciones diferenciales.
+	\item[Procesos Dinámicos Híbridos ] Combinan dinámica discreta (eventos que disparan transiciones) con dinámica continua (evolución temporal dentro de cada estado)
+\end{description}
+
+Según su Alcance Organizacional los podemos clasificar en:
+
+\begin{description}
+	\item[Procesos de Manufactura / Producción] Transformación física de materiales y energía.
+	\item[Procesos de Negocio] Gestión, planificación, control organizacional.
+	\item[Procesos Híbridos Organizacionales] Integran actividades de negocio con operaciones físicas de manufactura. Estos últimos están asociados al control y gestión de las operaciones físicas. (Planificación y control de la producción)
+\end{description}
+
+El proceso es desarrollado por uno o más recursos que tienen un conjunto de habilidades y que, de manera coordinada, realizan las actividades necesarias para alcanzar el objetivo, independiente de su alcance organizacional. El proceso sigue unas reglas para la obtención del resultado. 
+
+En la Figura \ref{fig:procesomodelo} se presenta una abstracción de un proceso con sus entradas, salidas, reglas y recursos para que pueda desarrollarse.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.4\linewidth]{figuras/procesoModelo}
+	\caption{El proceso y su relación con entradas, salidas, recursos, reglas.}
+	\label{fig:procesomodelo}
+\end{figure}
+
+Un proceso, independientemente del tipo, tiene un ciclo de vida tal como se muestra en la Figura \ref{fig:ciclovidaproceso}, que se describe a continuación: 
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figurasProceso/cicloVidaProceso}
+	\caption{Ciclo de vida del Proceso}
+	\label{fig:ciclovidaproceso}
+\end{figure}
+
+\begin{description}
+	\item[Diseño] Es la fase de concepción de los procesos para cumplir con un objetivo (función) en la producción. Un proceso es específico para lograr un objetivo con un tipo de recurso, por ejemplo un proceso de ensamble difiere según el modelo de equipo utilizado, o si el proceso es totalmente manual o si el proceso es automatizado. El resultado del diseño es el \emph{Modelo del Proceso}.
+	
+	\item[Planificación] Un proceso que ha sido diseñado puede ser planificado estableciendo su ejecución en el tiempo utilizando un conjunto de recursos e insumos. La planificación del proceso se basa en las especificaciones definidas en el modelo del proceso y la disponibilidad de los recursos. El resultado de la planificación es el \emph{Plan de Producción}, que se estructura jerárquicamente en:
+	\begin{itemize}
+		\item \emph{Órdenes de Producción}: contienen al menos una orden de trabajo (en caso de producción de un solo paso) o múltiples órdenes de trabajo para procesos multi-etapa.
+		\item \emph{Órdenes de Trabajo}: especifican las actividades de transformación a realizar en cada paso del proceso.
+		\item \emph{Órdenes de Movimiento}: coordinan el traslado de materiales, componentes y productos entre bodegas y talleres, y viceversa.
+	\end{itemize}
+	
+	\item[Ejecución] Las \emph{Órdenes de Producción} (con sus correspondientes órdenes de trabajo y órdenes de movimiento) son ejecutadas en el piso de planta de acuerdo a lo planificado. A la ejecución se le hace un seguimiento (``Tracking'') para verificar el rendimiento del proceso registrándose su evolución.
+	
+	\item[Evaluación] El seguimiento del \emph{Plan de Producción} se utiliza para evaluar el proceso y mejorarlo, establecer las mejores rutas, determinar los costos promedio. La evaluación genera los reportes de producción, con valores de rendimiento de cada proceso, mejores combinaciones de recursos, etc. 
+\end{description}
+
+Las entidades que muestran el ciclo de vida el proceso y su relación con IOF - BOF se muestran en la Figura \ref{fig:procesoontologia}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figurasProceso/procesoOntologia}
+	\caption{Ontología del dominio}
+	\label{fig:procesoontologia}
+\end{figure}
+
+La descripción de las entidades del proceso son:
+\begin{description}
+	\item[Modelo] El modelo es una \emph{entidad contenedora de información} que es \emph{persistente} y constituye el resultado de la etapa de diseño en el ciclo de vida. Posee las reglas de evolución, los roles que deben tener los recursos, y los eventos que disparan las transiciones en el proceso.
+	\item[Plan de Ejecución] El plan de producción general de la empresa, es el resultado de la planificación, es dinámico, se le van incorporando \emph{Planes de ejecución} a medida que se reciban nuevas solicitudes de producción. Una vez aprobada se transforma en una \emph{Orden de Producción}. Una \emph{Orden de producción} señala recursos e insumos a ser utilizados, fechas esperadas para la realización de las distintas tareas; las tareas siguen la secuencia especificada en el modelo. El \emph{Plan de Producción} resulta de la selección de los recursos disponibles que tienen los roles señalados en el modelo para lograr un objetivo de producción. El plan es una \emph{entidad contenedora de información} que es \emph{ocurrente}. 
+	\item[Ejecución de las actividades] Convertir las \emph{Órdenes de Producción} de entidades abstractas en una realidad. Las \emph{Órdenes de Producción} indican fechas esperadas de inicio y finalización de las distintas tareas, la ejecución tiene una fecha real. Su dinámica debe seguir las reglas establecidas en el modelo y que son controladas y supervisadas por el recurso autónomo. El \emph{Recurso} donde se está realizando la ejecución, parcial o totalmente, asegura que la dinámica esperada se cumpla. La ejecución es una entidad \emph{real} y es \emph{ocurrente}, ejecutadas por \emph{actores} que son los recursos. La captura de los eventos, que indica el momento en que hay cambios de estado, así como el registro de las variables de estado continuas, lo que permite construir la historia del proceso en curso.
+	\item[Historia] \emph{entidad contenedora de información}, \emph{persistente} que registra la traza y/o trayectoria del proceso. Es utilizada para evaluar el rendimiento del proceso actual, como para las posibles mejoras al modelo.
+\end{description}
+
+El modelo, como elemento común en todo el ciclo de vida del proceso, debe poder ser entendido por humanos y sistemas para poder a partir de su descripción construir el plan, realizar el seguimiento del proceso y poder evaluar su rendimiento. El modelo contiene la descripción de la dinámica, que como se ha indicado puede ser discreta, continua o híbrida. 
+
+
+
+\subsubsection{Descripción formal de un Sistema Dinámico Discreto a Eventos}
+
+Una descripción general de los Sistemas Dinámico a Eventos Discretos (\textbf{DES}) es dada en \cite{Cassandras2009}. La dinámica para un Sistema Dinámico Discreto  a Eventos (\textbf{SDDE}) está determinada por la aparición de eventos. Algunos eventos aparecen internamente dentro del sistema, otros son externos al mismo. Los eventos externos, pueden tener distintas fuentes, por ejemplo un requerimiento al sistema, una señal (mensaje) indicando que otro sistema con el que se está interactuando está listo para el intercambio productos. Dentro de los eventos internos están los eventos esperados tal como la finalización de una tarea, o inesperados como una falla en una parte del sistema. 
+
+Dentro de los formalismos existentes para DES, están los Autómatas a Estado Finito y que es la base de Control Supervisor propuesto por \cite{Ramadge1989}, las redes de Petri \parencite{Petri1962, Silva1990,Aalst1998,Peterson1977,Murata1989}, Álgebra de Procesos \parencite{Hermanns2002}, Discrete Event Systems Specfication \parencite{Barros1995}, Lógica Temporal \parencite{BenAri1981}.
+
+Utilizaremos las redes de Petri para hacer la descripción formal de un Sistema Dinámico a Eventos Discretos por su poder para representar la concurrencia y el paralelismo, evitando la explosión de estados. Modelan de manera eficaz la sincronización de procesos, el uso de recursos compartidos, la representación de flujos de procesos complejos (Lazos, bifurcaciones, unión de secuencias, manejo de excepciones). Las redes de Petri permiten el análisis formal de la evolución del sistema, así como evaluaciones cuantitativas de tiempos de proceso, uso de recursos. Por otra parte tienen una representación gráfica que es bastante intuitiva para el usuario.
+
+Las redes de Petri han sido utilizadas comúnmente tanto en aplicaciones de manufactura \parencite{Silva1990}, en procesos por lotes \parencite{Andreu1994, Johnsson1999a, Tittus1999}, en sistemas continuos \parencite{David2005}, en aplicaciones de gestión de procesos de producción \parencite{Johnsson2008}, y en el control de flujos de trabajo (Workflows) \parencite{Aalst1998,DerAalst2003,DerAalst2003a,DerAalst2004}, cubriendo los distintos tipos de procesos que se encuentran en un sistema de producción.
+
+Una \textbf{Red de Petri} se define como una tupla de 5 elementos, que puede ser representada de manera gráfica:
+\[
+\mathrm{RdP} = (P,T,F,W,M_0)
+\]
+
+\noindent
+donde:
+\begin{itemize}
+	\item $P \colon$ Conjunto finito de lugares (Plazas) gráficamente se representan mediante un círculo. Un lugar puede contener 0, 1, o n marcas (fichas, tokens) .
+	\item $T \colon$ Conjunto finito de transiciones $P \cap T = \emptyset$ representadas de manera gráfica por una barra, o un cuadrado
+	\item $F \colon$ Conjunto de arcos dirigidos $F \subseteq (P \times T) \cup (T \times P)$. No se tienen arcos que vayan de un lugar a un lugar o de una transición a otra transición.
+	\item $W \colon $ Función de peso $W \colon F \mapsto \mathbb{N}^+$, denominado arcos ponderados. En un gráfico si no existe un valor asociado el peso del arco es 1.
+	\item $M_0 \colon P \mapsto \mathbb{N}_0$ es la marcación inicial de la red, es decir el número de marcas que hay en cada nodo lugar.	
+\end{itemize}
+
+\noindent
+$\bullet t_i = \{ p \in P \mid (p,t_i) \in F \}$ se conoce como el conjunto de lugares precedente de $t_i$, y $t_i \bullet  \{ p \in P \mid (t_i,p) \in F \}$ es el conjunto de lugares de salida de la transición $t_i$.
+
+
+Para la red de Petri mostrada en la Figura \ref{fig:rdpelemental} se tienen los siguientes elementos:
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.4\linewidth]{figurasRdP/rdp01}
+	\caption{Red de Petri elemental}
+	\label{fig:rdpelemental}
+\end{figure}
+
+\begin{itemize}
+	\item El conjunto de lugares $L ~=~ (l_0,l_1)$
+	\item El conjunto de transiciones $T ~=~ (t_0,t_1) $
+	\item El conjunto de arcos de entrada $F_e = (a_1, a_3)$ y el conjunto de arcos de salida $F_s = (a_2, a_4)$, $F = F_e \cup F_s$
+	\item $W~=~(1,1,1,1)$
+	\item La marcación inicial $M_0 = [1,0]^T$
+\end{itemize}
+
+En una red de Petri, el estado del proceso se define por la marcación en un momento dado. La evolución del proceso se conoce por el cambio de la marcación al dispararse una transición. El cambio de estado que se da al dispararse una transición $t_i$ consiste en la eliminación de tantas fichas (marcas) en el conjunto $\bullet t_i$ como sea el peso del arco $(p_j,t_i) \forall p \in \bullet t_i$ y en la agregación de fichas  $(t_i,p_j) \forall p \in  t_i \bullet$.  
+
+Una transición $t$ es disparable (está habilitada) en $ M $ si: $\forall p \in \bullet t \colon M(p) \geq W(p,t)$.
+
+Una forma diferente de representar la dinámica es usando la Matriz de Incidencia de la red. 
+
+\begin{itemize}
+	\item $C^-[p,t]~=~W(p,t) ~\mathrm{si}~ (p,t) \in F ~\mathrm{si ~no} 0$ (Matriz de incidencia de entrada)
+ 	\item $C^+[p,t]~=~W(t,p) ~\mathrm{si}~ (t,p) \in F ~\mathrm{si ~no} 0$ (Matriz de incidencia de salida)
+	\item $C~=~ C^+ - C^-$ (Matriz de incidencia)
+\end{itemize}
+
+La evolución de la red es entonces si $t$ para la marcación $M(k)$
+
+\[
+M(k+1) ~= ~ M(k) - C^-[.,t] + C^+[.,t]  ~= ~ M(k) + C[.,t]  
+\]
+
+\noindent
+\textbf{Supervisión de Redes de Petri}
+
+Los mecanismos de supervisión en redes de Petri son fundamentales para garantizar que el comportamiento del sistema se mantenga dentro de límites deseables y cumpla con especificaciones de seguridad, vivacidad y rendimiento. Estos mecanismos permiten controlar la evolución del sistema mediante la restricción o habilitación selectiva de transiciones.
+
+
+\begin{description}
+	\item[ Control Supervisor Basado en Lugares de Control] Un supervisor basado en lugares de control consiste en agregar lugares adicionales (lugares de control) y arcos correspondientes a la red de Petri original para restringir el comportamiento del sistema.
+	
+	Para una red de Petri $RdP = (P,T,F,W,M_0)$, el supervisor se define como:
+	
+	\[
+	RdP-supervisada = (P\cup P_s, T, F \cup F_s, W', M_0')
+	\]
+	donde:
+	
+	\begin{itemize}
+		\item $P_s$ conjunto de lugares de control
+		\item $F_s$ arcos adicionales
+		\item $W'$ Función de peso extendida que incluye los nuevos arcos
+		\item $M_0'$ Marcación inicial incluyendo los nuevos lugares de control
+	\end{itemize}
+	
+	Una transición $t$, en una red supervisada, está habilitada si:
+	\begin{itemize}
+		\item $ \forall p \in \bullet t \cup \bullet t_s \colon M(p) \geq W(p,t)$ 
+	\end{itemize}
+	\noindent
+	donde $\bullet t_s $ representa los lugares de control que preceden a la transición $t$. 
+	
+	\item[Invariantes de Lugar como Mecanismo de Supervisión] Un invariante es un conjunto de
+	lugares en los que la suma ponderada del número de marcas (tokens) permanece constante durante toda la evolución de la red, sin importar qué transiciones se disparen. Formalmente se expresa de la siguiente manera:
+	
+	Un \textbf{P--Invariante} es un vector (no negativo) $x \in \mathbb{N}^{| P |}$  (donde	$P$ es el conjunto de plazas de la red) que satisface la ecuación:
+	\[
+	x^T \times C = 0
+	\]
+	
+	\noindent
+	donde:
+	\begin{itemize}
+		\item $C$ es la matriz de incidencia
+		\item 0 es un vector nulo
+	\end{itemize}
+	Para cualquier estado alcanzable de la red, la suma ponderada de las marcas siempre será la misma.
+	
+	Los invariantes de lugar garantizan que: $x^T \times M_k ~=~ x^T \times M_0 = \mathrm{constante}$
+	para toda marcación alcanzable $M_k$. Esto permite:
+	\begin{itemize}
+		\item Controlar el uso de recursos compartidos
+		\item Mantener restricciones de capacidad
+		\item Asegurar propiedades estructurales del sistema  
+	\end{itemize}
+	
+	\item[Supervisión por Inhibición de Transiciones] La inhibición de una transición $t$ se logra mediante la creación de arcos inhibidores entre un lugar de control y $t$. Una transición $t$ con arco inhibidor desde el lugar $p$ está habilitada si:
+	\[
+	M(p) \le W_{inh}(p,t)
+	\]
+	
+	\noindent
+	donde:
+	\begin{itemize}
+		\item $W_{inh}(p,t)$ es el peso del arco que va desde el lugar de control a la transición $t$
+	\end{itemize}
+	
+	\noindent
+	\textbf{Diseño del Supervisor}
+	
+	La implementación del mecanismo de supervisión se logra con estos pasos:
+	\begin{enumerate}
+		\item Identificar las condiciones que deben inhibir ciertas transiciones
+		\item Agregar lugares de monitoreo que reflejen estas condiciones
+		\item Conectar estos lugares mediante arcos inhibidores a las transiciones correspondientes
+	\end{enumerate}
+	
+	\item[Supervisión Basada en Observación de Estados] El sistema en lazo abierto puede alcanzar un conjunto de estados no--deseados, entonces, el mecanismo de supervisión tiene como objetivo evitar alcanzar un estado dentro del conjunto de estados no--deseados.
+	
+	\[
+	\mathrm{Supervisor} ~=~ \{t \in T \mid M + C[\cdot,t] \notin Estados\_Prohibidos\}
+	\]
+
+	
+\end{description}   
+
+\subsubsection{Aplicaciones de las redes de Petri en el modelado de procesos complejos}
+
+\noindent
+\textbf{Abstracción de procesos}
+
+En el modelado de procesos, muchas veces es necesario hacer una abstracción de un sub-proceso y el subproceso se puede asociar a un conjunto transición -- lugar -- transición. En la red mostrada en la Figura \ref{fig:rdpprocesosubproceso} el paso 2 es un sub-proceso. La finalización del subproceso implica el cambio de estado en la red proceso.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.65\linewidth]{figurasProceso/rdpProcesoSubproceso}
+	\caption{Conjunto de Redes de Petri mostrando un proceso y un subproceso.}
+	\label{fig:rdpprocesosubproceso}
+\end{figure}
+
+
+De la misma manera se pueden crear modelos que impliquen la interacción entre procesos mediante el pase de mensajes. Un mensaje es generado en una transición de la red A y dispara una transición en la red B.
+
+Otros modelos de redes de Petri como las redes Predicado/Transición \parencite{Genrich1981} redes de Condición/Evento \parencite{Winskel1987} dan mayores facilidades para construir modelos mas completos de sistemas dinámicos.
+
+
+\subsubsection{Descripción formal para un Sistema Dinámico Continuo}
+
+Los procesos continuos constituyen una clase fundamental en la manufactura, especialmente en industrias químicas, petroquímicas, alimentarias y de procesamiento de materiales. A diferencia de los sistemas discretos donde los estados permanecen constantes hasta que ocurre un evento, los sistemas continuos evolucionan de manera ininterrumpida según ecuaciones diferenciales.
+
+Un Sistema Dinámico Continuo \textbf{SDC} se define como:
+
+$$\mathrm{SDC} = (X, U, Y, F, H, \Gamma, X_0)$$
+
+\noindent
+donde:
+\begin{itemize}
+	\item $X \in \mathbb{R}^n$: Espacio de estados continuos (variables de estado del proceso)
+	\item $U \in \mathbb{R}^m$: Conjunto de variables de entrada/control continuas
+	\item $Y \in \mathbb{R}^p$: Conjunto de variables de salida continuas
+	\item $\Gamma \in \mathbb{R}^r$: Conjunto de parámetros del proceso	
+	\item $F: X \times U \times \Gamma \rightarrow \mathbb{R}^n$: Campo vectorial que define la dinámica continua
+	\item $H: X \times \Gamma \rightarrow Y$: Función de salida que relaciona estados con observables
+	\item $X_0 \subseteq X$: Conjunto de condiciones iniciales
+
+\end{itemize}
+
+\noindent
+\textbf{Evolución temporal del sistema}
+
+La evolución del sistema está regida por el sistema de ecuaciones diferenciales:
+$$\dot{x}(t) = F(x(t), u(t), \gamma)$$ $$y(t) = H(x(t), \gamma)$$
+donde $x(t) \in X$, $u(t) \in U$, $y(t) \in Y$ y $\gamma \in \Gamma$.
+
+\vspace{2mm}
+\noindent
+\textbf{Control Regulatorio para Sistemas Continuos}
+
+En el contexto de la ontología propuesta, el control de sistemas continuos se estructura en múltiples capas:
+\begin{itemize}
+	\item Capa de control básico.
+	
+	Para cada variable controlada $x_i$: $$u_i(t) = g_i(x_i(t), \bar{x}_i(t), \gamma_i)$$
+	donde:
+	\begin{itemize}
+		\item $\bar{x}_i(t)$: valor de consigna (setpoint) para la variable $x_i$
+		\item $g_i$: función de control (PID, predictivo, etc.)
+		\item $\gamma_i$: parámetros del controlador
+	\end{itemize}
+	\item Capa de control supervisor
+	
+	El supervisor establece las consignas basándose en:
+	\begin{itemize}
+		\item Objetivos de producción
+		\item Restricciones operacionales
+		\item Optimización económica 
+	\end{itemize}
+	$$\bar{X}(t) = S(t, \textrm{objetivos}, \textrm{restricciones}, Y(t))$$
+\end{itemize}
+
+
+
+\subsubsection{Sistemas Dinámicos Híbridos. Descripción formal}
+
+Formalmente la dinámica del proceso se representa como un Sistema Dinámico a Eventos con Variables continuas, mejor conocido como un Sistema Dinámico Híbrido \textbf{SDH}. Uno de los modelos básicos utilizados es el del \emph{Automatón Híbrido}  \parencite{Branicky2005,Heemels2009,Lygeros2012,Tabuada2009, Voscek2019} y que lo generalizamos para la descripción del comportamiento de un proceso independiente del recurso. 
+
+ 
+Un sistema dinámico híbrido \textbf{SDH} se define de la siguiente manera: 
+
+
+\[
+\mathrm{SDH}~=~(Q, X, U, E, G, F, R, \mathrm{Inv}, X_0)
+\]
+
+\noindent
+donde:
+\begin{itemize}
+	\item $Q$ es el conjunto numerable \textbf{estados discretos} (también conocidos como modos, localizaciones), $\{q_1,~q_2,~q_3,~\ldots, ~q_n\}$. Cada $q$ representa un comportamiento cualitativo distinto del sistema. 
+	\item $X \in \mathbb{R}^n$ es el espacio de \textbf{estados continuos} o variables continuas, 
+	\item $U \in \mathbb{R}^m $ Es el conjunto de entradas continuas al sistema. Estas pueden afectar la evolución de las variables continuas dentro de un modo discreto.
+	\item $E = E_{int} \cup E_{ext}$ donde $E_{int} \cup E_{ext} = \empty$  Es el conjunto de eventos que pueden causar una transición entre estados discretos. Este conjunto se subdivide en:
+	\begin{itemize}
+		\item $E_{int} \colon$ \textbf{Eventos internos}. Estos están asociados a las guardas (condiciones sobre los estados continuos que deben cumplirse para que ocurra una transición) y pueden incluir fallos (eventos internos no deseados que alteran el comportamiento normal del sistema). 
+		\item $E_{ext} \colon$ \textbf{Eventos externos}. Estos son generados por un supervisor (un componente externo que controla o coordina el sistema) o por sincronismos con otros sistemas (interacciones que dependen de eventos en otros sistemas). 
+	\end{itemize}
+	\item $G\colon Q \times Q \times E \mapsto \mathcal{P}(X) \colon$ \footnote{$\mathcal{P}(X)$ indica que no existe un valor único en $X$ son conjuntos de elementos de $X$ }  es la función de guarda (Guard). Esta función define los valores de $X$ que permiten la transición de $q$ a $q'$, con el evento $e$ si las variables continuas satisfacen la condición de la guarda, la transición puede ocurrir. 
+	\item $F \colon Q \mapsto (\mathbb{R}^n \mapsto \mathbb{R}^n) \colon$ \textbf{Es la dinámica continua (Flow)}. Para cada estado discreto $q \in Q$, $F(q)$ define el campo vectorial que rige la evolución de las variables continuas $x \in X$ mientras el sistema permanece en el modo $q$. En otras palabras, describe cómo cambian las variables continuas a lo largo del tiempo.
+	\item $R \colon Q \times Q \times E \times X \mapsto X$  Es la \textbf{función de reinicio (Reset}). Cuando ocurre una transición discreta de $q_i$ a $q_j$ debido a un evento $e$, y las variables continuas tienen un valor $x_{viejo} \in X$, la función $R(q_i,q_j,e,x_{viejo})$, determina los nuevos valores $x_{nuevo} \in X$ para las variables continuas en el estado $q_j$. Esto permite redefinir el estado de las variables continuas del sistema tras una transición discreta.
+	
+	\item $\mathrm{Inv} \colon Q \mapsto \mathcal{P}(X) \colon$ es el \textbf{invariante}. Para cada estado discreto $q \in Q$, $\mathrm{Inv}(q)$ define un subconjunto de $X$ en el cual el sistema debe permanecer mientras se encuentra en el modo $q$. Si las variables continuas intentan salir de este conjunto, debe ocurrir una transición o el sistema se considera bloqueado. Este es el \textbf{dominio Real para cada} $q \in Q$.
+	
+	\item $X_0 \subseteq Q \times X \colon$ \textbf{Es el conjunto de condiciones iniciales}. Define el conjunto de pares $(q_0, x_0)$   donde el sistema puede comenzar su ejecución, especificando tanto el modo discreto inicial como los valores iniciales de las variables continuas. 
+	
+\end{itemize}
+
+
+Para alcanzar un objetivo de producción, la dinámica del sistema debe ser controlada estableciendo una secuencia de pasos que conduzcan al sistema desde un estado inicial al estado final deseado. Esto se logra estableciendo controladores continuos que lleven al sistema desde un estado inicial en un modo de operación para permitir que aparezca una guarda que lleve el sistema a un nuevo modo de operación y que se describe en \cite{Chacon2021a}.
+
+
+La secuencia de pasos del proceso sistema viene dada por:
+
+\[
+f_0(q_0,x_0,)_{t_0}^{t_1^-} \stackrel{e_1}{\rightarrow} f_1(q_1,x_1,)_{t_1^+}^{t_2^-} \stackrel{e_2}{\rightarrow} \ldots \stackrel{e_n}{\rightarrow} f_n(q_n,x_n,)_{t_n^+}^{t_{n+1}^-}
+\]
+
+\noindent
+cada transición $q_i,q_j$ tiene asociada una guarda y un reset la guarda depende de los valores de $x_i$ en el tiempo $t_k^-$  y los valores iniciales $x_{j}$ en el tiempo $t_{k+1}^+$; para el estado discreto la invariante $f_j$ asociada.
+
+\subsubsection{Sistema Dinámico Híbrido con Control Supervisor \\ Definición Formal Unificada}
+
+Para asegurar que el sistema tenga un comportamiento que conduzca a un estado deseado, es necesario tener un control de la dinámica continua dentro de cada estado discreto para que se alcancen guardas que lleven desde el estado actual $q_i$ a un estado $q_j$ que esté en una trayectoria posible para alcanzar el estado final, y el control supervisor al alcanzar una guarda ajuste el \emph{Reset} para el estado $q_j$.
+
+Entonces, un Sistema Dinámico Híbrido con Control Supervisorio SDHCS se define como:
+\[
+\mathrm{SDHCS} = (Q, S, X, U, Y, \Gamma, E, F, G, R, H, \mathrm{Inv}, X_0, S_0))
+\]
+
+\noindent
+\textbf{Componentes del Sistema}\\
+\textbf{Estados y Variables}
+
+\begin{itemize}
+	\item $Q = {q_1, q_2, q_3, \ldots, q_n}$: Conjunto numerable de estados discretos del proceso (también conocidos como modos o localizaciones). Cada $q_i$ representa un comportamiento cualitativo distinto del sistema físico.
+	\item $S = {s_1, s_2, s_3, \ldots, s_m}$: Conjunto de estados discretos del supervisor. Cada $s_j$ representa una estrategia de control o coordinación específica.
+	\item $X \in \mathbb{R}^n$: Espacio de variables continuas de estado del proceso.
+	\item $U \in \mathbb{R}^k$: Conjunto de variables de control continuas (entradas de control regulatorio).
+	\item $Y \in \mathbb{R}^p$: Conjunto de variables de salida continuas, que se subdivide en:
+	\begin{itemize}
+		\item 	$Y_p \subseteq Y$: salidas medidas del proceso físico
+		\item 	$Y_m \subseteq Y$: salidas calculadas desde el modelo
+		
+		\item 	$Y_e \subseteq Y_p$: salidas de eventos que determinan cambios de comportamiento 
+		
+	\end{itemize}
+	
+	\item $\Gamma \subseteq \mathbb{R}^r$: Conjunto de parámetros del sistema. 
+	\item Eventos
+	
+	$E = E_{int} \cup E_{ext}$ donde $E_{int} \cap E_{ext} = \emptyset$: Conjunto de eventos que causan transiciones discretas:
+	\begin{itemize}
+		\item $E_{int}$: Eventos internos (guardas, fallos)
+		\item 	$E_{ext}$: Eventos externos (supervisor, sincronización) \
+	\end{itemize}
+	
+\end{itemize}
+
+
+
+\noindent
+\textbf{Dinámicas y Funciones}
+
+\begin{itemize}
+	\item $F \colon Q \times S \rightarrow (X \times U \times \Gamma \rightarrow \mathbb{R}^n)$: Campo vectorial o dinámica continua. Para cada par $(q_i, s_j)$, define la evolución de las variables continuas:	$\dot{x} = F(q_i, s_j)(x, u, \gamma)$ 
+	
+	\item $G \colon Q \times Q \times E \rightarrow \mathcal{P}(Y_e)$: Función de guarda. Define las condiciones sobre las salidas de eventos $y_e \in Y_e$ que habilitan una transición de $q_i$ a $q_j$ por el evento $e$. 
+	
+	\item $R \colon Q \times Q \times E \times X \rightarrow \mathcal{P}(X)$: Función de reinicio. Determina los nuevos valores de las variables continuas tras una transición discreta.
+	\item $H \colon Q \times X \times \Gamma \rightarrow Y$: Función de salida. Relaciona el estado discreto, las variables continuas y los parámetros con las salidas observables.
+	
+	\item $\mathrm{Inv}: Q \rightarrow \mathcal{P}(X)$: Función de invariante. Para cada estado discreto $q_i$, define el dominio $\mathrm{Inv}(q_i) \subseteq X$ donde el sistema debe permanecer en ese modo.
+	
+	
+\end{itemize}
+
+
+\noindent
+\textbf{Condiciones Iniciales}
+
+\begin{itemize}
+	\item $X_0 \subseteq Q \times X$: Conjunto de condiciones iniciales para los estados discretos del proceso y variables continuas.
+	\item $S_0 \subseteq S$: Conjunto de estados iniciales del supervisor.
+
+\end{itemize}
+
+\noindent
+\textbf{Arquitectura de Control} \\
+\textbf{Control Regulatorio (Capa 1)}
+
+Para cada invariante $i$ asociado al estado $(q_i, s_j) $:
+$u_i = g_i(s_j, x_i, \bar{X}_i, \gamma_i) $
+donde $\bar{X}_i$ son las consignas establecidas por el supervisor para el invariante $i$.
+Detección de Eventos
+Los eventos se generan mediante la evaluación:
+
+$ \mathbf{event} = \phi(y_p, y_m, y_e, \bar{Y}_e)$
+
+donde:
+\begin{itemize}
+	\item $\bar{Y}e = {\bar{y}{e1}, \bar{y}_{e2}, \ldots}$: valores umbral para las salidas de eventos
+	\item $\phi$: función de evaluación que determina la ocurrencia de eventos
+	
+\end{itemize}
+
+Evolución del Sistema
+
+\begin{enumerate}
+	\item En un modo $(q_i, s_j)$: El sistema evoluciona según:
+	$\dot{x} = F(q_i, s_j)(x, g_i(s_j, x, \bar{X}_i, \gamma), \gamma)$
+	$y = H(q_i, x, \gamma)$
+	\item Transición discreta: Ocurre cuando:
+	\begin{itemize}
+		\item Las salidas satisfacen la guarda: $y_e \in G(q_i, q_k, e)$
+		\item El sistema está en el dominio válido: $x \in \mathrm{Inv}(q_i)$
+		
+	\end{itemize}
+	\item Tras la transición:
+	\begin{itemize}
+		\item Estado del proceso: $q_i \rightarrow q_k$
+		\item Estado del supervisor: $s_j \rightarrow s_l$ (según la lógica del supervisor)
+		\item 	Variables continuas: $x \rightarrow R(q_i, q_k, e, x)$
+		
+	\end{itemize}
+	
+\end{enumerate}
+
+
+
+\subsubsection{Terminología utilizada para el proceso}
+
+
+Un proceso tiene un modelo, el modelo se utiliza planificarlo, luego el proceso se ejecuta de acuerdo al plan, y finalmente la ejecución del proceso es evaluada. Un proceso puede ser planificado múltiples veces, tener el mismo número de ejecuciones y evaluaciones. El mismo proceso puede ser realizado en diferentes recursos dependiendo de la disponibilidad de los recursos e insumos necesarios en su ejecución. En la Figura \ref{fig:procesoproduccion} se muestran las entidades utilizadas en la descripción de un proceso.
+
+
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figurasProceso/ProcesoProducción}
+	\caption{Entidades de un Proceso}
+	\label{fig:procesoproduccion}
+\end{figure}
+
+
+\begin{longtable}{|p{3cm} | p{6.2cm} | p{3cm} |}
+	\caption{Términos asociados a la descripción de los procesos}
+	\label{tab:terminos} \\
+	\hline
+	Término & Descripción & Tipo de entidad \\ \hline
+	\hline
+	\endfirsthead
+	\hline
+	\multicolumn{3}{| c |}{Continuación} \\ \hline
+	Término & Descripción & Tipo de entidad IOF /BOF\\ \hline \hline
+	\endhead
+	\multicolumn{3}{|c|}{continúa en la página siguiente} \\ \hline
+	\endfoot
+	\endlastfoot
+	Proceso & Corresponde a un procedimiento con el cual se logra un objetivo, bien sea una parte del mismo o el objetivo total. Los procesos pueden tener sunb-procesos. parte de un producto o el producto completo. & Ocurrente \\ \hline
+	Proceso de Producción & Es un tipo de proceso y esta asociado a la transformación de un grupo de insumos físicos en un producto físico o en un servicio asociado a la transformación de un producto físico. & Ocurrente \\ \hline 
+	Proceso de Negocio & Tipo de proceso cuyo producto es información o decisiones. Su producto es por lo general un documento del negocio (Reporte, Ordenes de Trabajo, Ordenes de Producción, etc.) que pueden iniciar un proceso de producción. & Ocurrente \\ \hline
+	Modelo del proceso & Es la descripción formal de como realizar el proceso en un recurso. Equivale al proceso que se realiza en un segmento de producto en ISA-95 & Contenedor de información \\ \hline
+	Procesos de Soporte & Procesos que se derivan de un proceso de producción o un proceso del negocio para apoyar la evolución del mismo. Análisis de productos, Mantenimiento, Manejo de almacenes, etc. & Ocurrente \\ \hline
+	Plan de Ejecución & Está asociado a una orden de producción que forma parte del plan de producción. Posee ordenes de trabajo y despachos de movimiento. El plan de ejecución describe el conjunto de tareas a ser realizadas de acuerdo al \emph{modelo del proceso}. & Ocurrente \\ \hline
+	Ejecución & Ejecución de las tareas especificadas en el \emph{plan de ejecución}. Es monitoreada y sus eventos y valores de variables es registrada. & Ocurrente \\ \hline
+	Historia & Registro de un proceso ocurrente. La historia permite evaluar el comportamiento de una \emph{ejecución} específica, así como realizar ajustes al modelo en cuanto a duraciones, rendimiento & Contenedor de Información \\ \hline
+	Dinámica del proceso & La descripción formal del proceso es dada por un metamodelo basado en la descripción de un \emph{Sistema Híbrido}.  &  \\ \hline
+	Paso & Corresponde al conjunto de estados del SDH. Existe un paso inicial donde arranca el sistema. Los pasos son reinicializados en cada transición de acuerdo a una función reset. Un paso tiene asociada una dinámica continua, un dominio donde el paso esta & \\ \hline
+	Transición & Asocia cero, uno o más lugares de entrada a cero, uno o más lugares de salida. Una transición puede ser disparada por guardas internas al proceso o por eventos externos.  & \\ \hline
+	Guarda & En un proceso híbrido son las condiciones limites de la parte continua que van a producir un evento al ser alcanzados & Contenedor de Información \\ \hline
+	Reset & Función que genera unas condiciones iniciales para el próximo estado a partir de las condiciones finales del estado y el evento que genera la transición. & Contenedor de información \\ \hline
+	Evento & Condición que genera la transición entre dos estados discretos. & Ocurrente \\ \hline
+	Salida &  Producto, valores de variables, información de un proceso & Persistente \\ \hline
+	 
+	
+\end{longtable}	
+
+Según el tipo de proceso o paso del proceso, los valores asociados a la dinámica que indican su duración, valores posibles para las variables de estado continuas, en la Tabla \ref{tab:relaciontipoproceso} se muestran los valores a ser indicados en el modelo y registrados en la ejecución.
+
+\begin{longtable}{|c | p{3.2cm} | p{3.2cm} | p{3.2cm}|}
+	\caption{Valores utilizados por tipo de proceso}
+	\label{tab:relaciontipoproceso} \\ 
+	\hline
+	Elemento & Discreto & Lote & Proceso \\ \hline
+	\hline
+	\endfirsthead
+	\hline
+	\multicolumn{4}{|c|}{Continuación de la página anterior} \\ \hline
+	Elemento & Discreto & Lote & Proceso \\ \hline \hline
+	\endhead
+	\multicolumn{4}{|c|}{Continúa en la página siguiente} \\ \hline
+	\endfoot
+	\endlastfoot
+	
+	$Q$ & Paso en el proceso & Paso & Modo de operación \\ \hline
+	Invariante & Duración & Valores límites de las variables & Valores límites de las variables \\ \hline
+	Init & Paso inicial & Paso Inicial y valores iniciales de las variables continuas & modo de operación inicial y valores iniciales de las variables continuas \\ \hline
+	Guarda & & Valores límites, cantidad producida, tiempo máximo & Valores límites, cantidad producida, tiempo máximo \\ \hline
+	
+\end{longtable}
+
+
+
+
+\subsection{El Producto}
+\label{ss:elproducto}
+\label{sec:ontologia:producto}
+
+Un \textbf{producto} es el resultado específico y diferenciado que se obtiene mediante la ejecución de un proceso organizacional. Este resultado surge de la transformación sistemática de insumos a través de actividades realizadas por recursos (humanos, tecnológicos, materiales), con el propósito de generar valor y satisfacer una necesidad identificada. En la sección \ref{ss:ontoparaprod} se han mostrado varias ontologías relacionadas con el producto; haremos énfasis en que para una organización de producción, el objetivo principal es el ciclo de vida del producto, por lo que los distintos procesos se orientan a lograr de manera eficiente el objetivo principal de la organización que es el producto a lo largo de su ciclo de vida.
+
+El producto tiene su propio meta-proceso y es su ciclo de vida; y ese meta-proceso orquesta múltiples procesos especializados en la organización. El producto tiene su ciclo de vida, que es mostrado en la Figura \ref{fig:ciclovidaproductoOnt}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figurasProceso/cicloVidaProducto}
+	\caption{Ciclo de Vida del Producto}
+	\label{fig:ciclovidaproductoOnt}
+\end{figure}
+
+
+\subsubsection{Características Fundamentales}
+
+\noindent
+\textbf{Universalidad Organizacional}
+
+Todo proceso dentro de una organización genera un producto, independientemente de su naturaleza:
+
+\begin{description}
+	\item[Proceso primario] El ciclo de vida completo del producto.
+	\begin{itemize}
+		\item Estudio de mercado genera una \emph{especificación de un producto} que va a satisfacer una necesidad.
+		\item El proceso de diseño genera un \emph{modelo del producto} que contiene las especificaciones técnicas, las partes que componen el producto, insumos necesarios y sus fuentes. Se especifican los \emph{servicios} serán necesarios para obtener el producto, así como su orden de ejecución.
+		\item En la etapa de \emph{Ingeniería del Proceso} para cada \emph{Servicio} se definen los pasos específicos por tipo de recurso para lograr tener el servicio necesario para el modelo del producto.
+		\item El \emph{Proceso de Producción} consiste en la planificación de los recursos, insumos, procesos secundarios necesarios para lograr cumplir el objetivo de producción mientras el producto tenga aceptación en el mercado; su fabricación, distribución al consumidor. 
+		\item El Producto debe ser examinado y controlada su aceptación en el mercado. Este análisis genera \emph{ajustes en el especificaciones}, \emph{ajustes en el proceso} que realimentan los procesos para mejorar su producción o \emph{recomendación de desincorporación}.
+		\item El proceso de \emph{desincorporación} prepara al mercado y la empresa a la eliminación del producto, una vez culminado su ciclo de vida.
+	\end{itemize}
+	\item[Procesos secundarios] Son los procesos que apoyan a la organización en el ciclo de vida del producto.
+		\begin{itemize}
+			\item Procesos de negocio: Generan transacciones, decisiones, información, relaciones
+			\item Procesos de soporte: Generan capacidades, conocimientos, condiciones habilitantes
+		\end{itemize}
+\end{description}
+
+
+\noindent
+\textbf{Calidad del producto}
+
+Cada producto posee unos \emph{Atributos} medibles que determinan su calidad. 
+
+\begin{quote}
+\begin{description}
+	\item [Funcionalidad] Cumplimiento del propósito para el cual fue creado.
+	\item [Confiabilidad] Consistencia con el desempeño esperado.
+	\item [Oportunidad] Disponibilidad en el momento requerido.
+	\item [Precisión] Exactitud respecto a las especificaciones del producto.
+	\item [Completitud] Grado de totalidad del resultado obtenido.
+\end{description}
+	
+\end{quote}
+
+
+\subsubsection{El producto en el Proceso de Producción}
+
+
+En el ciclo de vida del producto, en la etapa correspondiente a producción se obtiene continuamente instancias del producto; es decir se lleva a cabo el proceso de producción de acuerdo a lo especificado en el \emph{Modelo del Producto} utilizado. La producción corresponde a una demanda del producto en un momento dado y que es satisfecha usando unos recursos y una materia prima lo que define un \emph{lote}. Para cada lote se tiene una calidad y que resulta del cumplimiento de los características de \emph{calidad del producto} mencionadas en la subsección anterior.   
+
+
+La elaboración de un \emph{producto} o de un \emph{lote de producción} se realiza en una o más etapas donde en cada etapa un \emph{recurso} o \emph{agrupación de recursos} preste el \emph{servicio} necesario para cumplir con el objetivo de cada etapa. Cada etapa tiene como entradas \emph{Materia Prima}, \emph{energía} y el avance parcial del \emph{producto en proceso}, así como las especificaciones del servicio  y como salidas \emph{Producto Final} o \emph{Producto en Proceso} y el \emph{registro del servicio}. Ver Figura \ref{fig:rutaproducto}.
+
+
+ \begin{figure}[th]
+ 	\centering
+ 	\includegraphics[width=0.7\linewidth]{figurasProceso/rutaProducto}
+ 	\caption{Ruta del Producto como una secuencia de servicios}
+ 	\label{fig:rutaproducto}
+ \end{figure}
+ 
+Tal como se muestra en la Figura \ref{fig:rutaproducto}, el producto resulta de la ejecución de una secuencia de servicios sobre un grupo de materias primas, que consumen energía, hasta alcanzar el producto final.
+
+
+\subsubsection{Terminología en el producto}
+
+En la Figura \ref{fig:producto} se muestran las relaciones de los conceptos asociados al producto,
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figurasProceso/Producto}
+	\caption{El Producto en el proceso de producción.}
+	\label{fig:producto}
+\end{figure}
+
+La terminología asociada al producto se da en la Tabla \ref{tab:terminos_prod}.
+
+
+\begin{longtable}{|p{3cm} | p{6.2cm} | p{3cm} |}
+	\caption{Términos asociados en la descripción de los productos}
+	\label{tab:terminos_prod} \\
+	\hline
+	Término & Descripción & Tipo de entidad \\ \hline
+	\hline
+	\endfirsthead
+	\hline
+	\multicolumn{3}{| c |}{Continuación} \\ \hline
+	Término & Descripción & Tipo de entidad IOF /BOF\\ \hline \hline
+	\endhead
+	\multicolumn{3}{|c|}{continúa en la página siguiente} \\ \hline
+	\endfoot
+	\endlastfoot
+	Producto & Entidad que describe de forma generar el producto. El producto puede ser obtenido en un proceso de producción o mediante un proceso del negocio, puede ser vendido, desincorporado. Un producto tiene un modelo de producto y uno o más lotes de producto. & Contenedor de Información / Persistente \\ \hline
+	Producto Simple & Entidad elemental que puede formar parte de otro producto o puede ser obtenida mediante transformación de otros productos & Contenedor de Información \\ \hline
+	Producto en Proceso & Identifica un lote de Producto que está en curso de producción& \\ \hline
+	Servicio de Manufactura & Descripción del ``producto'' resultado de ejecución de un proceso, que es utilizado para generar o mejorar un ``producto'' físico o un artefacto. Complementa la definición de Servicio dada en la Tabla \ref{tab:terminos_prod} & Contenedor de Información / Persistente\\ \hline
+	Atributo & Un producto tiene un conjunto de atributos que lo identifican / caracterizan. La calidad de las instancias (item) del producto se da por la cercanía de los valores medidos a la especificación dada en el atributo. & Contenedor de Información / Persistente\\ \hline
+	Modelo del Producto &  Un Producto puede tener varios modelos para su obtención. El modelo contiene el procedimiento y la fórmula utilizada. Concepto similar al Receta Maestra de ISA -- 88 & Contenedor de Información / Persistente\\ \hline
+	Método Modelo del Producto & Describe el procedimiento para obtener un producto. El producto puede ser obtenido en una o más etapas. Cada etapa es lograda mediante la utilización de un \emph{Servicio} provisto por un \emph{Recurso Autónomo} & Contenedor de Información / Persistente \\ \hline
+	Lote & Grupo de instancias de un producto generados utilizando el mismo modelo del producto, generado sobre los mismos recursos usando los mismos lotes de insumos / materia prima. & Persistente Puede ser Físico o Abstracto \\ \hline
+	Ruta del Producto & Secuencia de Servicios Necesarios para obtener un producto de manufactura. La ruta para un lote indica la secuencia de recursos por donde se elaboró el lote & Ocurrente \\ \hline
+	Traza & Registro de la ruta del producto utilizada, incluye eventos, parámetros, valores registrados para cada paso correspondientes a las invariantes en un sistema híbrido & Contenedor de Información \\ \hline
+	Genealogía & Registro de los insumos utilizados para cada lote de producción. & Contenedor de Información \\ \hline 
+	Instancia de producto & Es el resultado de una producción. La instancia es el producto ``real'' que ha sido fabricado siguiendo el procedimiento señalado en un modelo de producto. Una instancia de producto pertenece a un lote que tiene las mismas características del lote. & Persistente \\ \hline
+	
+\end{longtable}
+
+
+\section{Las Relaciones entre las entidades de un proceso de producción}
+\label{sec:relaciones_entre_entidades}
+
+En la subsección \ref{ss:relacionesfundamentales} se planteó que el servicio es el elemento común que relaciona \emph{Productos}, \emph{Procesos} y \emph{Recursos}. Una vez definidos los elementos fundamentales --Producto, Proceso y Recurso--, es crucial modelar las interacciones dinámicas que los conectan para formar un sistema de producción coherente y funcional. Estas relaciones no son estáticas; evolucionan según la etapa del ciclo de vida y el contexto operativo.
+
+En nuestra ontología, estas interacciones se articulan a través del concepto de \textbf{Servicio}, adoptando el paradigma de la Manufactura Orientada por Servicios (MOS). El servicio actúa como el nexo conceptual que vincula las tres entidades principales, permitiendo una descripción desacoplada y modular del sistema:
+
+\begin{description}
+	\item[El Recurso] con sus capacidades inherentes, es el \textbf{proveedor} del servicio.
+	\item [El Proceso] se materializa como la \textbf{orquestación y ejecución} de uno o más servicios
+	para transformar entradas en salidas.
+	\item[El Producto]  es el \textbf{resultado} de aplicar una secuencia ordenada de servicios sobre
+	materias primas o productos intermedios.
+\end{description}
+
+Esta visión se complementa con la descripción formal de la dinámica del sistema, tanto a nivel del ``Método del Producto'' (la secuencia de etapas requerida) como de la ``Dinámica del Proceso'' (el comportamiento detallado en la ejecución). La Figura \ref{fig:relaciondetallada} ilustra este mapa de relaciones.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figurasProceso/relacionDetallada}
+	\caption{Mapa de Relaciones entre Producto -- Procesos -- Recursos a través del Servicio}
+	\label{fig:relaciondetallada}
+\end{figure}
+
+En las subsecciones siguientes se analizarán en detalle estas relaciones, comenzando por la
+interacción entre el proceso y el recurso, base para la prestación de cualquier servicio.
+
+
+\subsection{La relación Proceso -- Recurso para prestar un servicio}
+
+
+Un \emph{servicio de manufactura} se obtiene mediante la ejecución de un proceso por un recurso o grupo de recursos que cuentan con la capacidad necesaria para prestar el \emph{servicio}. Si el \emph{servicio} forma parte de una secuencia de especificada para obtener un producto, como se mostró en la Figura \ref{fig:rutaproducto}, siguiendo el \emph{modelo del producto}; el mismo debe estar sincronizado con los otros servicios, lo que implica la existencia de un programa de producción y una configuración de recursos para asegurar el flujo de los productos / partes de la manera correcta. La sincronización que se da entre los servicios es asegura por un mecanismo de supervisión que será tratado más adelante.
+
+Un modelo completo del proceso debe tener además de la descripción de su comportamiento, el conjunto de \emph{roles} necesarios para poder llevarlo a cabo y de los \emph{disparadores}  de los eventos que activan las transiciones. Para representar el comportamiento de los procesos usaremos redes de Petri \parencite{Giua2017a}. 
+
+En el ámbito de los sistemas de manufactura avanzados, el concepto de autonomía es fundamental para la evolución hacia fábricas inteligentes y procesos de producción más resilientes. Sin embargo, es crucial clarificar que la autonomía no es una propiedad intrínseca del proceso de manufactura per se (es decir, de la serie de acciones o transformaciones), sino una capacidad inherente al sistema o recurso que ejecuta dicho proceso.
+
+Un recurso autónomo o agente autónomo en manufactura se define, por tanto, como una entidad (ya sea un robot, una máquina, una celda de trabajo o un sistema integrado) que posee la inteligencia y los medios operativos para ejecutar una tarea o un conjunto de tareas complejas de fabricación, adaptarse a condiciones cambiantes, tomar decisiones y optimizar su rendimiento con una intervención humana mínima o nula. La autonomía se manifiesta en la capacidad de este recurso para monitorear su propio estado y el del proceso, analizar la información recolectada, y generar y ejecutar acciones correctivas o de mejora de manera independiente. En algunos casos podemos ir más allá, y es que el sistema tenga la capacidad de reconfigurarse para prestar una servicio de manufactura específico. La configuración del recurso para desempeñar un proceso implica unir las habilidades de distintos recursos para tener un recurso con la habilidad emergente para el proceso.
+
+
+En esencia, este recurso actúa como un un sistema autosupervisado de manera inteligente: no solo sigue un conjunto de instrucciones predefinidas, sino que también integra bucles de retroalimentación avanzados, algoritmos de aprendizaje (como el aprendizaje automático o el aprendizaje por refuerzo) y capacidades de razonamiento para manejar la incertidumbre y las perturbaciones. Esto le permite operar con un alto grado de independencia, liberando al personal humano de la supervisión constante y permitiéndoles enfocarse en tareas de mayor valor estratégico. Así, la autonomía no reside en la acción descontextualizada, sino en el agente capacitado que la realiza.
+
+Para el modelado del proceso entonces, debemos especificar los recursos para su ejecución, donde su agrupamiento puede considerarse como un único recurso que tiene unas habilidades que resultan de las habilidades individuales de los recursos que la conforman.  El recurso, así descrito, puede estar asociado una localidad con sus recursos configurados para ejecutar un proceso, por ejemplo una celda de manufactura con sus dispositivos de control, un reactor con sus equipos y sistemas de control. 
+
+Un proceso puede ser desarrollado dentro de un recurso (localidad) utilizando otros recursos que están ubicados en dicha localidad, o puede pasar de una localidad a otra. En cada localidad puede ser desarrollado un sub-proceso. Cuando el recurso tiene la configuración para un determinado proceso, podemos considerar que la ejecución del proceso tiene autonomía, en el sentido de un proceso que se ejecuta independientemente de otros sistemas. El proceso es monitoreado, supervisado en su ejecución y los mecanismos de supervisión garantizan que el proceso logre su cometido. Los distintos pasos del proceso pueden ser desarrollados por el mismo recurso, o cada paso puede necesitar recursos distintos, y entonces el producto en curso de fabricación es movido a otro recurso u otra configuración de la unidad. 
+ 
+
+El proceso es esencialmente una especificación, una secuencia de transformaciones definidas que debe seguirse para convertir entradas en salidas deseadas. Es declarativo por naturaleza - describe el ``qué'' y el ``cómo'' debe hacerse, pero no tiene capacidad de decisión inherente.
+El recurso, en cambio, es la entidad activa que interpreta las especificaciones del proceso y toma decisiones operativas en tiempo real. Aquí es donde reside la autonomía operativa porque el recurso debe:
+\begin{itemize}
+	\item Interpretar las especificaciones del proceso en el contexto actual
+	\item Evaluar las condiciones del entorno (disponibilidad de materiales, estado de herramientas, calidad de entrada)
+	\item Tomar decisiones sobre cuándo iniciar, pausar, o ajustar operaciones
+	\item Manejar excepciones y situaciones no previstas explícitamente
+	\item Optimizar localmente dentro de los parámetros permitidos	
+\end{itemize}
+
+La autonomía operativa del recurso se manifiesta en su capacidad de interpretar y ejecutar procesos mientras mantiene el sistema orientado al logro de objetivos. Esto implica que el recurso debe tener:
+\begin{enumerate}
+	\item Capacidad de percepción del estado actual
+	\item Lógica de decisión basada en reglas o algoritmos
+	\item Capacidad de acción sobre el proceso
+	\item Retroalimentación para ajustar su comportamiento
+\end{enumerate}
+
+La arquitectura del \emph{Recurso Autónomo} es presentada en el diagrama UML en la Figura \ref{fig:holonrecurso}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figurasProceso/HolonRecurso}
+	\caption{El Recurso Autónomo, definido como un Holón Recurso}
+	\label{fig:holonrecurso}
+\end{figure}
+ 
+La descripción de los distintos elementos encontrados en un Holón Recurso se dan en la Tabla \ref{tab:recurso_autonomo}.
+
+
+\begin{longtable}{|c|p{8cm}|}
+	\caption{Términos asociados en un Holón Recurso}
+	\label{tab:recurso_autonomo} \\
+	\hline
+	Término & Descripción  \\ \hline
+	\hline
+	\endfirsthead
+	\hline
+	\multicolumn{2}{| c |}{Continuación} \\ \hline
+	Término & Descripción \\ \hline \hline
+	\endhead
+	\multicolumn{2}{|c|}{continúa en la página siguiente} \\ \hline
+	\endfoot
+	\endlastfoot
+	Recurso Autónomo & Recurso que presta servicios de manufactura de una manera autónoma cooperante \\ \hline
+	Servicio de manufactura & \\ \hline
+	Supervisor de Control & Cada recurso autónomo cuenta con un conjunto de supervisores que controlan la ejecución de los procesos mediante un supervisor de control. Cuando la dinámica del proceso es híbrida, el supervisor de control posee un mecanismo de regulación  \\ \hline
+	Supervisor general & Controla la negociación con otros recursos para establecer objetivos de producción. Conoce los servicios que puede prestar, y la capacidad de los recursos propios para prestar un servicio de manufactura.   \\ \hline
+	Regulador & La evolución de la dinámica continua en cada paso puede estar controlada por un componente del recurso que asegura que el comportamiento se dé de la manera esperada. \\ \hline
+	Modelo de Proceso & El modelo describe la dinámica esperada del proceso en el recurso (Dinámica del sistema), la dinámica continua en cada modo de operación, eventos que indican los cambios de modo de operación. \\ \hline
+	Agenda & Lista de servicios que debe cumplir el recurso autónomo, que son resultado de un plan de producción.\\ \hline
+	Recurso & Un recurso autónomo posee una serie de recursos necesarios para prestar el servicio. Dentro de los recursos están los dispositivos de control y los algoritmos de control, supervisión, las redes, los sensores y actuadores y el equipamiento donde ocurre el proceso. \\ \hline
+	Configuración & Corresponde al establecimiento de las conexiones entre los recursos para la transferencia de material, la parametrización de los controladores para cumplir con los objetivos de producción. Cada configuración se establece de acuerdo al objetivo vigente en ese momento. \\ \hline
+	Proceso en Ejecución & Es la actividad de producción propiamente dicha. La misma es supervisada y registrados sus eventos y los valores de las variables de estado del sistema\\ \hline
+	
+\end{longtable}
+
+\subsubsection{Roles, Actores en la ejecución de un servicio}
+
+
+El recurso autónomo puede tener varios recursos con la \emph{capacidad} para la ejecución de una tarea / paso necesario para la ejecución de un servicio. El recurso desempeña un rol en la producción del servicio, por ejemplo si se está suministrando un servicio de pintura, y éste es realizado por un operador que tiene el \emph{rol} de pintor y utiliza una equipo de pintura que desempeña el equipo  utilizado tiene el \emph{rol} de herramienta.  
+
+Un \emph{Rol} referencia la función, posición, habilidad que tiene una entidad para desempeñar un papel dentro de un proceso de producción. Varios roles agrupados generan un rol de mayor jerarquía.
+
+El operario tiene el conocimiento y maneja el equipo, es un \emph{agente} cuando posee la herramienta necesaria. Un \emph{agente} es un recurso simple o compuesto que tiene la autonomía para realizar el proceso, o un paso del proceso. Un robot de pintura será un \emph{agente} que desempeña el \emph{rol} de pintura.
+
+Un \emph{actor} es la entidad que participa en el proceso. La pistola ``xxx'' que puede desempeñar el rol  y el operador ``zzz'' que tiene la habilidad de pintor son actores en el proceso de pintura.
+
+Afinando las relaciones presentadas en la Figura \ref{fig:procesoproduccion}, las entidades Insumos, Recurso, cambian de acuerdo a la etapa relacionada con el ciclo de vida del proceso, por ejemplo, en el modelo del recurso se especifica por el rol, mientras que en la planificación, ejecución y evaluación se considera el recurso real (actor) que realizó la tarea. En la Tabla \ref{tab:relaciones-cic-vid-proceso} se muestra con más detalle las relaciones entre las distintas entidades de acuerdo a la etapa del ciclo de vida del proceso. 
+
+\begin{longtable}{|p{2cm}|p{2.6cm}|p{2.6cm}|p{2.6cm}|p{2.6cm}|}
+	\caption{Entidades y sus relaciones de acuerdo a la etapa en el ciclo de vida}
+	\label{tab:relaciones-cic-vid-proceso} \\ \hline
+	\textbf{Etapa} & \textbf{Recurso} & \textbf{Insumos} & \textbf{Proceso} & \textbf{Producto} \\ \hline
+	\endfirsthead
+	\hline
+	\multicolumn{5}{| c |}{Continuación} \\ \hline
+	\textbf{Etapa} & \textbf{Recurso} & \textbf{Insumos} & \textbf{Proceso} & \textbf{Producto} \\ \hline
+	\hline
+	\endhead
+	\multicolumn{5}{|c|}{continúa en la página siguiente} \\ \hline
+	\endfoot
+	\endlastfoot
+	\hline
+	\textbf{Modelo} & Descrito por el \emph{Rol} (habilidades) para desarrollar el proceso & Cantidad de referencia del material necesario para obtener el producto & Identificador del proceso; duración estimada y su dependencia con la cantidad a producir, tipo de proceso (discreto, continuo, híbrido) & Denominación del producto o servicio y propiedades \\ \hline
+	\textbf{Programa de Ejecución} & Actores que van a realizar el proceso (ordenes de trabajo) & Selección de los materiales, ubicación, fechas de traslado, unidad de destino & Secuencia esperada de actividades con fechas de inicio y finalización, parametrización de las mismas & Cantidad a ser obtenida, calidad esperada, fecha de disponibilidad del producto \\ \hline
+	\textbf{Ejecución} & Registro del actor, fallas en la ejecución & Registro de los insumos & Supervisión del proceso, registro de los valores de invariantes, eventos. 
+	& Registro del producto / servicio obtenido \\ \hline 
+	\textbf{Evaluación} & Determinación del rendimiento del actor respecto a los históricos & Evaluación de los insumos utilizados & Evaluación del rendimiento, costo, fallos del proceso & Control de la calidad del producto / servicio \\ \hline 
+\end{longtable}
+
+
+
+\subsubsection{Procesos, subprocesos en un sistema de producción}
+
+En un proceso, cada paso o sub-proceso del proceso tiene un inicio, una duración y un fin. La duración total del proceso depende de la evolución del mismo --camino seguido seguido sobre la red-- y de las duraciones en cada paso del camino. La evolución interna del paso puede ser considerada como: $i)$ discreta, esto es el estado que la representa permanece constante o tiene saltos discretos; $ii)$ continua, donde su evolución puede ser descrita usando ecuaciones diferenciales o; $iii)$ híbrida, esto es un conjunto de pasos discretos regidos por una dinámica a eventos, y cada paso tiene una dinámica continua. Un paso se puede a su vez un proceso, por lo tanto, va a tener una dinámica con sus reglas, un inicio y un fin. 
+
+
+\subsection{Relación entre Producto y el Recurso a través del Servicio}
+
+El \emph{Producto} tal como fue descrito en la sub-sección \ref{ss:elproducto} se obtiene en una o más etapas dependiendo del \emph{modelo de producto} utilizado. Las etapas, denominadas \emph{Segmento de Producto} en ISA--95 \parencite{ISA-952000}, corresponden a la ejecución de un \emph{servicio} que es prestado por un \emph{Recurso Autónomo}. El modelo del producto refiere a la especificación de un conjunto de servicios y su secuencia de ejecución para grupos de insumos y partes del producto hasta tener el producto final. Los servicios son ofertados por recursos autónomos.  
+
+En la Figura \ref{fig:relaciondetallada} se muestra la relación Producto -- Proceso -- Recurso a través del Servicio. El desacoplamiento de Producto y Recurso facilita la descripción de los tres elementos principales de la producción a la vez que permite la implementación de algoritmos de planificación creándose para cada solicitud de producción una descripción completa del proceso de producción especificando todos los pasos del proceso global, los recursos utilizados.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figurasProceso/ProductoServicioRecurso}
+	\caption{Relación Producto Recurso mediante el Servicio}
+	\label{fig:productoserviciorecurso}
+\end{figure}
+
+Un \textbf{producto} \emph{seObtieneUsando} un \textbf{ModeloProducto}. El \textbf{ModeloProducto} \emph{tiene} un \textbf{MétodoModeloProducto}. Formalmente, el \textbf{MétodoModeloProducto} es un Sistema Dinámico a Eventos Discretos. El \textbf{MétodoModeloProducto} \emph{tiene} \textbf{Etapa(s)}. Una \textbf{Etapa} \emph{esRealizadaUsando} un \textbf{ServiciodeManufactura}. Un \textbf{Recurso} \emph{provee / suministra} \textbf{ServicioDeManufactura}. La fabricación de un \textbf{Lote de Producto} \emph{esRealizadoPor} un \textbf{Recurso} que \emph{provee} el \textbf{servicio} \emph{necesario} en una \textbf{etapa}.
+
+EL proceso de planificación / programación de la producción utiliza la definición del producto y la información de los recursos con sus capacidades y disponibilidad para generar las órdenes de producción y órdenes de trabajo para los diferentes lotes de producción. 
+
+En la jerarquía de activos de la empresa de producción, la unidad de producción contiene las diferentes unidades, lineas, celdas de trabajo y es la responsable de la coordinación de las actividades de producción, la gestión de los recursos, operaciones de mantenimiento, manejo de almacenes y que serán explicadas en la siguiente sección. 
+
+
+
+\section{Interacción Procesos de Producción - Procesos del Negocio}
+\label{sec:interaccion-produccion-negocio}
+
+La ontología propuesta, con el \emph{Servicio} como elemento articulador, establece el vocabulario común y la estructura semántica necesaria para lograr la interoperabilidad entre los procesos de piso de planta (producción) y los procesos de negocio (gestión). Esta interacción es bidireccional y constituye el núcleo de un sistema MOM/MES integrado y eficaz.
+
+
+\subsection{Flujo Descendente: De la Planificación a la Ejecución}
+
+Los procesos de negocio (e.g., gestión de ventas, planificación maestra) generan \textbf{Requerimientos de Producción}. Estas órdenes, que son entidades del dominio de negocio, deben traducirse en acciones ejecutables en el dominio físico. La ontología actúa como el traductor:
+\begin{enumerate}
+	\item La \textbf{Requerimiento de Producción} se descompone en una secuencia de \textbf{Servicios} requeridos, según el \textbf{Modelo del Producto}.
+	\item El sistema de planificación (MOM), utilizando el \textbf{Gemelo Digital} del producto y conocimiento de las capacidades de los \textbf{Recursos} autónomos disponibles, asigna cada servicio a un recurso específico, generando una \textbf{Orden de Producción} que se incorpora al \textbf{Plan de Ejecución}.
+	\item Esta Orden de producción contiene un conjunto de \textbf{Órdenes de Trabajo} específicas (consignas, setpoints, recetas) que son enviadas a los correspondientes \textbf{Holones de Recursos} para su ejecución autónoma.
+\end{enumerate}
+Este flujo asegura que los objetivos estratégicos del negocio se transformen precisamente en acciones tácticas y operativas.
+
+En la Figura \ref{fig:productoserviciorecurso} se mostraban las relaciones entre Producto, recurso y servicio y los objetos de negocio. Un \emph{Requerimiento de Producto} especifica un \emph{Producto} que es necesario y que se obtiene mediante una \emph{Orden de Producción}. Mediante una \emph{Orden de Producción} \emph{seObtiene} un \emph{Lote} de Producto \emph{utilizando} \emph{Recursos} \emph{especificados} en una \emph{Orden de Trabajo}.  
+
+
+\subsection{Flujo Ascendente: De la Ejecución a la Toma de Decisiones}
+
+La ejecución en el piso de planta genera una gran cantidad de datos en tiempo real. La ontología proporciona el contexto para transformar estos datos en información accionable para los procesos de negocio:
+\begin{enumerate}
+	\item Los \textbf{Holones de Recursos} reportan su estado (OEE, disponibilidad, avance de órdenes) y el estado de la \textbf{Ejecución} (variables de proceso, calidad, eventos).
+	\item El \textbf{Gemelo Digital} se actualiza con esta información, reflejando el estado real del sistema productivo.
+	\item Los procesos de negocio consumen esta información para:
+	\begin{itemize}
+		\item \textbf{Monitoreo en Tiempo Real:} Dashboards para seguimiento de KPIs (OTD, calidad).
+		\item \textbf{Replanificación Automática:} Ante perturbaciones (fallas, retrasos), el sistema puede simular escenarios en el gemelo y recalcular planes factibles, notificando a los sistemas de negocio (ERP) sobre nuevos tiempos de entrega estimados.
+		\item \textbf{Análisis y Optimización:} Los datos históricos (\textbf{Historia}) se utilizan para mejorar los modelos de proceso, ajustar políticas de mantenimiento y optimizar la planificación futura.
+	\end{itemize}
+\end{enumerate}
+Este flujo ascendente cierra el ciclo, permitiendo que la empresa sea ágil y responda basándose en el estado real de la producción, no en supuestos.
+
+\subsection{Mecanismos de Coordinación e Interoperabilidad}
+
+La interacción se materializa a través de mecanismos de coordinación basados en los principios de sistemas multi-agente (holones):
+\begin{itemize}
+	\item \textbf{Negociación:} Los recursos autónomos pueden negociar la asignación de servicios basedo en su estado interno y costos.
+	\item \textbf{Sincronización:} Los flujos de material e información entre recursos se coordinan para mantener la continuidad del proceso global (e.g., un recurso notifica a otro cuando un lote está listo para la siguiente etapa).
+	\item \textbf{Gestión de Excepciones:} Eventos inesperados (fallas, calidad fuera de especificación) se propagan automáticamente, disparando procesos de negocio específicos (e.g., creación automática de una orden de mantenimiento en el ERP, notificación al supervisor).
+\end{itemize}
+La ontología asegura que la semántica de estos mensajes e interacciones sea comprendida por todos los sistemas involucrados, desde el PLC hasta el ERP, garantizando una interoperabilidad verdadera.
+
+\subsection{Conclusión de la Interacción}
+
+La ontología presentada no es solo un modelo de datos estático; es el andamiaje para un \textbf{sistema de feedback adaptativo continuo}. Al definir claramente las entidades, sus estados y sus relaciones, permite la traducción automática entre la estrategia de negocio y la ejecución física, y viceversa. Esto convierte a la fábrica en un sistema cognitivo capaz de autoorganizarse y optimizarse para alcanzar sus objetivos de manera resiliente, cumpliendo así la promesa de la Industria 4.0 y sentando las bases para la implementación de su sistema MOM.
+
+\section{Conclusión}
+
+En resumen, el desarrollo de la ontología presentado en este capítulo constituye el pilar conceptual del sistema. Este modelo formal, que define de manera inequívoca el Producto, el Proceso, el Recurso y sus interacciones a través de Servicios, trasciende el mero ejercicio académico. Su propósito fundamental es servir como la especificación semántica para el diseño de una arquitectura de Tecnologías de la Información (IT) que se acople de forma nativa y coherente con las Tecnologías de Operación (OT) en el piso de planta.
+
+
+Esta ontología es el puente que conecta el mundo abstracto de la planificación y la gestión (IT) con el mundo físico de la producción (OT). Al proporcionar un lenguaje y una estructura de datos comunes, permite que los sistemas de negocio y los sistemas de control de máquinas hablen el mismo idioma, habilitando así la automatización integrada de la empresa. Con esta base semántica establecida, el siguiente paso es delinear la arquitectura de sistemas de información que utilizará esta ontología para orquestar las operaciones de manera inteligente y autónoma.

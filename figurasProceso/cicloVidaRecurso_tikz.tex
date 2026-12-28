@@ -1,0 +1,156 @@
+% Figura: Ciclo de Vida del Recurso (TikZ nativo)
+% Reemplaza a figurasProceso/cicloVidaRecurso.svg y figurasProceso/cicloVidaRecurso.pdf
+\begin{tikzpicture}[
+    font=\sffamily,
+    >=latex,
+    stage/.style={
+        draw=blue!80!black,
+        fill=blue!12,
+        rounded corners=3pt,
+        line width=0.9pt,
+        inner sep=4pt,
+        text width=2.2cm,
+        minimum height=1.6cm,
+        align=center,
+        font=\sffamily\footnotesize
+    },
+    humannode/.style={
+        draw=purple!70!black,
+        fill=purple!8,
+        rounded corners=3pt,
+        line width=0.7pt,
+        inner sep=3pt,
+        text width=2.2cm,
+        minimum height=1.2cm,
+        align=center,
+        font=\sffamily\scriptsize
+    },
+    physnode/.style={
+        draw=teal!70!black,
+        fill=teal!8,
+        rounded corners=3pt,
+        line width=0.7pt,
+        inner sep=3pt,
+        text width=2.2cm,
+        minimum height=1.2cm,
+        align=center,
+        font=\sffamily\scriptsize
+    },
+    lanebadge/.style={
+        draw=none,
+        rounded corners=2pt,
+        font=\sffamily\bfseries\scriptsize,
+        inner sep=4pt,
+        align=right
+    },
+    flowarrow/.style={
+        ->,
+        line width=1.3pt,
+        draw=blue!80!black
+    },
+    vlink/.style={
+        draw=gray!50,
+        line width=0.7pt,
+        densely dotted
+    }
+]
+
+    % Coordenadas horizontales para las 5 etapas
+    % Ancho total ~ 13cm
+    \def\xone{-4.8}
+    \def\xtwo{-2.4}
+    \def\xthree{0.0}
+    \def\xfour{2.4}
+    \def\xfive{4.8}
+
+    % Alturas
+    \def\yhuman{1.7}
+    \def\ymid{0.0}
+    \def\yphys{-1.7}
+
+    % Badges de Carriles a la izquierda
+    \node[lanebadge, text=purple!90!black, anchor=east] at (-6.1, \yhuman) {Talento\\Humano};
+    \node[lanebadge, text=blue!90!black, anchor=east] at (-6.1, \ymid) {Ciclo Ontol\'ogico\\del Recurso};
+    \node[lanebadge, text=teal!90!black, anchor=east] at (-6.1, \yphys) {Activos\\F\'{\i}sicos};
+
+    % ================= FILA 1: TALENTO HUMANO =================
+    \node[humannode] (h1) at (\xone, \yhuman) {
+        \textbf{Incorporaci\'on}\\
+        Contrataci\'on y bienvenida
+    };
+    \node[humannode] (h2) at (\xtwo, \yhuman) {
+        \textbf{Asignaci\'on}\\
+        \textbf{estrat\'egica}\\
+        Puesto y competencias
+    };
+    \node[humannode] (h3) at (\xthree, \yhuman) {
+        \textbf{Desempe\~no}\\
+        Ejecuci\'on de tareas asignadas
+    };
+    \node[humannode] (h4) at (\xfour, \yhuman) {
+        \textbf{Desarrollo}\\
+        Capacitaci\'on, bienestar y descanso
+    };
+    \node[humannode] (h5) at (\xfive, \yhuman) {
+        \textbf{Conclusi\'on}\\
+        Transici\'on / Retiro laboral
+    };
+
+    % ================= FILA 2: EJE CENTRAL (ONTOLOGÍA) =================
+    \node[stage] (s1) at (\xone, \ymid) {
+        \textbf{Requerimiento}\\
+        \textbf{del Recurso}
+    };
+    \node[stage] (s2) at (\xtwo, \ymid) {
+        \textbf{Establecimiento}\\
+        \textbf{del Rol}
+    };
+    \node[stage, fill=blue!20] (s3) at (\xthree, \ymid) {
+        \textbf{Planificaci\'on,}\\
+        \textbf{Programaci\'on y}\\
+        \textbf{Ejecuci\'on}
+    };
+    \node[stage] (s4) at (\xfour, \ymid) {
+        \textbf{Seguimiento}\\
+        \textbf{del Recurso}
+    };
+    \node[stage] (s5) at (\xfive, \ymid) {
+        \textbf{Desincorporaci\'on}
+    };
+
+    % ================= FILA 3: ACTIVOS FÍSICOS =================
+    \node[physnode] (p1) at (\xone, \yphys) {
+        \textbf{Adquisici\'on}\\
+        Compra / Construcci\'on de l\'{\i}nea/unidad
+    };
+    \node[physnode] (p2) at (\xtwo, \yphys) {
+        \textbf{Ubicaci\'on}\\
+        Instalaci\'on en planta
+    };
+    \node[physnode] (p3) at (\xthree, \yphys) {
+        \textbf{Operaci\'on}\\
+        Producci\'on y transformaci\'on
+    };
+    \node[physnode] (p4) at (\xfour, \yphys) {
+        \textbf{Mantenimiento}\\
+        Preventivo, correctivo y ajustes
+    };
+    \node[physnode] (p5) at (\xfive, \yphys) {
+        \textbf{Reemplazo}\\
+        Disposici\'on, baja o reciclaje
+    };
+
+    % ================= FLECHAS HORIZONTALES =================
+    \draw[flowarrow] (s1) -- (s2);
+    \draw[flowarrow] (s2) -- (s3);
+    \draw[flowarrow] (s3) -- (s4);
+    \draw[flowarrow] (s4) -- (s5);
+
+    % ================= ENLACES VERTICALES SUTILES =================
+    \draw[vlink] (h1) -- (s1); \draw[vlink] (s1) -- (p1);
+    \draw[vlink] (h2) -- (s2); \draw[vlink] (s2) -- (p2);
+    \draw[vlink] (h3) -- (s3); \draw[vlink] (s3) -- (p3);
+    \draw[vlink] (h4) -- (s4); \draw[vlink] (s4) -- (p4);
+    \draw[vlink] (h5) -- (s5); \draw[vlink] (s5) -- (p5);
+
+\end{tikzpicture}

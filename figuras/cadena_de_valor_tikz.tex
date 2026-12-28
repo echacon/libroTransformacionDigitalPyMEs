@@ -1,0 +1,85 @@
+% Figura: Cadena de Valor (TikZ nativo)
+% Reemplaza a cadenaDeValor.svg / cadenaDeValor.pdf
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=latex,
+    stage/.style={
+        draw=blue!60!black,
+        top color=blue!10,
+        bottom color=blue!20,
+        rounded corners=2pt,
+        minimum width=2.4cm,
+        minimum height=0.9cm,
+        align=center,
+        font=\sffamily\bfseries\footnotesize
+    },
+    funclabel/.style={
+        align=right,
+        anchor=east,
+        font=\sffamily\bfseries\footnotesize,
+        text=black!85
+    },
+    gridline/.style={
+        draw=black!25,
+        dashed,
+        line width=0.5pt
+    },
+    solidgrid/.style={
+        draw=black!40,
+        line width=0.6pt
+    },
+    dot/.style={
+        circle,
+        fill=blue!80!black,
+        draw=black,
+        line width=0.5pt,
+        inner sep=0pt,
+        minimum size=5.5pt
+    }
+]
+
+    % Definición de etapas horizontales (Columnas x = 1..5)
+    \node[stage] (col1) at (0, 0) {Recepci\'on\\Mat. Prima};
+    \node[stage] (col2) at (2.7, 0) {Almac\'en\\Mat. Prima};
+    \node[stage] (col3) at (5.4, 0) {Producci\'on};
+    \node[stage] (col4) at (8.1, 0) {Almac\'en\\Prod. Term.};
+    \node[stage] (col5) at (10.8, 0) {Distribuci\'on};
+
+    % Flechas conectoras entre etapas del flujo primario
+    \foreach \i/\j in {col1/col2, col2/col3, col3/col4, col4/col5} {
+        \draw[->, very thick, blue!70!black] (\i.east) -- (\j.west);
+    }
+
+    % Definición de áreas funcionales (Filas y = -1 .. -5)
+    \node[funclabel] (row1) at (-1.6, -1.0) {Mercadeo};
+    \node[funclabel] (row2) at (-1.6, -1.9) {Finanzas};
+    \node[funclabel] (row3) at (-1.6, -2.8) {I\,\&\,D};
+    \node[funclabel] (row4) at (-1.6, -3.7) {Producci\'on};
+    \node[funclabel] (row5) at (-1.6, -4.6) {Gerencia};
+
+    % Líneas horizontales de la matriz
+    \foreach \y in {-1.0, -1.9, -2.8, -3.7, -4.6} {
+        \draw[solidgrid] (-1.4, \y) -- (12.0, \y);
+    }
+
+    % Líneas verticales de la matriz
+    \foreach \x in {0, 2.7, 5.4, 8.1, 10.8} {
+        \draw[gridline] (\x, -0.5) -- (\x, -5.0);
+    }
+    \draw[solidgrid] (-1.4, -0.5) -- (-1.4, -5.0);
+    \draw[solidgrid] (12.0, -0.5) -- (12.0, -5.0);
+
+    % Puntos de interacción
+    \node[dot] at (10.8, -1.0) {};
+    \node[dot] at (0, -1.9) {};
+    \node[dot] at (10.8, -1.9) {};
+    \node[dot] at (2.7, -2.8) {};
+    \node[dot] at (5.4, -2.8) {};
+    \node[dot] at (8.1, -2.8) {};
+    \node[dot] at (0, -3.7) {};
+    \node[dot] at (2.7, -3.7) {};
+    \node[dot] at (5.4, -3.7) {};
+    \node[dot] at (8.1, -3.7) {};
+    \node[dot] at (5.4, -4.6) {};
+
+\end{tikzpicture}

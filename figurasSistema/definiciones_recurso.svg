@@ -1,0 +1,1312 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="195.87828mm"
+   height="150.95035mm"
+   viewBox="0 0 195.87828 150.95035"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   sodipodi:docname="definiciones_recurso.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.72426347"
+     inkscape:cx="305.13758"
+     inkscape:cy="362.43717"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-4"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-7" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-4"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-6"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-6" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-9"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-1"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-9" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-3"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-62" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-2"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-19"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-3" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-0"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-1-6"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-9-9" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5-8"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5-3"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-7" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-4-6"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-13"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-8" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-07"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-5-5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-7-8" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-1-5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-9-8" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5-0"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-1-8"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-9-5" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5-02"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-1-6-9"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-9-9-0" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5-8-5"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-1-6-3"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-9-9-4" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5-8-3"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-1-6-5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-9-9-6" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5-8-35"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-1-6-37"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-9-9-69" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5-8-1"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="ArrowTriangleStylized-7-5-1-6-37-8"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Stylized triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="m 6,0 c -3,1 -7,3 -9,5 0,0 0,-4 2,-5 -2,-1 -2,-5 -2,-5 2,2 6,4 9,5 z"
+         id="path4-0-4-9-9-69-2" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1-8-45-5-8-1-1"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+  </defs>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-24.209767,-23.685054)">
+    <rect
+       style="opacity:0.975637;fill:#ff00ff;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-4"
+       width="30.110701"
+       height="8.0369005"
+       x="51.999199"
+       y="91.074936"
+       ry="0" />
+    <rect
+       style="opacity:0.975637;fill:#00ffff;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-4-7"
+       width="30.110701"
+       height="8.0369005"
+       x="104.72456"
+       y="91.440254"
+       ry="0" />
+    <rect
+       style="opacity:0.975637;fill:#ff8080;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-5"
+       width="30.110701"
+       height="8.0369005"
+       x="50.55249"
+       y="110.75018"
+       ry="0" />
+    <rect
+       style="opacity:0.975637;fill:#ff8080;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-5-4"
+       width="30.110701"
+       height="8.0369005"
+       x="24.409767"
+       y="127.46205"
+       ry="0" />
+    <rect
+       style="opacity:0.975637;fill:#ff8080;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-5-22"
+       width="30.110701"
+       height="8.0369005"
+       x="62.348698"
+       y="127.7293"
+       ry="0" />
+    <rect
+       style="opacity:0.975637;fill:#ff8080;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-5-6"
+       width="30.110701"
+       height="8.0369005"
+       x="105.95679"
+       y="110.75018"
+       ry="0" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7);paint-order:stroke fill markers"
+       d="M 69.852398,48.315225 C 76.549813,45.1179 83.247229,41.920574 89.944648,38.723247"
+       id="path1-4"
+       inkscape:path-effect="#path-effect1-8"
+       inkscape:original-d="m 69.852398,48.315225 c 6.697415,-3.197326 13.394831,-6.394651 20.09225,-9.591978"
+       transform="translate(-4.3452641,21.846783)"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="107.17001"
+       y="46.214062"
+       id="text2"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         style="stroke-width:0.4"
+         x="107.17001"
+         y="46.214062">es_una</tspan></text>
+    <rect
+       style="opacity:0.975637;fill:#ff00ff;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1"
+       width="30.110701"
+       height="8.0369005"
+       x="79.99472"
+       y="31.416975"
+       ry="0" />
+    <rect
+       style="opacity:0.975637;fill:#ff00ff;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8"
+       width="30.110701"
+       height="8.0369005"
+       x="79.62941"
+       y="51.237736"
+       ry="0" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#ff00ff;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="95.034393"
+       y="37.049969"
+       id="text1"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         style="fill:#000000;stroke-width:0.4"
+         x="95.034393"
+         y="37.049969">Entidad</tspan></text>
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized);paint-order:stroke fill markers"
+       d="m 89.944648,51.237734 c 0,-4.171495 0,-8.34299 0,-12.514487"
+       id="path1"
+       inkscape:path-effect="#path-effect1"
+       inkscape:original-d="m 89.944648,51.237734 c 0,-4.171495 0,-8.34299 0,-12.514487"
+       transform="matrix(1,0,0,0.79325951,4.3748024,10.227601)" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="94.628777"
+       y="56.441898"
+       id="text3"><tspan
+         sodipodi:role="line"
+         id="tspan3"
+         style="stroke-width:0.4"
+         x="94.628777"
+         y="56.441898">persistente</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="65.444366"
+       y="116.38316"
+       id="text4"><tspan
+         sodipodi:role="line"
+         id="tspan4"
+         style="stroke-width:0.4"
+         x="65.444366"
+         y="116.38316">Recurso Mat</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="67.034401"
+       y="96.707924"
+       id="text5"><tspan
+         sodipodi:role="line"
+         id="tspan5"
+         style="stroke-width:0.4"
+         x="67.034401"
+         y="96.707924">Ent. Material</tspan></text>
+    <rect
+       style="opacity:0.975637;fill:#ff00ff;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-4-4"
+       width="30.110701"
+       height="8.0369005"
+       x="51.633884"
+       y="70.391129"
+       ry="0" />
+    <rect
+       style="opacity:0.975637;fill:#ff00ff;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-4-4-9"
+       width="30.110701"
+       height="8.0369005"
+       x="105.08988"
+       y="71.110992"
+       ry="0" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-4);paint-order:stroke fill markers"
+       d="M 75.697416,46.85397 C 70.583026,43.778416 65.468635,40.702862 60.354242,37.627306"
+       id="path1-4-0"
+       inkscape:path-effect="#path-effect1-8-4"
+       inkscape:original-d="M 75.697416,46.85397 C 70.583026,43.778416 65.468635,40.702862 60.354242,37.627306"
+       transform="translate(42.137454,23.419686)"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="66.570549"
+       y="75.595291"
+       id="text6"><tspan
+         sodipodi:role="line"
+         id="tspan6"
+         style="stroke-width:0.4"
+         x="66.570549"
+         y="75.595291">Independiente</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="120.11501"
+       y="76.343147"
+       id="text7"><tspan
+         sodipodi:role="line"
+         id="tspan7"
+         style="stroke-width:0.4"
+         x="120.11501"
+         y="76.343147">Específica Dep</tspan></text>
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5);paint-order:stroke fill markers"
+       d="m 80.08118,15.802309 c 0,-3.927952 -10e-7,-7.8559047 -10e-7,-11.783859"
+       id="path1-4-8"
+       inkscape:path-effect="#path-effect1-8-45"
+       inkscape:original-d="m 80.08118,15.802309 c 0,-3.927952 0,-7.8559047 -10e-7,-11.783859"
+       transform="matrix(1.1118916,0,0,0.84451331,-24.17892,76.876865)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-13);paint-order:stroke fill markers"
+       d="m 80.08118,15.802309 c 0,-3.927952 -10e-7,-7.8559047 -10e-7,-11.783859"
+       id="path1-4-8-0"
+       inkscape:path-effect="#path-effect1-8-45-07"
+       inkscape:original-d="m 80.08118,15.802309 c 0,-3.927952 0,-7.8559047 -10e-7,-11.783859"
+       transform="translate(124.73891,70.522015)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-19);paint-order:stroke fill markers"
+       d="m 66.199261,36.625187 c 0,-10.99068 -1e-6,-21.981364 -1e-6,-32.9720507"
+       id="path1-4-8-6"
+       inkscape:path-effect="#path-effect1-8-45-0"
+       inkscape:original-d="m 66.199261,36.625187 c 0,-10.99068 -1e-6,-21.981364 -1e-6,-32.9720507"
+       transform="matrix(1.4550293,0,0,0.52502535,67.414056,71.554157)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-6);paint-order:stroke fill markers"
+       d="m 80.08118,15.802309 c 0,-3.927952 -10e-7,-7.8559047 -10e-7,-11.783859"
+       id="path1-4-8-7"
+       inkscape:path-effect="#path-effect1-8-45-9"
+       inkscape:original-d="m 80.08118,15.802309 c 0,-3.927952 0,-7.8559047 -10e-7,-11.783859"
+       transform="matrix(1.1374083,0,0,0.81357468,28.329606,77.694118)"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="119.81352"
+       y="97.100113"
+       id="text8"><tspan
+         sodipodi:role="line"
+         id="tspan8"
+         style="fill:#000000;stroke-width:0.4"
+         x="119.81352"
+         y="97.100113">Cont. Inform</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="90.369583"
+       y="71.688133"
+       id="text2-1"><tspan
+         sodipodi:role="line"
+         id="tspan2-4"
+         style="stroke-width:0.4"
+         x="90.369583"
+         y="71.688133">es_una</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="120.14126"
+       y="65.31395"
+       id="text2-6"><tspan
+         sodipodi:role="line"
+         id="tspan2-0"
+         style="stroke-width:0.4"
+         x="120.14126"
+         y="65.31395">es_una</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="78.311577"
+       y="85.611649"
+       id="text2-12"><tspan
+         sodipodi:role="line"
+         id="tspan2-6"
+         style="stroke-width:0.4"
+         x="78.311577"
+         y="85.611649">es_una</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="129.71461"
+       y="88.735626"
+       id="text2-4"><tspan
+         sodipodi:role="line"
+         id="tspan2-2"
+         style="stroke-width:0.4"
+         x="129.71461"
+         y="88.735626">es_una</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="155.94865"
+       y="82.135788"
+       id="text2-4-6"><tspan
+         sodipodi:role="line"
+         id="tspan2-2-0"
+         style="stroke-width:0.4"
+         x="155.94865"
+         y="82.135788">es_una</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="120.75238"
+       y="116.41117"
+       id="text9"><tspan
+         sodipodi:role="line"
+         id="tspan9"
+         style="stroke-width:0.4"
+         x="120.75238"
+         y="116.41117">Recurso Inf</tspan></text>
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-1);paint-order:stroke fill markers"
+       d="m 80.08118,15.802309 c 0,-3.927952 -10e-7,-7.8559047 -10e-7,-11.783859"
+       id="path1-4-8-3"
+       inkscape:path-effect="#path-effect1-8-45-5"
+       inkscape:original-d="m 80.08118,15.802309 c 0,-3.927952 0,-7.8559047 -10e-7,-11.783859"
+       transform="matrix(1.1374083,0,0,0.81357468,-26.161043,97.486832)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-1-6);paint-order:stroke fill markers"
+       d="M 76.793357,15.436995 C 75.210332,11.752586 73.627306,8.0681756 72.044279,4.3837637"
+       id="path1-4-8-3-5"
+       inkscape:path-effect="#path-effect1-8-45-5-8"
+       inkscape:original-d="M 76.793357,15.436995 C 75.210331,11.752586 73.627306,8.0681755 72.044279,4.3837637"
+       transform="translate(-23.606181,145.38979)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-3);paint-order:stroke fill markers"
+       d="m 80.08118,15.802309 c 0,-3.927952 -10e-7,-7.8559047 -10e-7,-11.783859"
+       id="path1-4-8-4"
+       inkscape:path-effect="#path-effect1-8-45-2"
+       inkscape:original-d="m 80.08118,15.802309 c 0,-3.927952 0,-7.8559047 -10e-7,-11.783859"
+       transform="matrix(1.1641503,0,0,0.78269802,26.703918,97.458899)"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="131.40419"
+       y="107.34509"
+       id="text2-4-0"><tspan
+         sodipodi:role="line"
+         id="tspan2-2-3"
+         style="stroke-width:0.4"
+         x="131.40419"
+         y="107.34509">es_una</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="74.810196"
+       y="106.61446"
+       id="text2-4-08"><tspan
+         sodipodi:role="line"
+         id="tspan2-2-4"
+         style="stroke-width:0.4"
+         x="74.810196"
+         y="106.61446">es_una</tspan></text>
+    <rect
+       style="opacity:0.975637;fill:#008080;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-5-2"
+       width="30.110701"
+       height="8.0369005"
+       x="150.06294"
+       y="64.328568"
+       ry="0" />
+    <rect
+       style="opacity:0.975637;fill:#008080;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-5-2-2"
+       width="30.110701"
+       height="8.0369005"
+       x="147.87106"
+       y="91.949951"
+       ry="0" />
+    <rect
+       style="opacity:0.975637;fill:#008080;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-5-2-2-3"
+       width="30.110701"
+       height="8.0369005"
+       x="189.77734"
+       y="86.612587"
+       ry="0" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="165.1015"
+       y="69.988426"
+       id="text10"><tspan
+         sodipodi:role="line"
+         id="tspan10"
+         style="fill:#000000;stroke-width:0.4"
+         x="165.1015"
+         y="69.988426">Característica</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="163.02718"
+       y="97.591904"
+       id="text11"><tspan
+         sodipodi:role="line"
+         id="tspan11"
+         style="stroke-width:0.4"
+         x="163.02718"
+         y="97.591904">Autonomía</tspan></text>
+    <rect
+       style="opacity:0.975637;fill:#ff8080;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect1-8-5-67"
+       width="30.110701"
+       height="8.0369005"
+       x="41.419647"
+       y="161.49245"
+       ry="0" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="56.311527"
+       y="167.12544"
+       id="text12"><tspan
+         sodipodi:role="line"
+         id="tspan12"
+         style="stroke-width:0.4"
+         x="56.311527"
+         y="167.12544">Recurso Aut</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="80.328835"
+       y="157.09486"
+       id="text2-4-0-5"><tspan
+         sodipodi:role="line"
+         id="tspan2-2-3-2"
+         style="stroke-width:0.4"
+         x="80.328835"
+         y="157.09486">es_una_agregación</tspan></text>
+    <path
+       style="opacity:0.975637;fill:none;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-5);paint-order:stroke fill markers"
+       d="m 71.907346,164.66676 91.328414,0.73065 v -64.66053"
+       id="path12-0"
+       sodipodi:nodetypes="ccc" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:none;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="109.59409"
+       y="160.37271"
+       id="text13"><tspan
+         sodipodi:role="line"
+         id="tspan13"
+         style="fill:#000000;stroke-width:0.4"
+         x="109.59409"
+         y="160.37271">incluye</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="131.51289"
+       y="166.94835"
+       id="text14"><tspan
+         sodipodi:role="line"
+         id="tspan14"
+         style="stroke-width:0.4"
+         x="131.51289"
+         y="166.94835">tiene_la_característica</tspan></text>
+    <g
+       id="g15"
+       transform="translate(14.97786,-33.608855)">
+      <rect
+         style="opacity:0.975637;fill:#008080;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+         id="rect1-8-5-2-2-4"
+         width="30.110701"
+         height="8.0369005"
+         x="174.09438"
+         y="99.359619"
+         ry="0" />
+      <text
+         xml:space="preserve"
+         style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+         x="189.13181"
+         y="105.01948"
+         id="text15"><tspan
+           sodipodi:role="line"
+           id="tspan15"
+           style="stroke-width:0.4"
+           x="189.13181"
+           y="105.01948">Servicio</tspan></text>
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="204.94095"
+       y="92.789665"
+       id="text16"><tspan
+         sodipodi:role="line"
+         id="tspan16"
+         style="stroke-width:0.4"
+         x="204.94095"
+         y="92.789665">Serv. xxx</tspan></text>
+    <path
+       style="opacity:0.975637;fill:none;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-5-5);paint-order:stroke fill markers"
+       d="m 72.640471,167.8565 133.339489,0.36534 1.82656,-71.601492"
+       id="path12-0-2"
+       sodipodi:nodetypes="ccc" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="181.92618"
+       y="173.524"
+       id="text17"><tspan
+         sodipodi:role="line"
+         id="tspan17"
+         style="stroke-width:0.4"
+         x="181.92618"
+         y="173.524">puede_prestar_el_servicio</tspan></text>
+    <g
+       id="g1"
+       transform="translate(9.1328413,-7.6715867)">
+      <rect
+         style="opacity:0.975637;fill:#008080;stroke:#000000;stroke-width:0.259876;stroke-dasharray:1.55925, 1.55925;paint-order:stroke fill markers"
+         id="rect1-8-5-2-8"
+         width="22.579239"
+         height="4.5238881"
+         x="141.58507"
+         y="55.727516"
+         ry="0" />
+      <rect
+         style="opacity:0.975637;fill:#ff00ff;stroke:#000000;stroke-width:0.267709;stroke-dasharray:1.60625, 1.60625;paint-order:stroke fill markers"
+         id="rect1-8-4-4-0"
+         width="22.206091"
+         height="4.8813691"
+         x="141.77165"
+         y="31.490496"
+         ry="0" />
+      <text
+         xml:space="preserve"
+         style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+         x="172.61186"
+         y="35.966053"
+         id="text18"><tspan
+           sodipodi:role="line"
+           id="tspan18"
+           style="stroke-width:0.4"
+           x="172.61186"
+           y="35.966053">BFO</tspan></text>
+      <rect
+         style="opacity:0.975637;fill:#00ffff;stroke:#000000;stroke-width:0.257835;stroke-dasharray:1.54701, 1.54701;paint-order:stroke fill markers"
+         id="rect1-8-4-7-2"
+         width="22.215965"
+         height="4.525929"
+         x="141.76671"
+         y="39.260536"
+         ry="0" />
+      <text
+         xml:space="preserve"
+         style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+         x="171.62769"
+         y="44.002953"
+         id="text19"><tspan
+           sodipodi:role="line"
+           id="tspan19"
+           style="stroke-width:0.4"
+           x="171.62769"
+           y="44.002953">IOF</tspan></text>
+      <rect
+         style="opacity:0.975637;fill:#ff8080;stroke:#000000;stroke-width:0.247572;stroke-dasharray:1.48543, 1.48543;paint-order:stroke fill markers"
+         id="rect1-8-5-3"
+         width="22.226229"
+         height="4.1708779"
+         x="141.76158"
+         y="49.096024"
+         ry="0" />
+      <text
+         xml:space="preserve"
+         style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+         x="175.65508"
+         y="58.615498"
+         id="text20"><tspan
+           sodipodi:role="line"
+           id="tspan20"
+           style="stroke-width:0.4"
+           x="175.65508"
+           y="58.615498">Propios</tspan></text>
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="39.55357"
+       y="133.12303"
+       id="text21"><tspan
+         sodipodi:role="line"
+         id="tspan21"
+         style="stroke-width:0.4"
+         x="39.55357"
+         y="133.12303">Artefacto</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.5861px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       x="77.261848"
+       y="132.96257"
+       id="text22"><tspan
+         sodipodi:role="line"
+         id="tspan22"
+         style="stroke-width:0.4"
+         x="77.261848"
+         y="132.96257">Operador</tspan></text>
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-1-5);paint-order:stroke fill markers"
+       d="M 87.147157,14.006217 C 93.67783,11.125985 100.2085,8.2457537 106.73918,5.3655187"
+       id="path1-4-8-3-4"
+       inkscape:path-effect="#path-effect1-8-45-5-0"
+       inkscape:original-d="M 87.147157,14.006217 C 93.67783,11.125985 100.2085,8.2457525 106.73918,5.3655187"
+       transform="matrix(1.1374083,0,0,0.81357468,-61.593643,115.34787)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-1-8);paint-order:stroke fill markers"
+       d="M 84.898891,13.557195 C 83.292987,10.377614 81.687084,7.1980328 80.081179,4.01845"
+       id="path1-4-8-3-7"
+       inkscape:path-effect="#path-effect1-8-45-5-02"
+       inkscape:original-d="M 84.898891,13.557195 C 83.292988,10.377614 81.687084,7.1980326 80.081179,4.01845"
+       transform="matrix(1.1374083,0,0,0.81357468,-20.583227,116.11876)"
+       sodipodi:nodetypes="cc" />
+    <rect
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect22"
+       width="5.1143913"
+       height="5.1143913"
+       x="-68.946892"
+       y="136.69441"
+       transform="rotate(-43.39571)" />
+    <rect
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect22-2"
+       width="5.1143913"
+       height="5.1143913"
+       x="-48.806175"
+       y="157.19775"
+       transform="rotate(-43.39571)"
+       inkscape:transform-center-x="9.201545"
+       inkscape:transform-center-y="6.9409597" />
+    <rect
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       id="rect22-2-3"
+       width="5.1143913"
+       height="5.1143913"
+       x="-31.663233"
+       y="171.51576"
+       transform="rotate(-43.39571)"
+       inkscape:transform-center-x="9.201545"
+       inkscape:transform-center-y="6.9409597" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-1-6-9);paint-order:stroke fill markers"
+       d="M 80.08118,15.802309 C 77.767527,12.604984 75.453874,9.4076587 73.14022,6.210332"
+       id="path1-4-8-3-5-0"
+       inkscape:path-effect="#path-effect1-8-45-5-8-5"
+       inkscape:original-d="M 80.08118,15.802309 C 77.767527,12.604984 75.453874,9.4076587 73.14022,6.210332"
+       transform="translate(-34.033177,130.12995)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-1-6-3);paint-order:stroke fill markers"
+       d="M 80.08118,15.802309 C 70.704798,12.361442 61.328415,8.9205739 51.952028,5.4797047"
+       id="path1-4-8-3-5-9"
+       inkscape:path-effect="#path-effect1-8-45-5-8-3"
+       inkscape:original-d="M 80.08118,15.802309 C 70.704798,12.361442 61.328415,8.9205739 51.952028,5.4797047"
+       transform="translate(-6.0423643,130.27227)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-1-6-5);paint-order:stroke fill markers"
+       d="M 80.08118,15.802309 C 86.900366,12.604984 93.719553,9.4076576 100.53874,6.210332"
+       id="path1-4-8-3-5-7"
+       inkscape:path-effect="#path-effect1-8-45-5-8-35"
+       inkscape:original-d="M 80.08118,15.802309 C 86.900366,12.604984 93.719554,9.4076587 100.53874,6.210332"
+       transform="translate(-30.084622,130.67785)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7);paint-order:stroke fill markers"
+       d="M 78.116326,145.3345 119.39677,119.03192"
+       id="path22" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;paint-order:stroke fill markers"
+       d="M 96.016696,144.96918 54.370939,135.47103"
+       id="path23" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7);paint-order:stroke fill markers"
+       d="M 99.304517,145.3345 79.577581,135.83634"
+       id="path24" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized);paint-order:stroke fill markers"
+       d="m 101.13109,145.3345 28.49446,-26.6679"
+       id="path25" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-1-6-37);paint-order:stroke fill markers"
+       d="M 78.254612,16.532936 C 83.612544,13.21384 88.970477,9.8947435 94.328412,6.5756456"
+       id="path1-4-8-3-5-09"
+       inkscape:path-effect="#path-effect1-8-45-5-8-1"
+       inkscape:original-d="M 78.254612,16.532936 C 83.612544,13.21384 88.970477,9.8947437 94.328412,6.5756456"
+       transform="translate(-19.144078,144.29519)"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="opacity:0.975637;fill:#000000;stroke:#000000;stroke-width:0.4;stroke-dasharray:2.4, 2.4;marker-end:url(#ArrowTriangleStylized-7-5-1-6-37-8);paint-order:stroke fill markers"
+       d="M 78.254612,16.532936 C 87.630993,12.604984 97.007376,8.6770309 106.38376,4.7490773"
+       id="path1-4-8-3-5-09-2"
+       inkscape:path-effect="#path-effect1-8-45-5-8-1-1"
+       inkscape:original-d="M 78.254612,16.532936 C 87.630993,12.604984 97.007376,8.6770315 106.38376,4.7490773"
+       transform="translate(-9.9555639,144.66519)"
+       sodipodi:nodetypes="cc" />
+  </g>
+</svg>

@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="162.48204mm"
+   height="86.614021mm"
+   viewBox="0 0 162.48204 86.614021"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   sodipodi:docname="arquitecturaHolon.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.72426347"
+     inkscape:cx="350.70111"
+     inkscape:cy="387.29"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <marker
+       style="overflow:visible"
+       id="DartArrow"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect17"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect1"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-6"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-0" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect17-0"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <marker
+       style="overflow:visible"
+       id="DartArrow-6-4"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6-0-0" />
+    </marker>
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect17-0-8"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+  </defs>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-12.067348,-46.194833)">
+    <g
+       id="g4">
+      <rect
+         style="opacity:0.522305;fill:#ff7f2a;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+         id="rect1"
+         width="44.568264"
+         height="24.84133"
+         x="46.925465"
+         y="46.394833" />
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#ff5555;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+         x="69.191505"
+         y="60.642067"
+         id="text1"><tspan
+           sodipodi:role="line"
+           id="tspan1"
+           style="font-size:4.93889px;fill:#ff0000;stroke-width:0.4"
+           x="69.191505"
+           y="60.642067">Cabeza</tspan></text>
+      <rect
+         style="opacity:0.522305;fill:#ff9955;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+         id="rect2"
+         width="2.1918824"
+         height="11.690039"
+         x="69.240944"
+         y="71.23616" />
+      <rect
+         style="opacity:0.522305;fill:#ff9955;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+         id="rect3"
+         width="44.968262"
+         height="49.682659"
+         x="46.725464"
+         y="82.926193" />
+      <text
+         xml:space="preserve"
+         style="font-size:4.9389px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#ff9955;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+         x="70.305534"
+         y="78.848862"
+         id="text3"><tspan
+           sodipodi:role="line"
+           id="tspan3"
+           style="fill:#d35f5f;stroke-width:0.4"
+           x="70.305534"
+           y="78.848862">Cuello</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.9389px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#d35f5f;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+         x="67.913651"
+         y="109.07459"
+         id="text4"><tspan
+           sodipodi:role="line"
+           id="tspan4"
+           style="fill:#ff2a2a;stroke-width:0.4"
+           x="67.913651"
+           y="109.07459">Cuerpo</tspan></text>
+    </g>
+    <g
+       id="g16"
+       transform="translate(-8.402214,11.005249)">
+      <g
+         id="g4-0"
+         transform="translate(91.05787,-11.005249)">
+        <rect
+           style="opacity:0.522305;fill:#ff7f2a;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+           id="rect1-6"
+           width="44.568264"
+           height="24.84133"
+           x="46.925465"
+           y="46.394833" />
+        <text
+           xml:space="preserve"
+           style="font-size:4.93889px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#ff5555;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+           x="69.191505"
+           y="60.642067"
+           id="text1-6"><tspan
+             sodipodi:role="line"
+             id="tspan1-0"
+             style="font-size:4.93889px;fill:#ff0000;stroke-width:0.4"
+             x="69.191505"
+             y="60.642067">Cabeza</tspan></text>
+        <rect
+           style="opacity:0.522305;fill:#ff9955;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+           id="rect2-5"
+           width="2.1918824"
+           height="11.690039"
+           x="69.240944"
+           y="71.23616" />
+        <rect
+           style="opacity:0.522305;fill:#ff9955;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+           id="rect3-3"
+           width="44.968262"
+           height="49.682659"
+           x="46.725464"
+           y="82.926193" />
+        <text
+           xml:space="preserve"
+           style="font-size:4.9389px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#ff9955;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+           x="70.305534"
+           y="78.848862"
+           id="text3-5"><tspan
+             sodipodi:role="line"
+             id="tspan3-0"
+             style="fill:#d35f5f;stroke-width:0.4"
+             x="70.305534"
+             y="78.848862">Cuello</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-size:4.9389px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#d35f5f;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+           x="67.913651"
+           y="109.07459"
+           id="text4-5"><tspan
+             sodipodi:role="line"
+             id="tspan4-1"
+             style="fill:#ff2a2a;stroke-width:0.4"
+             x="67.913651"
+             y="109.07459">Cuerpo</tspan></text>
+      </g>
+    </g>
+    <g
+       id="g17"
+       transform="translate(-81.830258,3.919263)">
+      <text
+         xml:space="preserve"
+         style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#000000;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+         x="110.09972"
+         y="99.365318"
+         id="text5"><tspan
+           sodipodi:role="line"
+           style="font-size:4.23333px;stroke-width:0.4"
+           x="110.09972"
+           y="99.365318"
+           id="tspan7">Ejecución de las </tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.23333px;stroke-width:0.4"
+           x="110.09972"
+           y="103.59865"
+           id="tspan8">tareas físicas</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#000000;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+         x="110.11729"
+         y="78.112831"
+         id="text9"><tspan
+           sodipodi:role="line"
+           style="stroke-width:0.4"
+           x="110.11729"
+           y="78.112831"
+           id="tspan11">Comunicación</tspan><tspan
+           sodipodi:role="line"
+           style="stroke-width:0.4"
+           x="110.11729"
+           y="82.346161"
+           id="tspan12">cabeza - cuerpo</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#000000;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+         x="110.11626"
+         y="57.616886"
+         id="text13"><tspan
+           sodipodi:role="line"
+           id="tspan13"
+           style="stroke-width:0.4"
+           x="110.11626"
+           y="57.616886">Sistema de toma</tspan><tspan
+           sodipodi:role="line"
+           style="stroke-width:0.4"
+           x="110.11626"
+           y="61.850216"
+           id="tspan15">de decisiones</tspan></text>
+    </g>
+    <path
+       style="opacity:0.522305;fill:#000000;stroke:#000000;stroke-width:0.4;marker-start:url(#DartArrow);marker-end:url(#DartArrow);paint-order:stroke fill markers"
+       d="m 91.493728,58.815496 c 12.695792,0 25.391592,0 38.087392,0"
+       id="path17"
+       inkscape:path-effect="#path-effect17"
+       inkscape:original-d="m 91.493728,58.815496 c 12.695792,0 25.391592,0 38.087392,0" />
+    <path
+       style="opacity:0.522305;fill:#000000;stroke:#000000;stroke-width:0.4;marker-start:url(#DartArrow-6);marker-end:url(#DartArrow-6);paint-order:stroke fill markers"
+       d="m 91.493728,58.815496 c 12.695792,0 25.391592,0 38.087392,0"
+       id="path17-2"
+       inkscape:path-effect="#path-effect17-0"
+       inkscape:original-d="m 91.493728,58.815496 c 12.695792,0 25.391592,0 38.087392,0"
+       transform="translate(0,31.727823)" />
+    <path
+       style="opacity:0.522305;fill:#000000;stroke:#000000;stroke-width:0.4;marker-start:url(#DartArrow-6-4);marker-end:url(#DartArrow-6-4);paint-order:stroke fill markers"
+       d="m 91.493728,58.815496 c 12.695792,0 25.391592,0 38.087392,0"
+       id="path17-2-9"
+       inkscape:path-effect="#path-effect17-0-8"
+       inkscape:original-d="m 91.493728,58.815496 c 12.695792,0 25.391592,0 38.087392,0"
+       transform="translate(0,63.455646)" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#000000;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+       x="110.54156"
+       y="51.509228"
+       id="text17"><tspan
+         sodipodi:role="line"
+         id="tspan17"
+         style="stroke-width:0.4"
+         x="110.54156"
+         y="51.509228">Negociación</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.4"
+         x="110.54156"
+         y="55.742558"
+         id="tspan18">entre iguales</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#000000;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+       x="110.58807"
+       y="88.821869"
+       id="text19"><tspan
+         sodipodi:role="line"
+         id="tspan19"
+         style="stroke-width:0.4"
+         x="110.58807"
+         y="88.821869">Sincronización</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.522305;fill:#000000;stroke:#000000;stroke-width:0.4;paint-order:stroke fill markers"
+       x="110.57773"
+       y="121.06196"
+       id="text20"><tspan
+         sodipodi:role="line"
+         id="tspan20"
+         style="stroke-width:0.4"
+         x="110.57773"
+         y="121.06196">Transferencia</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.4"
+         x="110.57773"
+         y="125.29529"
+         id="tspan21">productos</tspan></text>
+  </g>
+</svg>

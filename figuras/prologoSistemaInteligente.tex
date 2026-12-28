@@ -1,0 +1,51 @@
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small\sffamily,
+    block/.style={
+        rectangle,
+        draw=blue!80!black,
+        fill=blue!5!white,
+        thick,
+        rounded corners=2pt,
+        align=center,
+        inner sep=6pt,
+        minimum width=3.2cm,
+        minimum height=1.3cm,
+        font=\small\bfseries\sffamily
+    },
+    line/.style={
+        draw=black!85,
+        thick,
+        ->
+    },
+    lbl/.style={
+        font=\footnotesize\bfseries\sffamily,
+        fill=white,
+        inner sep=2pt
+    }
+]
+
+    % Nodos principales
+    \node[block] (decision) at (0, 3.2) {Toma de\\decisiones};
+    \node[block] (modelo) at (0, 0) {Modelo\\del\\sistema};
+    \node[block] (sistema) at (0, -3.2) {Sistema\\Real};
+    
+    \node[block] (prediccion) at (-4.2, 0) {Predicci\'on\\Imagen};
+    \node[block] (control) at (4.2, 0) {Control de\\Entradas};
+
+    % Conexiones verticales con modelo (Escenarios / Planes)
+    \draw[line] ([xshift=-4pt]decision.south) -- ([xshift=-4pt]modelo.north) node[midway, left, font=\footnotesize\bfseries] {Escenarios};
+    \draw[line] ([xshift=4pt]modelo.north) -- ([xshift=4pt]decision.south);
+
+    % Conexiones con Predicción Imagen (Lado izquierdo)
+    \draw[line] (prediccion.north) -- (decision.west);
+    \draw[line] ([yshift=4pt]modelo.west) -- ([yshift=4pt]prediccion.east);
+    \draw[line] ([yshift=-4pt]prediccion.east) -- ([yshift=-4pt]modelo.west) node[midway, below, font=\footnotesize\bfseries] {Estado};
+    \draw[line] (sistema.west) -- (prediccion.south) node[midway, below left, font=\footnotesize\bfseries] {Mediciones};
+
+    % Conexiones con Control de Entradas (Lado derecho)
+    \draw[line] (decision.east) -- (control.north) node[midway, above right, font=\footnotesize\bfseries] {Plan};
+    \draw[line] (control.west) -- (modelo.east) node[midway, above, font=\footnotesize\bfseries] {Plan};
+    \draw[line] (control.south) -- (sistema.east) node[midway, below right, font=\footnotesize\bfseries] {Controles};
+
+\end{tikzpicture}

@@ -1,0 +1,68 @@
+% Figura: Ciclo de Vida de la Implantación del Sistema de Gestión de Operaciones (TikZ nativo)
+% Reemplaza a figArqTec/cicloDeVidaModelos.svg / figArqTec/cicloDeVidaModelos.pdf
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    >=latex,
+    stage/.style={
+        circle,
+        draw=blue!70!black,
+        top color=blue!10,
+        bottom color=blue!25,
+        line width=1.1pt,
+        minimum size=2.9cm,
+        align=center,
+        font=\sffamily\bfseries\footnotesize,
+        text=black!90
+    },
+    cyclearrow/.style={
+        ->,
+        line width=1.4pt,
+        blue!70!black
+    }
+]
+
+    % ================= 5 NODOS EN DISPOSICIÓN CIRCULAR (Radio R = 3.6cm) =================
+    % 1. Recopilación (Top: 90°)
+    \node[stage, top color=cyan!15, bottom color=cyan!30, draw=cyan!70!black] (n1) at (90:3.8) {
+        $1^\circ$ Elicitaci\'on de\\Informaci\'on\\[2pt]
+        \tiny\normalfont Conocimiento\\de planta
+    };
+
+    % 2. Validación (Top-Right: 18°)
+    \node[stage, top color=teal!15, bottom color=teal!30, draw=teal!70!black] (n2) at (18:3.8) {
+        $2^\circ$ Validaci\'on de\\Consistencia\\[2pt]
+        \tiny\normalfont Completitud y\\no bloqueo
+    };
+
+    % 3. Despliegue (Bottom-Right: 306° / -54°)
+    \node[stage, top color=blue!15, bottom color=blue!30, draw=blue!70!black] (n3) at (306:3.8) {
+        $3^\circ$ Despliegue en\\Plataforma\\[2pt]
+        \tiny\normalfont Configuraci\'on\\F\'ENIX / SCADA
+    };
+
+    % 4. Aplicación (Bottom-Left: 234° / -126°)
+    \node[stage, top color=orange!15, bottom color=orange!30, draw=orange!70!black] (n4) at (234:3.8) {
+        $4^\circ$ Aplicaci\'on y\\Seguimiento\\[2pt]
+        \tiny\normalfont MPC, SCADA y\\Registro Real
+    };
+
+    % 5. Ajustes (Top-Left: 162°)
+    \node[stage, top color=green!15, bottom color=green!30, draw=green!70!black] (n5) at (162:3.8) {
+        $5^\circ$ Ajustes a los\\Modelos\\[2pt]
+        \tiny\normalfont Calibraci\'on EDR,\\EWMA ($\bar{\tau}, \bar{\kappa}$)
+    };
+
+    % ================= FLECHAS CURVAS DEL CICLO DE VIDA =================
+    \draw[cyclearrow] (n1) to[bend left=20] (n2);
+    \draw[cyclearrow] (n2) to[bend left=20] (n3);
+    \draw[cyclearrow] (n3) to[bend left=20] (n4);
+    \draw[cyclearrow] (n4) to[bend left=20] (n5);
+    \draw[cyclearrow] (n5) to[bend left=20] (n1);
+
+    % Lazo de realimentación directa de ajustes a validación/despliegue
+    \draw[cyclearrow, dashed, line width=1pt, green!60!black] (n5) to[bend left=15] node[above, font=\tiny\sffamily\bfseries, text=green!70!black] {Re-calibraci\'on} (n2);
+
+    % Nodo central informativo
+    \node[align=center, font=\sffamily\bfseries\scriptsize, text=black!70] at (0,0) {Ciclo de Vida\\del Gemelo\\Digital};
+
+\end{tikzpicture}

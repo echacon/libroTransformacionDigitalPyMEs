@@ -1,0 +1,53 @@
+\begin{tikzpicture}[
+	node distance=1.0cm and 1.2cm,
+	block/.style={rectangle, draw=blue!70!black, fill=blue!8, rounded corners=4pt, thick, align=center, minimum height=1.0cm, font=\small},
+	fastblock/.style={rectangle, draw=red!70!black, fill=red!8, rounded corners=4pt, thick, align=center, minimum height=1.0cm, font=\small},
+	slowblock/.style={rectangle, draw=teal!70!black, fill=teal!8, rounded corners=4pt, thick, align=center, minimum height=1.0cm, font=\small},
+	decision/.style={diamond, draw=orange!80!black, fill=orange!10, thick, aspect=1.8, align=center, font=\scriptsize},
+	arrow/.style={-latex, thick, draw=black!70},
+	fastarrow/.style={-latex, very thick, draw=red!70!black},
+	slowarrow/.style={-latex, very thick, draw=teal!70!black, dashed}
+]
+
+% Planificador Central / Rolling Horizon
+\node[block, text width=7.0cm] (planner) {\textbf{Planificador Hol\'onico (Horizonte Deslizante)}\\Branch-and-Bound sobre AB-TPPN + Agendas $\Psi_R$};
+
+% Capa de Ejecución / Holón Recurso
+\node[block, below=1.4cm of planner, text width=7.0cm] (exec) {\textbf{Ejecuci\'on Sem\'antica del Recurso}\\Red de Paso $\mathcal{N}_S(R)$ en Ejecuci\'on (Token $q = \langle o, m, c, t \rangle$)};
+
+% Piso de Planta Físico / SCADA
+\node[block, below=1.4cm of exec, text width=7.0cm] (plant) {\textbf{Piso de Planta F\'{\i}sico / Sensores SCADA / PLC}\\Telemetr\'{\i}a de Potencia $P(t)$, Masa $m(t)$, Temperatura $T(t)$, Estados};
+
+% Conexiones verticales directas de despacho
+\draw[arrow] (planner) -- node[right, font=\scriptsize] {Asignaci\'on \'Optima $\sigma^*$} (exec);
+\draw[arrow] (exec) -- node[right, font=\scriptsize] {Consignas de Control / Receta} (plant);
+
+% LAZO 1 (RÁPIDO / REACTIVO - Lado Izquierdo)
+\node[fastblock, left=1.2cm of exec, text width=4.0cm] (fast_detect) {\textbf{Supervisi\'on de Eventos}\\$\bullet$ Violaci\'on Invariante ($T > T_{\max}$)\\$\bullet$ Fallo Hardware (\texttt{FAIL})\\$\bullet$ Rechazo en QA Gate};
+
+\node[decision, left=1.2cm of planner] (slack_check) {?`$\Delta_{\mathrm{slack}} \ge 0$?};
+
+\draw[fastarrow] (plant.west) to[out=180, in=-90] node[left, font=\scriptsize, align=right] {Alarma /\\Disparo} (fast_detect.south);
+\draw[fastarrow] (fast_detect.north) -- node[left, font=\scriptsize, align=right] {Evaluar\\$\Delta_{\mathrm{slack}}$} (slack_check.south);
+\draw[fastarrow] (slack_check.east) -- node[above, font=\scriptsize] {No: Replanificar} (planner.west);
+\draw[fastarrow] (slack_check.south east) to[out=-45, in=140] node[above, font=\scriptsize, align=center] {S\'{\i}: Ajuste Local\\en $\mathcal{N}_S(R)$} (exec.north west);
+
+% LAZO 2 (TÁCTICO / PROGRESIVO - Lado Derecho)
+\node[slowblock, right=1.2cm of plant, text width=4.2cm] (edr_calc) {\textbf{Integraci\'on Energ\'etica \& EDR}\\$\mathrm{EDR}(R) = \frac{\int P(t)\,dt}{\kappa_R \cdot \Delta t}$};
+
+\node[slowblock, right=1.2cm of exec, text width=4.2cm] (ewma_filter) {\textbf{Calibraci\'on Estad\'{\i}stica EWMA}\\$\bar{\kappa}^{(k)} = \lambda \kappa_{\mathrm{med}} + (1-\lambda)\bar{\kappa}^{(k-1)}$\\$\bar{\gamma}^{(k)} = \lambda \gamma_{\mathrm{med}} + (1-\lambda)\bar{\gamma}^{(k-1)}$};
+
+\node[slowblock, right=1.2cm of planner, text width=4.2cm] (cost_update) {\textbf{Penalizaci\'on de Costo Efectivo}\\$\kappa_R^{\mathrm{eff}} = \mathrm{EDR}(R) \cdot \bar{\kappa}_R$\\Desv\'{\i}o de Tr\'afico en B\&B};
+
+\draw[slowarrow] (plant.east) -- node[above, font=\scriptsize] {$\int P\,dt$} (edr_calc.west);
+\draw[slowarrow] (edr_calc.north) -- node[right, font=\scriptsize] {$\mathrm{EDR} > 1.10$} (ewma_filter.south);
+\draw[slowarrow] (ewma_filter.north) -- node[right, font=\scriptsize] {Par\'ametros Actualizados} (cost_update.south);
+\draw[slowarrow] (cost_update.west) -- node[above, font=\scriptsize] {$\kappa_R^{\mathrm{eff}}$ en Funci\'on Objetivo} (planner.east);
+
+% Leyenda y Grupos
+\begin{scope}[on background layer]
+	\node[draw=red!40, fill=red!2, rounded corners=5pt, fit=(fast_detect) (slack_check), inner sep=0.2cm, label={[red!70!black, font=\bfseries\scriptsize]above:Lazo 1: Reactivo / Tiempo Real (Segundos/Minutos)}] {};
+	\node[draw=teal!40, fill=teal!2, rounded corners=5pt, fit=(edr_calc) (ewma_filter) (cost_update), inner sep=0.2cm, label={[teal!70!black, font=\bfseries\scriptsize]above:Lazo 2: T\'actico / Calibraci\'on \& Salud (Lotes/Semanas)}] {};
+\end{scope}
+
+\end{tikzpicture}

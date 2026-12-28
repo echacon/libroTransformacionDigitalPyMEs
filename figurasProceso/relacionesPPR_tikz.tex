@@ -1,0 +1,85 @@
+% Figura: Relaciones fundamentales en sistemas de producción (PPR)
+% Versión geométrica circular perfecta (tríada simétrica a 120 grados)
+\begin{tikzpicture}[
+    font=\sffamily,
+    >=latex,
+    pnode/.style={
+        ellipse,
+        draw=#1!80!black,
+        fill=#1!10,
+        line width=1.1pt,
+        inner sep=5pt,
+        minimum width=2.7cm,
+        minimum height=1.5cm,
+        align=center,
+        font=\sffamily\bfseries\normalsize
+    },
+    cnode/.style={
+        circle,
+        draw=gray!70!black,
+        fill=gray!12,
+        line width=1.1pt,
+        inner sep=6pt,
+        minimum size=2.8cm,
+        align=center,
+        font=\sffamily\bfseries\large
+    },
+    flowarc/.style={
+        ->,
+        line width=1.2pt,
+        draw=black!75
+    },
+    desctext/.style={
+        align=center,
+        font=\sffamily\itshape\small,
+        text=black!90
+    },
+    hubline/.style={
+        dashed,
+        line width=0.8pt,
+        draw=gray!50
+    }
+]
+
+    % Constante de radio del círculo principal
+    \def\R{4.0}
+    \def\Rdesc{5.3}
+
+    % 1. Nodo Central: Producción
+    \node[cnode] (prod_center) at (0, 0) {Producci\'on};
+
+    % 2. Nodos del Triángulo PPR sobre el círculo de radio \R (a 150°, 30°, 270°)
+    \node[pnode=blue] (proceso)  at (150:\R) {Proceso};
+    \node[pnode=orange] (producto) at (30:\R)  {Producto};
+    \node[pnode=green] (recurso)  at (270:\R) {Recurso};
+
+    % Conexiones radiales hacia el centro (Producción)
+    \draw[hubline] (proceso) -- (prod_center);
+    \draw[hubline] (producto) -- (prod_center);
+    \draw[hubline] (recurso) -- (prod_center);
+
+    % 3. Arcos circulares pertenecientes al mismo círculo de radio \R
+    % Arco Superior: Proceso (130°) -> Producto (50°) [en sentido horario]
+    \draw[flowarc] (130:\R) arc (130:50:\R);
+    \node[desctext] at (90:\Rdesc) {
+        El producto se genera mediante\\
+        un proceso utilizando recursos
+    };
+
+    % Arco Inferior Izquierdo: Proceso (170°) -> Recurso (250°) [en sentido antihorario]
+    \draw[flowarc] (170:\R) arc (170:250:\R);
+    \node[desctext, anchor=north east] at (210:\Rdesc) {
+        El proceso se realiza\\
+        en o por un recurso\\
+        para obtener el producto
+    };
+
+    % Arco Inferior Derecho: Recurso (290°) -> Producto (370° / 10°) [en sentido antihorario]
+    \draw[flowarc] (290:\R) arc (290:370:\R);
+    \node[desctext, anchor=north west] at (330:\Rdesc) {
+        El recurso genera un\\
+        producto utilizando\\
+        un proceso
+    };
+
+\end{tikzpicture}

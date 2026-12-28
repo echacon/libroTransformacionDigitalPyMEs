@@ -1,0 +1,100 @@
+% Figura: Arquitectura Interna del Holón Recurso (TikZ nativo)
+% Reemplaza a figArqTec/ArqHolonRecurso.svg / figArqTec/ArqHolonRecurso.pdf
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    >=latex,
+    layerbox/.style={
+        draw=blue!70!black,
+        rounded corners=5pt,
+        line width=0.9pt,
+        inner sep=8pt,
+        minimum width=13.0cm,
+        align=left
+    },
+    submodule/.style={
+        draw=black!50,
+        fill=white,
+        rounded corners=3pt,
+        line width=0.6pt,
+        inner sep=6pt,
+        minimum height=1.5cm,
+        font=\sffamily\footnotesize,
+        align=center
+    },
+    layertitle/.style={
+        font=\sffamily\bfseries\small,
+        text=blue!90!black,
+        anchor=west
+    },
+    flowarrow/.style={
+        <->,
+        line width=1pt,
+        blue!70!black
+    }
+]
+
+    % ================= CAPA 1: CABEZA / GESTIÓN (MES/MOM) =================
+    \node[layerbox, fill=blue!5, minimum height=3.0cm] (cabeza) at (0, 5.2) {};
+    \node[layertitle] at ([shift={(10pt,-12pt)}]cabeza.north west) {Capa de Gesti\'on / Cabeza (Nivel MES/MOM)};
+
+    \node[submodule, fill=blue!10, text width=5.5cm] (servicios) at (-3.0, 4.8) {
+        \textbf{Servicios y Planificaci\'on}\\[2pt]
+        $\bullet$ Lista de capacidades y servicios\\
+        $\bullet$ Modelo de operaciones\\
+        $\bullet$ Agenda y compromisos ($EST, LFT$)
+    };
+
+    \node[submodule, fill=cyan!10, text width=5.5cm] (imagen) at (3.0, 4.8) {
+        \textbf{Gemelo Digital e Imagen}\\[2pt]
+        $\bullet$ Proceso en curso (Estado AB-TPPN)\\
+        $\bullet$ Modelo matem\'atico y par\'ametros\\
+        $\bullet$ Registro hist\'orico de rendimiento
+    };
+
+    % ================= CAPA 2: CUELLO / SUPERVISIÓN (SCADA/Coordinación) =================
+    \node[layerbox, fill=orange!5, draw=orange!70!black, minimum height=2.6cm] (cuello) at (0, 1.5) {};
+    \node[layertitle, text=orange!90!black] at ([shift={(10pt,-12pt)}]cuello.north west) {Capa de Coordinaci\'on / Cuello (Supervisor Local / SCADA)};
+
+    \node[submodule, fill=orange!10, text width=5.5cm] (superv) at (-3.0, 1.1) {
+        \textbf{Supervisor Local}\\[2pt]
+        $\bullet$ Coordinaci\'on distribuida de eventos\\
+        $\bullet$ M\'aquina de estados local
+    };
+
+    \node[submodule, fill=orange!10, text width=5.5cm] (historial) at (3.0, 1.1) {
+        \textbf{Registro Operacional}\\[2pt]
+        $\bullet$ Historial de eventos y variables\\
+        $\bullet$ Detecci\'on de fallos y desviaciones ($EDR$)
+    };
+
+    % ================= CAPA 3: CUERPO / CONTROL Y PROCESO FÍSICO =================
+    \node[layerbox, fill=green!5, draw=green!60!black, minimum height=3.0cm] (cuerpo) at (0, -2.2) {};
+    \node[layertitle, text=green!70!black] at ([shift={(10pt,-12pt)}]cuerpo.north west) {Capa F\'isica / Cuerpo (Controladores, Equipos y Sensores)};
+
+    \node[submodule, fill=green!10, text width=5.5cm] (ctrl_fisico) at (-3.0, -2.6) {
+        \textbf{Control F\'isico de la Operaci\'on}\\[2pt]
+        $\bullet$ PLC / Aut\'omatas programables\\
+        $\bullet$ Bucles de control en tiempo real (PID)\\
+        $\bullet$ Enclavamientos de seguridad
+    };
+
+    \node[submodule, fill=green!10, text width=5.5cm] (equipos) at (3.0, -2.6) {
+        \textbf{Equipos y Proceso F\'isico}\\[2pt]
+        $\bullet$ Maquinaria (Dispersor, Molino, Tolva)\\
+        $\bullet$ Sensores (Temp, Presi\'on, Potencia)\\
+        $\bullet$ Actuadores (V\'alvulas, Motores)
+    };
+
+    % ================= FLECHAS DE INTERACCIÓN VERTICAL =================
+    \draw[flowarrow] (servicios.south) -- node[left, font=\scriptsize\sffamily, text=blue!80!black] {Directivas} (superv.north);
+    \draw[flowarrow] (imagen.south) -- node[right, font=\scriptsize\sffamily, text=blue!80!black] {Actualizaci\'on} (historial.north);
+
+    \draw[flowarrow] (superv.south) -- node[left, font=\scriptsize\sffamily, text=orange!80!black] {Setpoints / Comandos} (ctrl_fisico.north);
+    \draw[flowarrow] (historial.south) -- node[right, font=\scriptsize\sffamily, text=orange!80!black] {Lecturas / Alarmas} (equipos.north);
+
+    % ================= CONEXIONES EXTERNAS =================
+    \draw[<-, line width=1pt, blue!70!black] (cabeza.east) -- ++(1.0, 0) node[right, font=\scriptsize\sffamily\bfseries, align=left] {Negociaci\'on\\de \'Ordenes};
+    \draw[<-, line width=1pt, orange!70!black] (cuello.east) -- ++(1.0, 0) node[right, font=\scriptsize\sffamily\bfseries, align=left] {Sincronizaci\'on\\de Planta};
+    \draw[<->, line width=1pt, green!60!black] (cuerpo.east) -- ++(1.0, 0) node[right, font=\scriptsize\sffamily\bfseries, align=left] {Flujo F\'isico\\(MP / WIP / PT)};
+
+\end{tikzpicture}

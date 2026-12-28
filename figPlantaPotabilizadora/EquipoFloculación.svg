@@ -1,0 +1,1144 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   sodipodi:docname="EquipoFloculación.svg"
+   id="svg132"
+   version="1.1"
+   overflow="hidden"
+   height="474"
+   width="1142"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <metadata
+     id="metadata136">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <sodipodi:namedview
+     inkscape:current-layer="svg132"
+     inkscape:window-maximized="1"
+     inkscape:window-y="-8"
+     inkscape:window-x="-8"
+     inkscape:cy="236.00155"
+     inkscape:cx="571"
+     inkscape:zoom="0.56567426"
+     showgrid="false"
+     id="namedview134"
+     inkscape:window-height="1009"
+     inkscape:window-width="1920"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0"
+     guidetolerance="10"
+     gridtolerance="10"
+     objecttolerance="10"
+     borderopacity="1"
+     bordercolor="#666666"
+     pagecolor="#ffffff"
+     inkscape:showpageshadow="2"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1" />
+  <defs
+     id="defs24">
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern7"
+       id="pattern12"
+       patternTransform="matrix(1.28,0,0,1.28,999,195)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern6"
+       id="pattern11"
+       patternTransform="matrix(1.28,0,0,1.28,69,50)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern5"
+       id="pattern10"
+       patternTransform="matrix(1.28,0,0,1.28,997,204)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern4"
+       id="pattern9"
+       patternTransform="matrix(1.28,0,0,1.28,0,50)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern3"
+       id="pattern8"
+       patternTransform="matrix(1.28,0,0,1.28,68,95)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern2"
+       id="pattern1"
+       patternTransform="matrix(1.28,0,0,1.28,0,441)" />
+    <image
+       id="img1"
+       preserveAspectRatio="none"
+       xlink:href="data:image/jpeg;base64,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"
+       height="128"
+       width="128" />
+    <pattern
+       patternTransform="matrix(1.28 0 0 1.28 102 618)"
+       overflow="hidden"
+       id="pattern2"
+       patternUnits="userSpaceOnUse"
+       height="128"
+       width="128">
+      <use
+         id="use6"
+         xlink:href="#img1"
+         height="100%"
+         width="100%" />
+    </pattern>
+    <pattern
+       patternTransform="matrix(1.28 0 0 1.28 170 272)"
+       overflow="hidden"
+       id="pattern3"
+       patternUnits="userSpaceOnUse"
+       height="128"
+       width="128">
+      <use
+         id="use9"
+         xlink:href="#img1"
+         height="100%"
+         width="100%" />
+    </pattern>
+    <pattern
+       patternTransform="matrix(1.28 0 0 1.28 102 227)"
+       overflow="hidden"
+       id="pattern4"
+       patternUnits="userSpaceOnUse"
+       height="128"
+       width="128">
+      <use
+         id="use12"
+         xlink:href="#img1"
+         height="100%"
+         width="100%" />
+    </pattern>
+    <pattern
+       patternTransform="matrix(1.28 0 0 1.28 1099 381)"
+       overflow="hidden"
+       id="pattern5"
+       patternUnits="userSpaceOnUse"
+       height="128"
+       width="128">
+      <use
+         id="use15"
+         xlink:href="#img1"
+         height="100%"
+         width="100%" />
+    </pattern>
+    <pattern
+       patternTransform="matrix(1.28 0 0 1.28 171 227)"
+       overflow="hidden"
+       id="pattern6"
+       patternUnits="userSpaceOnUse"
+       height="128"
+       width="128">
+      <use
+         id="use18"
+         xlink:href="#img1"
+         height="100%"
+         width="100%" />
+    </pattern>
+    <pattern
+       patternTransform="matrix(1.28 0 0 1.28 1101 372)"
+       overflow="hidden"
+       id="pattern7"
+       patternUnits="userSpaceOnUse"
+       height="128"
+       width="128">
+      <use
+         id="use21"
+         xlink:href="#img1"
+         height="100%"
+         width="100%" />
+    </pattern>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath12">
+      <g
+         id="g12">
+        <rect
+           id="rect12"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath13">
+      <g
+         id="g13">
+        <rect
+           id="rect13"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath14">
+      <g
+         id="g14">
+        <rect
+           id="rect14"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath15">
+      <g
+         id="g15">
+        <rect
+           id="rect15"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath16">
+      <g
+         id="g16">
+        <rect
+           id="rect16"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath17">
+      <g
+         id="g17">
+        <rect
+           id="rect17"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath18">
+      <g
+         id="g18">
+        <rect
+           id="rect18"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath19">
+      <g
+         id="g19">
+        <rect
+           id="rect19"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath20">
+      <g
+         id="g20">
+        <rect
+           id="rect20"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath21">
+      <g
+         id="g21">
+        <rect
+           id="rect21"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath22">
+      <g
+         id="g22">
+        <rect
+           id="rect22"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath23">
+      <g
+         id="g23">
+        <rect
+           id="rect23"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath24">
+      <g
+         id="g24">
+        <rect
+           id="rect24"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath25">
+      <g
+         id="g25">
+        <rect
+           id="rect25"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath26">
+      <g
+         id="g26">
+        <rect
+           id="rect26"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath27">
+      <g
+         id="g27">
+        <rect
+           id="rect27"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath28">
+      <g
+         id="g28">
+        <rect
+           id="rect28"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath29">
+      <g
+         id="g29">
+        <rect
+           id="rect29"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath30">
+      <g
+         id="g31">
+        <rect
+           id="rect31"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath31">
+      <g
+         id="g33">
+        <rect
+           id="rect33"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath33">
+      <g
+         id="g35">
+        <rect
+           id="rect35"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath35">
+      <g
+         id="g37">
+        <rect
+           id="rect37"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath37">
+      <g
+         id="g39">
+        <rect
+           id="rect39"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath39">
+      <g
+         id="g41">
+        <rect
+           id="rect41"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath41">
+      <g
+         id="g42">
+        <rect
+           id="rect42"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath42">
+      <g
+         id="g43">
+        <rect
+           id="rect43"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath43">
+      <g
+         id="g44">
+        <rect
+           id="rect44"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath44">
+      <g
+         id="g45">
+        <rect
+           id="rect45"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath45">
+      <g
+         id="g46">
+        <rect
+           id="rect46"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath46">
+      <g
+         id="g47">
+        <rect
+           id="rect47"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath47">
+      <g
+         id="g48">
+        <rect
+           id="rect48"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath48">
+      <g
+         id="g49">
+        <rect
+           id="rect49"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath49">
+      <g
+         id="g50">
+        <rect
+           id="rect50"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath50">
+      <g
+         id="g51">
+        <rect
+           id="rect51"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath51">
+      <g
+         id="g52">
+        <rect
+           id="rect52"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath52">
+      <g
+         id="g53">
+        <rect
+           id="rect53"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath53">
+      <g
+         id="g54">
+        <rect
+           id="rect54"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath54">
+      <g
+         id="g55">
+        <rect
+           id="rect55"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath55">
+      <g
+         id="g56">
+        <rect
+           id="rect56"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath56">
+      <g
+         id="g57">
+        <rect
+           id="rect57"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath57">
+      <g
+         id="g58">
+        <rect
+           id="rect58"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath58">
+      <g
+         id="g59">
+        <rect
+           id="rect59"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath59">
+      <g
+         id="g60">
+        <rect
+           id="rect60"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath60">
+      <g
+         id="g61">
+        <rect
+           id="rect61"
+           height="474"
+           width="1142"
+           y="0"
+           x="0" />
+      </g>
+    </clipPath>
+  </defs>
+  <path
+     id="path26"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4"
+     stroke="#4472c4"
+     d="m 66,116 h 998.4"
+     clip-path="url(#clipPath60)" />
+  <path
+     id="path28"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4"
+     stroke="#4472c4"
+     d="M 0,465 H 1024"
+     clip-path="url(#clipPath59)" />
+  <rect
+     id="rect30"
+     fill="url(#pattern2)"
+     height="32"
+     width="1024"
+     y="441"
+     x="0"
+     style="fill:url(#pattern1)"
+     clip-path="url(#clipPath58)" />
+  <rect
+     id="rect32"
+     fill="url(#pattern3)"
+     height="23"
+     width="998"
+     y="95"
+     x="68"
+     style="fill:url(#pattern8)"
+     clip-path="url(#clipPath57)" />
+  <rect
+     id="rect34"
+     fill="url(#pattern4)"
+     height="415"
+     width="26"
+     y="50"
+     x="0"
+     style="fill:url(#pattern9)"
+     clip-path="url(#clipPath56)" />
+  <rect
+     id="rect36"
+     fill="url(#pattern5)"
+     height="261"
+     width="26"
+     y="204"
+     x="997"
+     style="fill:url(#pattern10)"
+     clip-path="url(#clipPath55)" />
+  <rect
+     id="rect38"
+     fill="url(#pattern6)"
+     height="68"
+     width="26"
+     y="50"
+     x="69"
+     style="fill:url(#pattern11)"
+     clip-path="url(#clipPath54)" />
+  <rect
+     id="rect40"
+     fill="url(#pattern7)"
+     height="24"
+     width="65"
+     y="195"
+     x="999"
+     style="fill:url(#pattern12)"
+     clip-path="url(#clipPath53)" />
+  <path
+     id="path42"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="M 70.1,118.5 68.499977,382.872"
+     clip-path="url(#clipPath52)" />
+  <path
+     id="path44"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 106.1,171.5 -1.60002,264.372"
+     clip-path="url(#clipPath51)" />
+  <path
+     id="path46"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 149.1,118.5 -1.60002,264.372"
+     clip-path="url(#clipPath50)" />
+  <path
+     id="path48"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 179.1,176.5 -1.60002,264.372"
+     clip-path="url(#clipPath49)" />
+  <path
+     id="path50"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 223.1,112.5 -1.60002,264.372"
+     clip-path="url(#clipPath48)" />
+  <path
+     id="path52"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 258.1,175.5 -1.60002,264.372"
+     clip-path="url(#clipPath47)" />
+  <path
+     id="path54"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 330.1,179.5 -1.60002,264.372"
+     clip-path="url(#clipPath46)" />
+  <path
+     id="path56"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 300.1,117.5 -1.60002,264.372"
+     clip-path="url(#clipPath45)" />
+  <path
+     id="path58"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 404.1,179.5 -1.60002,264.372"
+     clip-path="url(#clipPath44)" />
+  <path
+     id="path60"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 446.1,114.5 -1.60002,264.372"
+     clip-path="url(#clipPath43)" />
+  <path
+     id="path62"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 479.1,173.5 -1.60002,264.372"
+     clip-path="url(#clipPath42)" />
+  <path
+     id="path64"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 552.1,179.5 -1.60002,264.372"
+     clip-path="url(#clipPath41)" />
+  <path
+     id="path66"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 626.1,178.5 -1.60002,264.372"
+     clip-path="url(#clipPath39)" />
+  <path
+     id="path68"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 701.1,177.5 -1.60002,264.372"
+     clip-path="url(#clipPath37)" />
+  <path
+     id="path70"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 775.1,179.5 -1.60002,264.372"
+     clip-path="url(#clipPath35)" />
+  <path
+     id="path72"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 850.1,179.5 -1.60002,264.372"
+     clip-path="url(#clipPath33)" />
+  <path
+     id="path74"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 925.1,177.5 -1.60002,264.372"
+     clip-path="url(#clipPath31)" />
+  <path
+     id="path76"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 964.1,117.5 -1.60002,264.372"
+     clip-path="url(#clipPath30)" />
+  <path
+     id="path78"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 890.1,118.5 -1.60002,264.372"
+     clip-path="url(#clipPath29)" />
+  <path
+     id="path80"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 813.1,119.5 -1.60002,264.372"
+     clip-path="url(#clipPath28)" />
+  <path
+     id="path82"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 744.1,117.5 -1.60002,264.372"
+     clip-path="url(#clipPath27)" />
+  <path
+     id="path84"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 670.1,113.5 -1.60002,264.372"
+     clip-path="url(#clipPath26)" />
+  <path
+     id="path86"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 594.1,122.5 -1.60002,264.372"
+     clip-path="url(#clipPath25)" />
+  <path
+     id="path88"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 520.1,122.5 -1.60002,264.372"
+     clip-path="url(#clipPath24)" />
+  <path
+     id="path104"
+     fill="#4472c4"
+     d="M 46.00002,84.907 46.0001,29 h -3.99999 l -9e-5,55.907 z m -8,-2 5.99998,12 6.00002,-12 z"
+     clip-path="url(#clipPath23)" />
+  <path
+     id="path106"
+     fill="#4472c4"
+     d="m 1038.8957,167.0728 -63.9084,0.46488 0.0291,3.99989 63.9084,-0.46488 z m -1.9417,8.01433 11.956,-6.08713 -12.0433,-5.91255 z"
+     clip-path="url(#clipPath22)" />
+  <rect
+     id="rect108"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="2.66667"
+     stroke="#3b3838"
+     height="18"
+     width="24"
+     y="288.5"
+     x="1023.5"
+     clip-path="url(#clipPath21)" />
+  <rect
+     id="rect110"
+     fill="#3b3838"
+     stroke-miterlimit="8"
+     stroke-width="2.66667"
+     stroke="#3b3838"
+     height="18"
+     width="15"
+     y="288.5"
+     x="1047.5"
+     clip-path="url(#clipPath20)" />
+  <path
+     id="path114"
+     fill="#4472c4"
+     d="m 92.964,399.862 -3.709,4.906 -4.795,3.882 -5.352,2.697 -5.733,1.353 -5.9,0.113 -5.95,-1.339 -5.818,-2.719 -3.293,-2.351 -3.002,-2.712 -5.061,-6.404 -2.01,-3.753 -1.621,-3.894 -1.197,-4.14 -0.815,-4.241 2.619,-0.503 0.803,4.181 -0.028,-0.118 1.158,4.008 -0.05,-0.143 1.568,3.765 -0.055,-0.117 1.923,3.592 -0.129,-0.197 4.918,6.223 -0.153,-0.163 2.863,2.586 -0.119,-0.096 3.131,2.235 -0.21,-0.122 5.576,2.606 -0.272,-0.093 5.652,1.272 -0.318,-0.032 5.597,-0.108 -0.281,0.036 5.441,-1.285 -0.294,0.107 5.084,-2.561 -0.239,0.154 4.557,-3.689 -0.224,0.232 3.611,-4.777 z m -5.197,-1.639 7.452,-4.948 -0.513,8.93 z"
+     clip-path="url(#clipPath19)" />
+  <path
+     id="path116"
+     fill="#4472c4"
+     d="m 169.456,394.987 -3.709,4.906 -4.795,3.883 -5.352,2.696 -5.733,1.354 -5.9,0.113 -5.95,-1.34 -5.818,-2.719 -3.293,-2.35 -3.002,-2.712 -5.061,-6.404 -2.01,-3.753 -1.621,-3.895 -1.197,-4.139 -0.815,-4.241 2.619,-0.503 0.803,4.181 -0.028,-0.119 1.158,4.008 -0.05,-0.142 1.568,3.765 -0.055,-0.117 1.923,3.592 -0.129,-0.197 4.918,6.223 -0.153,-0.163 2.863,2.586 -0.119,-0.096 3.131,2.235 -0.21,-0.123 5.576,2.606 -0.272,-0.093 5.652,1.273 -0.318,-0.033 5.597,-0.107 -0.281,0.036 5.441,-1.285 -0.293,0.107 5.083,-2.562 -0.239,0.155 4.557,-3.69 -0.224,0.233 3.611,-4.777 z m -5.197,-1.639 7.452,-4.947 -0.513,8.93 z"
+     clip-path="url(#clipPath18)" />
+  <path
+     id="path118"
+     fill="#4472c4"
+     d="m 82.049,186.629 1.362,-6.582 2.49,-5.865 3.511,-5.043 4.391,-4.079 5.13,-2.894 5.636,-1.75 6.088,-0.369 6.344,0.994 3.817,1.342 3.638,1.769 6.643,4.744 2.974,3.046 2.657,3.309 0.931,1.603 -2.306,1.34 -0.881,-1.517 0.114,0.165 -2.554,-3.18 0.086,0.097 -2.847,-2.915 0.179,0.153 -6.454,-4.61 0.191,0.114 -3.468,-1.687 0.141,0.059 -3.63,-1.276 0.236,0.06 -6.081,-0.953 0.287,0.014 -5.783,0.35 0.315,-0.058 -5.346,1.66 0.26,-0.112 -4.869,2.747 0.252,-0.184 -4.171,3.874 0.187,-0.214 -3.351,4.811 0.133,-0.241 -2.384,5.616 0.078,-0.25 -1.335,6.453 z m 57.285,-12.234 0.456,8.932 -7.42,-4.995 z"
+     clip-path="url(#clipPath17)" />
+  <path
+     id="path120"
+     fill="#4472c4"
+     d="m 157.617,188.965 1.362,-6.582 2.49,-5.866 3.512,-5.042 4.391,-4.079 5.13,-2.895 5.635,-1.749 6.088,-0.369 6.345,0.994 3.816,1.341 3.639,1.77 6.642,4.743 2.974,3.047 2.657,3.309 0.932,1.603 -2.306,1.339 -0.881,-1.516 0.113,0.165 -2.553,-3.18 0.085,0.096 -2.846,-2.915 0.179,0.154 -6.455,-4.61 0.192,0.114 -3.469,-1.687 0.141,0.059 -3.63,-1.276 0.236,0.059 -6.08,-0.952 0.286,0.013 -5.783,0.351 0.315,-0.058 -5.346,1.66 0.26,-0.112 -4.869,2.747 0.252,-0.184 -4.171,3.874 0.187,-0.215 -3.351,4.812 0.133,-0.241 -2.384,5.616 0.079,-0.251 -1.335,6.453 z m 57.285,-12.235 0.456,8.933 -7.42,-4.995 z"
+     clip-path="url(#clipPath16)" />
+  <path
+     id="path122"
+     fill="#4472c4"
+     d="m 165.99947,310.42193 1.43283,-62.37913 -3.99894,-0.0918 -1.43283,62.37907 z m 5.38585,-60.28783 -5.72285,-12.1346 -6.27398,11.8591 z"
+     clip-path="url(#clipPath15)" />
+  <path
+     id="path124"
+     fill="#4472c4"
+     d="m 989.4,390.275 -3.71,4.907 -4.8,3.882 -5.35,2.696 -5.73,1.354 -5.9,0.113 -5.95,-1.339 -5.82,-2.72 -3.29,-2.35 -3.01,-2.712 -5.06,-6.404 -2.01,-3.753 -1.62,-3.894 -1.19,-4.14 -0.82,-4.241 2.62,-0.503 0.8,4.181 -0.03,-0.119 1.16,4.008 -0.05,-0.142 1.57,3.765 -0.05,-0.117 1.92,3.592 -0.13,-0.197 4.92,6.223 -0.15,-0.163 2.86,2.586 -0.12,-0.096 3.13,2.235 -0.21,-0.123 5.58,2.607 -0.28,-0.093 5.66,1.272 -0.32,-0.032 5.59,-0.108 -0.28,0.036 5.44,-1.285 -0.29,0.107 5.09,-2.561 -0.24,0.154 4.55,-3.689 -0.22,0.232 3.61,-4.777 z m -5.2,-1.638 7.45,-4.948 -0.51,8.93 z"
+     clip-path="url(#clipPath14)" />
+  <path
+     id="path126"
+     d="m 1026,139.059 10e-5,-44.0591 h -4 L 1022,139.059 Z m -8,-1e-5 c 0,3.3137 2.6863,6 6,6.00001 3.3137,1e-5 6,-2.68628 6,-5.99999 0,-3.3137 -2.6863,-6 -6,-6.00001 -3.3137,-1e-5 -6,2.68628 -6,5.99999 z"
+     clip-path="url(#clipPath13)" />
+  <path
+     id="path128"
+     fill-rule="evenodd"
+     fill="none"
+     stroke-miterlimit="8"
+     stroke-width="4.66667"
+     stroke="#000000"
+     d="m 366.1,114.5 -1.60002,264.372"
+     clip-path="url(#clipPath12)" />
+  <text
+     xml:space="preserve"
+     style="font-style:italic;font-size:21.3333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Italic';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke-width:1.51181;paint-order:stroke fill markers"
+     x="143.19196"
+     y="35.356037"
+     id="text61"><tspan
+       sodipodi:role="line"
+       id="tspan61"
+       x="143.19196"
+       y="35.356037">Agua con coagulos</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-style:italic;font-size:21.3333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Italic';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke-width:1.51181;paint-order:stroke fill markers"
+     x="1007.647"
+     y="72.479874"
+     id="text62"><tspan
+       sodipodi:role="line"
+       id="tspan62"
+       x="1007.647"
+       y="72.479874">Agua con flóculos</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-style:italic;font-size:21.3333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Italic';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke-width:1.51181;paint-order:stroke fill markers"
+     x="1080.127"
+     y="339.41797"
+     id="text63"><tspan
+       sodipodi:role="line"
+       id="tspan63"
+       x="1080.127"
+       y="339.41797">Descarga</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-style:italic;font-size:21.3333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Italic';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.975637;fill:#000000;stroke-width:1.51181;paint-order:stroke fill markers"
+     x="489.68112"
+     y="86.622292"
+     id="text64"><tspan
+       sodipodi:role="line"
+       id="tspan64"
+       x="489.68112"
+       y="86.622292">Pendiente para el flujo del agua</tspan></text>
+</svg>

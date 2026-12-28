@@ -1,0 +1,1064 @@
+\part{Bases ontológicas del sistema}
+
+
+
+
+\chapter{La empresa de producción}
+\label{cap:la_empresa_de_producción}
+\section{Una visión general de la empresa}
+
+\label{sec:vision_general}
+Una empresa de producción es una organización que transforma insumos en productos y/o servicios mediante procesos físicos y digitales. La variedad de estas empresas se caracteriza por el tipo de producción y procesos utilizados, el tipo de productos, los recursos disponibles y su tamaño. En el contexto actual de la Industria 4.0 \textbf{I 4.0}, las Pequeñas y Medianas Empresas \textbf{PyMEs} enfrentan el desafío de mantenerse competitivas sin contar con los recursos de las grandes corporaciones. La implementación de un Sistema de Gestión de Operaciones de Manufactura \textbf{MOM} / Sistema de Ejecución de la Manufactura \textbf{MES} (Por sus siglas en Inglés), basado en principios I 4.0 representa una oportunidad única para democratizar las ventajas de la manufactura inteligente. 
+Esta democratización es especialmente relevante considerando que las PyMES representan un alto porcentaje dentro del tejido industrial a nivel mundial, pero especialmente en América Latina, y que tradicionalmente han enfrentado barreras de entrada significativas para adoptar tecnologías avanzadas de manufactura debido a limitaciones de capital, conocimiento técnico especializado y escalabilidad de soluciones empresariales.
+
+El desafío fundamental para las PyMES radica en la aparente complejidad y alto costo de las soluciones I 4.0 tradicionales, diseñadas típicamente para grandes corporaciones. Un MOM/MES basado en principios I 4.0, pero adaptado a la realidad de las PyMES, debe caracterizarse por su simplicidad operativa, implementación modular, y capacidad de generar valor inmediato con inversiones escalables.
+
+
+En el contexto de I 4.0, las empresas sustentan su operación en un \textbf{modelo de negocio basado en datos}, donde la integración de sistemas ciber-físicos (CPPS), gemelos digitales y MOM / MES permite optimizar la creación de valor. Este modelo se articula en cuatro dimensiones clave:
+
+\begin{enumerate}
+	\item Propuesta de valor inteligente:
+	\begin{itemize}
+		\item Productos/servicios personalizables mediante configuraciones dinámicas, particularmente ventajoso para PyMES que compiten en nichos de mercado (ej.: lotes pequeños, personalización en masa).
+		\item Valor derivado de servitización (ej.: mantenimiento predictivo, análisis de datos para clientes).
+	\end{itemize}
+	\item Procesos habilitados por I4.0:
+	\begin{itemize}
+		\item Digitalización de operaciones: Uso de MOM para integrar planificación, ejecución y control en tiempo real.
+		\item Automatización flexible: Sistemas de producción reconfigurables (ej.: células de manufactura, redes de recursos autónomos).
+		\item  Arquitecturas empresariales descentralizadas y cooperativas, adaptables a la escala y recursos de PyMES.
+	\end{itemize}
+	\item Flujos de ingresos y costos 4.0:
+	\begin{itemize}
+		\item Monetización mediante modelos as-a-service (ej.: capacidad de producción bajo demanda).
+		\item Optimización de costos mediante analítica avanzada (ej.: reducción de desperdicios con gemelos digitales).
+	\end{itemize}
+	\item Ecosistema colaborativo:
+		\begin{itemize}
+			\item  Interoperabilidad entre MOM/MES, ERP y sistemas de piso de planta mediante computación en niebla (fog) y borde (edge computing), facilitando implementaciones graduales.
+			\item 	Cadenas de suministro conectadas (IIoT) y adaptativas (``smart contracts'').
+		\end{itemize}
+\end{enumerate}
+
+Los modelos de negocio para empresas de producción se agrupan en $i$) empresas haladas, donde los pedidos del cliente halan la producción, conocidos como ``Make To Order''; $ii$ empresas empujadas, donde la producción empuja a las ventas y son conocidas como ``Make to Stock'' y las empresas donde en algunos casos, el producto debe ser diseñado para ser producido o ``Engineering to Order''. Los flujos de información que se dan en estas empresas se mencionan al final de este capítulo de introducción.  
+
+La implementación práctica de este modelo en PyMES se materializa en la Figura \ref{fig:empresa} a través de la sincronización de flujos físicos (insumos/productos) y digitales (datos/órdenes), donde el MOM actúa como núcleo para la toma de decisiones autónomas. Los enfoques de manufactura esbelta, ágil o colaborativa (como el modelo ARC en Figura \ref{fig:arccollaborativemanufacturing}) se extienden ahora con capacidades de autoaprendizaje y adaptabilidad en tiempo real, pilares de la fábrica inteligente. Esta aproximación permite a las PyMES obtener retornos de inversión medibles en períodos más cortos, facilitando la adopción progresiva de tecnologías I 4.0.
+
+De la gráfica \ref{fig:empresa} se infiere que una empresa tiene un conjunto de entradas y salidas, donde algunas entradas están asociadas al conocimiento, restricciones y recursos que varían muy poco en el tiempo, y otras entradas que son los insumos, la energía y la información del mercado que ingresan continuamente y que hacen que la empresa esté trabajando todo el tiempo.
+
+
+\begin{figure}[th]
+	\centering
+	\resizebox{0.9\textwidth}{!}{ % reduccion
+		\input{figuras/empresa_tikz}}
+	\caption{Una empresa de producción: Entradas, Salidas, coordinación. Elaboración propia}
+	\label{fig:empresa}
+\end{figure}
+
+
+A partir de esta representación simplificada de la empresa, se puede decir que esta debe tener una estructura organizativa que permita manejar los distintos flujos que ocurren. Algunos flujos están asociados a los elementos físicos como insumos, energía que terminan en productos / servicios y que forman la cadena de valor de la empresa, otros están asociados al intercambio de información con el mercado, clientes y proveedores, entes gubernamentales y proveedores de información sobre el cómo hacer y que determinan el ciclo de vida del producto. La organización internamente maneja estos flujos, materiales, información y conocimiento con el objetivo de ser sostenible, obteniendo productos de buena calidad y con un precio competitivo, dentro del marco regulatorio establecido.
+
+Varios enfoques para la optimización de la manufactura como  ``Lean Manufacturing'' o manufactura esbelta, ésta orientada a la mejora continua del proceso productivo tratando de eliminar los desperdicios; la Manufactura Ágil, orientada a responder rápidamente a las necesidades del cliente manteniendo altos índices de eficiencia y la Manufactura Colaborativa propuesta por ARC, que trata de optimizar todas las interacciones que se dan dentro de una organización de producción. A comienzos del siglo XXI ARC propone el modelo de empresa colaborativa que integra los distintos flujos en la búsqueda de la empresa eficiente. Este modelo se muestra en la Figura \ref{fig:arccollaborativemanufacturing}. se centra en tres ejes, el eje del ciclo de vida del producto, el eje asociado a la cadena de valor y un eje vertical asociado a los flujos de toma de decisiones. Los flujos pueden ser de información, de decisiones o de materia / energía entre las distintas unidades que conforman la organización o con otras empresas.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figuras/arcCollaborativeManufacturing}
+	\caption{Modelo de Manufactura Colaborativa. Tomado de \cite{Colombo2014}}
+	\label{fig:arccollaborativemanufacturing}
+\end{figure}
+
+En la empresa colaborativa, las distintas unidades de la organización desempeñan actividades que son necesarias para la obtención de un producto. Las actividades se ejecutan en un orden y cada actividad tiene como entrada la salida de otras actividades y genera unas salidas que alimentarán unas actividades posteriores. 
+
+Si analizamos el ciclo de vida del producto tal como se muestra en la Figura \ref{fig:ciclovidaproducto}, un grupo de departamentos participan desde la concepción del producto, su diseño, fabricación hasta la desincorporación del mismo. Esta participación se logra mediante el intercambio de información utilizando las tecnologías de información y comunicaciones usando una representación digital tanto de los productos a ser producidos, como de los procesos y recursos necesarios para su obtención. 
+
+\begin{figure}[th]
+	\centering
+	\scalebox{0.8}{\input{figuras/ciclo_vida_producto_tikz}}
+	\caption{Ciclo de vida del producto y departamentos involucrados directamente}
+	\label{fig:ciclovidaproducto}
+\end{figure}
+
+A la salida de cada eslabón de la cadena de valor mostrada en la Figura \ref{fig:ciclovidaproducto}, encontraremos una cantidad de información que es la entrada del eslabón siguiente donde será utilizada.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{diagramas/ActividadesGlobales}
+	\caption{IDEF0 asociado al ciclo de vida del producto. Elaboración propia}
+	\label{fig:actividadesglobales}
+\end{figure}
+
+
+Del modelo presentado por ARC en la Figura \ref{fig:arccollaborativemanufacturing}, vemos que en el eje de la cadena de valor, se da el flujo de materiales y energía (flujos físicos) acompañados con flujos de información con el eje del ciclo de vida del producto y un flujo de órdenes e información del estado de manera vertical que permite tener una sincronización para la ejecución de las actividades y flujos entre las distintas unidades involucradas en la ejecución de la producción. En este contexto, la cadena de valor simplificada se muestra en la Fig. \ref{fig:cadenadevalor}.
+
+\begin{figure}[th]
+	\centering
+	\resizebox{0.9\textwidth}{!}{ % reduccion
+		\input{figuras/cadena_de_valor_tikz}}
+	\caption{Eje Cadena de Valor. Elaboración propia.}
+	\label{fig:cadenadevalor}
+\end{figure}
+
+Los flujos asociados a la cadena de valor se muestran en la Figura \ref{fig:actividadcadenavalor}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.9\linewidth]{diagramas/ActividadCadenaValor}
+	\caption{IDEF0 asociado a la cadena de valor. Elaboración propia}
+	\label{fig:actividadcadenavalor}
+\end{figure}
+
+
+El eje de toma de decisiones presenta un comportamiento cíclico dado por planificación, programación, ejecución -- seguimiento de la operación, evaluación del rendimiento tal como se muestra en la Figura \ref{fig:ejevertical}. La planificación toma en cuenta todos los aspectos asociados a la viabilidad financiera de la producción, la programación a la viabilidad logística, mientras que en la ejecución se hace el control directo de las operaciones así como su seguimiento y registro.
+
+\begin{figure}[th]
+	\centering
+	\resizebox{0.9\textwidth}{!}{ % reduccion
+		\input{figuras/eje_vertical_tikz}}
+	\caption{Eje vertical. Flujo de toma de decisiones. Elaboración propia}
+	\label{fig:ejevertical}
+\end{figure}
+
+Las actividades de las etapas planificación, programación y evaluación trabajan sobre modelos que forman parte del conocimiento utilizando la información generada en la actividad de ejecución de la manufactura. El resultado de la actividad de ejecución es utilizada para mejorar los modelos, detectar los cambios en los recursos. 
+
+\section{Enfoques en la visión del Sistema de Producción}
+
+En la sección anterior se plantea la empresa de producción desde la visión de la propuesta de un grupo de unidades que colaboran en la concepción y obtención de un producto/servicio donde un eje vertical garantiza la coordinación de las distintas actividades si se sigue el modelo ARC.
+
+La implantación del modelo ARC implica la integración de la información de lo que ocurre en los tres ejes, y en una empresa, varios flujos en la cadena de valor pueden estar ocurriendo simultáneamente, por lo que se necesita tener una estructura de control lo más descentralizada posible. Es necesario unificar la semántica utilizada para los distintos ejes, tener modelos coherentes para la representación de los distintos elementos que participan en la producción.
+
+La interacción entre las unidades, el establecimiento de planes de producción, la coordinación entre ellas, implica el tener una visión que asegure la integración total de los elementos participantes. Existen distintos enfoques para entender las interacciones y establecer los mecanismos de gestión global para lograr una producción sostenible. 
+
+Las distintas visiones facilitan la comunicación entre todos los participantes en las distintas funciones y la construcción de un esquema de control y automatización integrado con autonomía local, pero interoperable lo que garantiza la integración total. 
+
+Asociado a las visiones existe el otro aspecto y es el semántico, donde los distintos actores: gerentes, operadores, funcionarios, sistemas puedan asegurar las interacciones necesarias entre las distintas unidades. El aspecto semántico se plantea por establecer un conjunto de definiciones sobre los términos y conceptos manejados dentro de la visión seleccionada. Este conjunto de definiciones está dado por la ontología utilizada en la empresa. 
+
+Distintas \emph{ontologías}\footnote{\textbf{Ontología}: Una ontología ha de entenderse como un entendimiento común y compartido de un dominio, que puede comunicarse entre científicos y sistemas computacionales. Chantal Pérez. Tomado de \url{http://elies.rediris.es/elies18/531.html}} se han propuesto para establecer el conjunto de términos a ser utilizados, en producción, y los cuales se asocian a la visión que se plantea para la organización de producción y las nuevas técnicas utilizadas para concebir la producción. 
+
+Una lista de visiones y tecnologías de apoyo se dan a continuación. Las visiones no son excluyentes, y hay conceptos que son asumidos por las distintas visiones.
+
+Un sistema de producción es entonces la conjunción de distintos grupos de elementos con funciones definidas y que interactúan entre si, esto nos lleva a tener un Sistema de Sistemas.
+
+\subsection{El Sistema de Producción: Un Sistema de Sistemas.}
+
+
+Un \emph{Sistema de Producción} está conformado por \emph{Recursos} que pueden formar redes para que garantizan el flujo de materia y energía entre ellos, interactúan bajo un esquema de coordinación que permita alcanzar objetivos globales. Los recursos que pueden ser equipos o humanos que individualmente o agrupados (recurso compuesto), realizan sus tareas siguiendo unos procedimientos que están regidos por leyes físicas y que son específicas según el diseño de los recursos a utilizar. Si el recurso es autónomo, es decir, posee la capacidad de auto-controlarse, ver Figura \ref{fig:unidadProduccion}; entonces la coordinación puede ser ejecutada de manera distribuida. En la Figura \ref{fig:redderecursos1} se muestra un ejemplo de un grupo de recursos autónomos con transferencia de materia y energía entre ellos y que interactúan de acuerdo a una coordinación dada. La coordinación puede ser centralizada o distribuida.
+
+
+\begin{figure}[th]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\resizebox{\linewidth}{!}{\input{figuras/red_de_recursos_tikz}}
+		\caption{Red De Recursos. Elaboración propia}
+		\label{fig:redderecursos1}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\resizebox{\linewidth}{!}{\input{figuras/unidad_produccion_tikz}}
+		\caption{Recurso autónomo. Elaboración propia}
+		\label{fig:unidadProduccion}
+	\end{subfigure}
+	\caption{Sistema de Producción formado por una Red de Recursos Inteligentes}
+	\label{fig:sistemaDeProduccion}
+\end{figure}
+
+Si el sistema de producción es distribuido y autónomo, donde cada elemento es un sistema, por tanto tiene un comportamiento que resulta de las interacciones entre sus componentes internos. Este conjunto de comportamientos genera secuencias de interacciones con los otros sistemas y el comportamiento global resulta de las relaciones entre los sistemas. Este comportamiento resultante se conoce como un \emph{comportamiento emergente}. En ese caso tenemos entonces un \emph{Sistema de Sistemas} \parencite{Maier1998}. 
+
+\subsection{La Manufactura Inteligente}
+
+La Manufactura Inteligente o ``Smart Manufacturing'', como es conocida en Inglés, usa las celdas de manufactura flexible para poder optimizar la producción. Una celda de manufactura flexible puede realizar diferentes procesos de manufactura lo que permite utilizar sus servicios de manufactura en la elaboración de productos diferentes; entonces se habla de una producción configurable, con la posibilidad de tener una reconfiguración en el caso de falla de algún recurso \parencite{Hsieh2010, Farid2013, Atmojo2020} Trabajos preliminares tomando en cuenta reconfiguración vs programación 
+
+\cite{Gong2023} va más allá y plantea el concepto de Manufactura Orientada por Servicios mediante la fabricación de productos en redes de empresas, donde el proceso de obtención de un producto va desde la concepción hasta la producción. Esto implica la existencia de modelos que representen al producto, y al comportamiento de los procesos, con el fin de obtener en línea modelos globales para la planificación y elaboración del producto. Los modelos de datos que describen productos, procesos, órdenes deben ser comunes a todas las empresas participantes que funcionan como recursos en el proceso de producción. 
+
+El concepto de Manufactura Inteligente es asumido dentro de los otros enfoques.
+
+\subsection{La fábrica virtual}
+
+\cite{Jain2014} definen la Fábrica Virtual como una simulación de alta fidelidad de una industria manufacturera. Varios modelos de simulación integrados presentan los distintos niveles de la empresa para facilitar el proceso de toma de decisiones. La fábrica virtual está basada en la existencia de modelos que pueden ser integrados para evaluar el comportamiento global de la empresa o de una parte.
+
+\cite{Jain2017} utiliza los modelos para generar datos y hacer analítica de datos sobre el posible comportamiento de la manufactura, para lo cual utiliza la arquitectura que se muestra en la Figura \ref{fig:virtualfactoryjain}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/virtualFactoryJain}
+	\caption{Concepto de la Fabrica Virtual segun Jain. (Tomado de \cite{Jain2017})}
+	\label{fig:virtualfactoryjain}
+\end{figure}
+
+\subsection{La Manufactura Celular}
+
+La manufactura celular es un concepto asociado a la manufactura ágil o esbelta (Lean Manufacturing), donde las operaciones necesarias en una línea son realizadas producto por producto y no por un lote. Cada producto va pasando de uno en uno por cada celda (célula). Las celdas son unidades de producción autosuficientes. Una celda se especializa en cierto tipo de trabajo necesario a la manufactura y la optimización se logra al asegurar la mayor cadencia de producción. La manufactura celular se adapta a la producción de pequeños lotes que es uno de los objetivos actuales de producción o producción personalizada.
+
+\cite{Arnarson2022} propone el uso de Gemelos Digitales para la planificación y programación de la producción en celdas de manufactura asegurando una reconfiguración eficiente de los flujos con el objetivo de maximizar la producción.
+
+\cite{Leng2022} nos habla de la flexibilidad que se alcanza utilizando Gemelos Digitales en la manufactura celular.
+
+
+\section{Nuevos enfoques de control y seguimiento}
+
+\subsection{Los Sistemas Ciber-Físicos}
+
+El computador está presente en la mayoría de procesos de la sociedad actual, su incorporación tanto en sistemas naturales como en construidos por el hombre, permite modificar el comportamiento de estos sistemas dando cabida a los \emph{Sistemas Ciber-Físicos} (\textbf{CPS}). El CPS está constituido por la parte física y su computador asociado donde el sistema ciber debe conocer el comportamiento de la parte física para poder predecir a que estado llegará el sistema ciber--físico a partir de acciones tomadas sobre el mismo. 
+
+Las tecnologías de información y comunicaciones unidas la teoría de control han dado aparición a esta nueva área de conocimiento que son los CPS y que tienen sus primeros formalismos con los sistemas embarcados. 
+
+\cite{Lee2008a} indica que los sistemas ampliamente distribuidos, como son los de infraestructura crítica pueden verse beneficiados con la utilización de los sistemas ciber--físicos. El mundo ``ciber'' aparece como un elemento fundamental, pero a su vez como un elemento de riesgo para la seguridad de las mismas, pues las fallas en el mundo ``ciber'' afectan directamente la operación, pero ¿Qué es un \emph{Sistema Ciber-físico}? \cite{Kim2012} describe a los CPS como los sistemas de ingeniería del futuro, donde la ingeniería, el control, la computación y las comunicaciones están fuertemente conectadas con la parte física.
+
+Muchos autores han trabajado en la definición de este tipo de sistemas:
+
+\cite{Antsaklis2013} los define como:
+\begin{quote}
+	Es un sistema que está formado de dos componentes: 1) físico, biológico o un \emph{sistema de ingeniería} que por lo general son de gran escala y complejos y 2) un núcleo ciber que consiste en redes de comunicación y elementos de computación que monitorea, coordina y controla el sistema físico.
+\end{quote} 
+
+\cite{Lee2008a} indica que:
+\begin{quote}
+	Los Sistemas Ciber-Físicos (CPS) son integraciones de computación con procesos físicos. Computadores embarcados y redes de computadores monitorean y controlan procesos físicos, usualmente con lazos de realimentación donde los procesos físicos afectan los cálculos, y viceversa. En el mundo físico, el paso del tiempo es inexorable y la concurrencia es intrínsica. 
+\end{quote}
+
+\cite{Paul2014} define a los CPS como: 
+\begin{quote}
+	Un conjunto de subsistemas computacionales distribuidos que están interconectados mediante redes de computadores que controlan entidades físicas de infraestructuras físicas.
+\end{quote}
+
+\cite{Leitao2016} habla que los CPS pueden ser considerados como sistemas que prestan servicios.
+
+Un mapa conceptual de Sistemas Ciber-Físicos es el definido por el grupo de Sistemas Ciber-Físicos de la Universidad de Berkeley \parencite{cpsConMap2020}. Ver Figura \ref{fig:cpsconceptmap}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=10cm]{figuras/CPSConceptMap}
+	\caption{Mapa conceptual de los Sistemas Ciber - Físicos. Tomado de \parencite{cpsConMap2020} }
+	\label{fig:cpsconceptmap}
+\end{figure}
+
+
+Las aplicaciones de los sistemas ciber-físicos son variadas, transporte, manufactura, procesos biológicos, agricultura, sistemas inteligentes de infraestructura (grid, agua, gas, etc.), sistemas de cuidado médico \parencite{Bordel2017}.
+
+La aplicación de los Sistemas Ciber--Físicos en la Industria ha dado cabida al concepto de Sistemas Ciber--Físicos de Producción (CPPS) \parencite{Monostori2016}. 
+
+
+\subsection{Los Gemelos Digitales}
+
+Otro concepto de amplia utilización en los procesos de manufactura es el del \emph{Gemelo Dígital}. Los gemelos digitales tienen su origen en los trabajos de \cite{Grieves2005}, los cuales estaban orientados al ciclo de vida del producto. El producto real y su modelo (gemelo digital) eran comparados continuamente desde su concepción definición del proceso de producción y la producción en si para ir mejorando en cada fase del ciclo de vida del producto. 
+
+En el proceso de manufactura, así como en la representación de los recursos se han utilizado los Gemelos Digitales con el fin de hacer más eficiente la gestión del proceso tal como lo muestra \cite{Tao2019}  en la Figura \ref{fig:digitaltwcpstao2019}
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/DigitalTwCPSTao2019}
+	\caption{Relación entre el mundo físico y el mundo ciber / digital (Tomado de \cite{Tao2019})}
+	\label{fig:digitaltwcpstao2019}
+\end{figure}
+
+
+La fusión de los conceptos de Gemelos Digitales, Sistemas Ciber-Físicos con los de manufactura inteligente permiten alcanzar el objetivo de tener la fábrica inteligente \parencite{Tao2019}.  \cite{Yildiz2020} muestran como la manufactura inteligente se puede basar en el uso de gemelos digitales en el concepto de la Fábrica Virtual. Luego \cite{Yildiz2021} muestra la aplicación de estas ideas en un proceso real de manufactura, así como  \cite{Parle2024} muestra su aplicación en el tener producción sostenible.
+
+
+\subsection{Los nuevos paradigmas: Industria 4.0, Internet Industrial de las Cosas, ...}
+
+El término Industria 4.0, acuñado en la Feria de Hanover como propuesta del gobierno Alemán, ocurre en paralelo con una serie de iniciativas a lo ancho del mundo \parencite{Culot2020}. Términos como la \emph{Internet Industrial}, la \emph{Fabrica Inteligente} ya estaban circulando y tenían objetivos similares. 
+
+Objetivos como \emph{Producción Sostenible}, asociados a tener una empresa amigable con el ambiente y eficiente económicamente; \emph{Personalización en Masa}, asociado a tener una variedad de productos dependiendo de la demanda a partir de ajustes en las líneas de producción; \emph{Empresa Integrada}, ya estaban vigentes desde finales de las décadas de los noventa y habían aparecido nuevas tecnologías y técnicas como \emph{Computación en la nube}, \emph{Computación en el Borde}, \emph{Sistemas Ciber-físicos}, \emph{Internet de las Cosas}, \emph{Manufactura aditiva}, \emph{Big data, Analítica de datos} que al incorporarse a los procesos productivos aseguran los objetivos arriba mencionados.
+
+Para alcanzar los objetivos de \emph{Producción Sostenible} y \emph{Personalización en Masa}, la empresa requiere cumplir con un conjunto de \emph{principios} denominados \emph{Motivadores} \parencite{Ghobakhloo2018}, y el uso de unas herramientas y tecnologías denominadas como \emph{Habilitadores} \parencite{Ghobakhloo2018, Leitao2020} que se pueden agrupar dentro de la visión de ser una \emph{Empresa Integrada Digitalmente}.
+
+\cite{Trentesaux2016} señalan que la nueva visión en la industria debe ser $3S$ (\emph{Segura, Smart (inteligente), Sostenible}), y que la industria 4.0 es la que está en la intersección de esos tres principios. 
+
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.85\linewidth]{figuras/3STrentesaux}
+	\caption{El futuro de productos, procesos y sistemas industriales desde el punto de vista de 3S. Tomado de \cite{Trentesaux2016}}
+	\label{fig:3strentesaux}
+\end{figure}
+
+\begin{description}
+	\item[Seguridad.] Implica tomar en cuenta todos los aspectos asociados a  asegurar la confiabilidad, fiabilidad, pruebas, mantenibilidad del sistema en sus distintas dimensiones: producto, procesos, seguridad con el humano, ambiente y los recursos \parencite{Benard2008}. El sistema debe ser capaz de adaptarse a fallos en procesos, recursos o materias primas.
+	\item[Inteligencia (Smartness).] Asociado a la ejecución de un ``control inteligente'' referente a: productos, procesos sobre unos recursos manejados de manera eficiente. La inteligencia se basa en el conocimiento del proceso, la determinación de la condición de los recursos para satisfacer de manera sostenible demandas en el mercado. El conocimiento implica saber condición y conectividad de la infraestructura de producción, los modelos de producto, los esquemas de control de procesos, para tomar decisiones que conlleven a una producción eficiente.
+	\item[Sostenibilidad.] La sostenibilidad tiene dos aspectos a ser considerados: i) ser una empresa \emph{verde}, esto es, amigable con el ambiente, eficiente en el uso de la energía para eliminar o reducir la traza de carbono, con poco o ningún desperdicio que dañe el ambiente y, ii) ser rentable asegurando satisfacer al cliente con productos de calidad y una alta rentabilidad. 
+	
+\end{description}
+
+\subsection{Tendencias en la evolución Industria 4.0}
+
+La industria a nivel mundial busca un incremento en productividad, flexibilidad y agilidad en los sistemas de manufactura mediante la incorporación de los avances en Tecnologías de la Información y Comunicaciones, y en las Tecnologías de Operación \parencite{Santos2019}. La industria ha pasado por 4 grandes etapas en su evolución: 1) la era del vapor, debida a la incorporación de la máquina de vapor que suministro energía para la primera revolución industrial, 2) la era de la electricidad, donde asociado al uso de la electricidad se incorporaron procedimientos que permitieron la producción en masa; 3) la era de la información, donde se incorporaron equipos electrónicos en el piso de planta que controlaban la producción, y la computación en la gestión de la planta que facilitaba el proceso de toma de decisiones; y la 4) que está en evolución y que se denomina la era de los sistemas ciber-físicos \parencite{Xu2018,Colombo2017}. Industria 4.0 con la integración de los CPS puede cambiar la proceso de manufactura y ser la base de la Fábrica Inteligente del futuro \parencite{Samaranayake2017}.
+
+La evolución hacia la empresa integrada comienza a darse en las dos últimas décadas del siglo XX, con el concepto de Manufactura Integrada por el Computador (\textbf{CIM} por las siglas de Computer Integrated Manufacturing ) y aparece un primer esquema de integración totalmente jerárquico que es \emph{Purdue Enterprise Reference Architecture} (PERA) \parencite{Williams1994}, base de los esquemas de referencia ISA -- 88 e ISA -- 95 \parencite{Chacon2010a}.  
+
+\subsubsection{Principios de implantación para I 4.0}
+
+El elemento de base de I 4.0 son los CPS \parencite{Colombo2017,Leitao2016,Karnouskos2020,Xu2018}, por lo que aparece como el primer elemento a considerar en la transformación digital para una empresa. Modelar la organización tomando en cuenta este principio implica un cambio profundo en la visión de la organización. La idea de que los procesos y los recursos tengan conciencia de sus capacidades, implica tener modelos de comportamiento para ellos. 
+
+
+Los principios para la implantación del paradigma I 4.0 según el análisis hecho en \cite{Hermann2016} son: 
+\begin{description}
+	\item[Componentes] El componente es un concepto de base en I 4.0 y representa un objeto físico o lógico que puede ser accedido mediante su \emph{``Administrative Shell''} \parencite{Grangel-Gonzalez2016, Lueder2017}. Los componentes se describen por:
+	\begin{itemize}
+		\item Sistemas ciber-físicos
+		\item Internet de las Cosas
+		\item Internet de los Servicios
+		\item Fábrica inteligente
+	\end{itemize}
+	\item[Principios] Los componentes deben cumplir con los principios o características siguientes \parencite{Gilchrist2016}:
+	\begin{itemize}
+		\item Interoperabilidad
+		\item Virtualización
+		\item Descentralización
+		\item Capacidad de tiempo real
+		\item Orientación por Servicios
+		\item Modularidad
+	\end{itemize}
+	
+\end{description}
+
+
+\subsubsection{Requerimientos de implantación para I 4.0}
+
+\cite{Cruz2017} definen un conjunto de requerimientos para los CPPS y que se generalizan hacia Industria 4.0 incluyendo la especificación RAMI 4.0 y que se muestran en la tabla \ref{tab:requirements}.
+
+\begin{table}[h]
+	\caption{Requerimientos funcionales para los Sistemas Ciber-físicos. Adaptado de \parencite{Cruz2017}}
+	\label{tab:requirements}
+	\begin{center}
+		\scalebox{0.90}{
+			\begin{tabular}{p{4.cm}|p{8.cm}} \hline
+				
+				Req 1. Condiciones mínimas CPPS  & i) Modelo del CPPS debe ser independiente de la tecnología.
+				ii) Uso de estándares I-IoT para la comunicación con el piso, iii) Deben estar basados sobre la recomendación ISA-95 y iv) Deben ser adaptables a nuevos productos\\ \hline
+				Req 2. Atributos de inteligencia en sus procesos & i) Autonomía, ii) Protocolos de Comunicación y Ontología comunes, iii) Cooperación y, iv) Proactividad \\ \hline
+				Req 3. Modelado formal de procesos & i) Uso de estándares, ii) Uso de los principios de abstracción y, iii) IDE para el desarrollo\\ \hline
+				Req 4. Integración de humanos y Sistemas. & Los distintos componentes del sistema deben ser capaces de interoperar entre si. Máquina - Maquina, Humano - Sistema. Interfaces, protocolos, conectividad que permitan la interacción. \\ \hline
+			\end{tabular}
+		}
+	\end{center}
+	
+\end{table}
+
+Para industria 4.0 se incorpora un quinto requerimiento asociado a un estándar para la implantación de I 4.0: Usar la arquitectura de referencia \parencite{PlatformIndustrie2018}.
+
+
+\subsubsection{Transición de la tercera revolución a la cuarta revolución}
+
+En la tercera revolución industrial, o era de la información, con la aparición del computador, se comenzó a hablar de la necesidad de tener la empresa integrada, de donde sale el concepto \emph{Manufactura Integrada por el Computador}. Este idea de tener una empresa totalmente integrada cubre varios elementos como son: Interoperabilidad, Interconectividad, Interfaces, Integración, e Interacción \parencite{Mordecai2013}, donde la interoperabilidad es la propiedad de dos componentes que están interconectados para poder intercambiar información y cooperar para alcanzar algún objetivo. Un análisis de los motivadores de las transiciones se da en \parencite{Popkova2019}. La última transición es habilitada por el desarrollo tecnológico y nuevos esquemas organizacionales, el enfoque cambia hacia enfoques descentralizados \parencite{Samaranayake2017}, donde los distintos componentes deben integrarse mediante esquemas de coordinación, cooperación.
+
+\cite{Gilchrist2016a} señala lo siguiente: ``Industria 4.0, al igual que muchas nuevas tecnologías del siglo XXI, no es un concepto nuevo; es el renacimiento de un viejo concepto usando nuevas tecnologías e innovaciones, en este caso uniendo tecnologías de información, operaciones y comunicaciones.
+
+Industria 4.0 está en plena evolución y cubre los aspectos de transformación tanto en tecnologías como en métodos que se están aplicando en la industria \parencite{Xu2018a, Wang2016} y en las cadenas de suministro \parencite{Ivanov2020}. En muchos casos, se le da más importancia a las tecnologías disponibles que al elemento de gestión inteligente de la empresa. 
+
+Desde ese punto de vista de gestión de las operaciones, \cite{Ivanov2020} dan esta definición de I 4.0
+
+\begin{quote}
+	Industria 4.0 es una integridad de tecnologías, conceptos organizacionales y principios de gestión que subyacen a una red de producción rentable, receptiva, resiliente y sostenible, basada en datos, adaptable dinámica y estructuralmente a los cambios de la oferta y la demanda a través de una rápida reorganización y reasignación de sus componentes y capacidades.
+\end{quote}
+
+
+Desde el punto de vista de piso de planta \cite{Xu2018a} señalan:
+\begin{quote}
+	\ldots es la integración de tecnologías de computación y redes en la producción industrial y los sistemas de manufactura para automatizar y tener seguridad y control de los procesos. Implica el uso de Internet Industrial de las Cosas.
+\end{quote}  
+
+\subsection{La manufactura holónica}
+\label{ss:manufactura-holonica}
+
+Dentro de las visiones planteadas aparecen los \emph{Sistemas Holónicos de Manufactura} desarrollados en los últimos años del siglo XX \parencite{McFarlane1995,VanBrussel1998,Wyns1999,Maturana1999} y que continúan siendo vigentes \parencite{Indriago2016,Valckenaers2020,Derigent2020,Borangiu2020a,Chacon2021} y que serán explicado más adelante.
+Otros conceptos como Sistemas Ciber-Físicos \parencite{Lee2005}, los Sistemas de Producción Ciber-Físicos \parencite{Monostori2014,Vogel-Heuser2015a,Monostori2016}; los Gemelos Digitales propuestos por \cite{Grieves2005}, se han incorporado en la manufactura en representación de los distintos componentes de un sistema de producción inteligente \parencite{Tao2017,Tao2019b}. Una unión entre los sistemas holónicos y los sistemas ciber-físicos es mostrada en \cite{Wang2016a}.
+
+Asociados a los \emph{sistemas holónicos} está la \emph{Manufactura Orientada por Servicios} definida por \cite{Borangiu2009} sobre la base un \emph{sistema de ejecución de manufactura holónico (HMES)} donde los recursos (unidades de producción) están encapsulados como un ``proveedor de servicios'' que es una interfaz entre el HMES y el sistema de control local del recurso. 
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/Borangiu2009}
+	\caption{Arquitectura para un HMES utilizando SOA. (Tomado de \cite{Borangiu2009})}
+	\label{fig:borangiu2009}
+\end{figure}
+
+En la sección \ref{sec:sisprodhol} extenderemos el concepto de Sistemas Holónicos de Manufactura.
+
+\section{Descripción del Sistema de Producción.}
+\label{sec:descr_sist_prod}
+\label{sec:descripcionSistProd}
+Independientemente de la visión que se tenga de la producción se hace necesario: describir el sistema, planificar las actividades de producción, hacerle un seguimiento a las actividades mencionadas y finalmente evaluar el rendimiento de las mismas, con el fin de tener un manejo completo de las operaciones del sistema. Las diferentes tareas que se encuentran en la organización asociados a los ejes mostrados en la Figura \ref{fig:arccollaborativemanufacturing} que van desde la creación del producto a la gestión de la empresa y la gestión de los procesos de producción, forman un eco-sistema de aplicaciones que deben ser integradas. 
+
+\cite{Lu2016a}  plantean también un modelo en tres ejes para la manufactura inteligente y que se muestra en la Figura \ref{fig:smartmanufacturingecosystem} entre los ejes existe un intercambio de información que debe asegurarse para tener la empresa integrada y se lista el conjunto de sistemas necesarios en Manufactura inteligente. 
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/smartManufacturingEcosystem}
+	\caption{Ecosistema en Manufactura Inteligente. tomado de \cite{Lu2016a}}
+	\label{fig:smartmanufacturingecosystem}
+\end{figure}
+
+
+Para lograr la descripción del sistema y que ésta sea común a todos los entes participantes (humanos o sistemas) en el manejo de las operaciones, es necesario tener un conjunto de definiciones comunes que permita la interacción entre todos los procesos \parencite{Gruninger2000}. El uso de una ontología dentro de la empresa garantiza una visión común y la interoperabilidad entre sus sistemas. \cite{Jasko2020} describe como la nueva generación de sistemas de gestión de las operaciones debe estar basado en una ontología que permita la integración entre los procesos de piso de planta, los procesos de gestión de operaciones y los procesos de gestión del negocio.
+
+Varios modelos de referencia como soporte a la automatización e integración de los procesos de producción se encuentran en la literatura. \cite{Williams1994} propone \textbf{PERA} (Arquitectura de Referencia Empresarial de Purdue), que describe una manera de integrar los procesos a través de una arquitectura de tecnologías de información desde el piso de planta hasta el nivel de gestión de empresas. PERA es la base de le modelo ISA - 95 \cite{ISA-952000} pasando a ser una norma ISO, y es adoptado dentro de RAMI 4.0 e IIRA \parencite{Moghaddam2018a}. Estos estándares establecen definiciones para el proceso de producción y una forma de lograr la integración.
+
+\cite{Cutting-Decelle2007} hacen un análisis del estándar ISO 15531 MANDATE en la utilización de los tres conceptos básicos en sistemas de producción Producto, Procesos y Recursos y de como estos pueden ser vistos de manera distinta según el eje sonde se trabaje y plantean el desarrollo de esquemas de transformación de modelos entre distintas plataformas para lograr la integración. Por ejemplo el modelo del producto tales como dimensiones, material a utilizar son importantes en el eje de producción, esta información no es utilizada por aplicaciones de seguimiento del mercado. En el caso del recurso, la materia prima es un recurso para algunos, pero para otros el recurso son los equipos; de donde un recurso puede desaparecer al ser transformado en producto mientras que el otro es utilizado y al finalizar su uso regresa al estado anterior.
+
+En la figura \ref{fig:ontologiappr} se muestran los tres elementos centrales del proceso de manufactura: el proceso, el producto y el recurso. En el capítulo \ref{cap:ontologia} se presentarán varias ontologías que relacionan el producto o parte del mismo, que es el resultado de un proceso sobre un recurso específico.
+
+\begin{figure}[th]
+	\centering
+	\resizebox{0.9\textwidth}{!}{ % reduccion
+		\input{figuras/ontologia_ppr_tikz}}
+	\caption{Elementos principales de un proceso de manufactura (Triángulo PPR)}
+	\label{fig:ontologiappr}
+\end{figure}
+
+Existen muchas ontologías para la descripción de los sistemas de manufactura y en todas se encuentran estos tres elementos y que utilizan algún estándar asociado a los procesos de manufactura. Las Ontologías se apoyan en estándares cómo ISA -- 95, por ejemplo \cite{Li2018, Chungoora2013, Yue2019} Las ontologías pueden centrarse en la descripción del producto, su ciclo de vida y su proceso de fabricación como la ontología PRONTO (Product Ontology) \parencite{Gimenez2008} o definirse la ontología a partir del estudio de los procesos \parencite{Cao2018a,Cao2019,Cao2019a}. 
+
+En el caso de Sistemas Holónicos de Manufactura varias ontologías tratán de abordar esta visión: \cite{Simon-Marmolejo2017} presentan una ontología que se adapta a diferentes arquitecturas holónicas, \cite{Borgo2004} y \cite{Borgo2007} describen ADACOR \parencite{Leitao2003a, Leitao2005}; \cite{Jules2013} desarrollan para un caso de uso una ontología sobre los conceptos de Orden, Recurso y Producto usando Agentes como STAFF dentro de la visión PROSA.  
+
+El \textbf{Recurso} tiene un conjunto de \emph{competencias} o \emph{capacidades} que son necesarias para obtener un \textbf{producto}, y que las podemos definir como un \emph{servicio} suministrado por un recurso. Cada \emph{servicio} es realizado siguiendo un procedimiento de acuerdo al \textbf{Recurso} y que se conoce como \textbf{Proceso}. 
+
+Un \textbf{Producto} es obtenido mediante un conjunto de \emph{etapas}; cada \emph{etapa} obtiene su resultado mediante la utilización de un \emph{servicio} que es suministrado por un \textbf{Recurso}. Esto se conoce como la \emph{Cadena de Valor}, o también como la \emph{Ruta} del \textbf{Producto}.
+
+El \textbf{Proceso} referido al conjunto de \emph{actividades}, u \emph{operaciones} que se realizan para obtener el producto. El término proceso también puede ser utilizado para otras actuvidades asociadas como la planificación de la producción o el diseño del producto.
+
+En el Capítulo \ref{cap:ontologia} se propondrá una ontología para describir el proceso de producción.
+
+
+\section{El Sistema de Producción visto desde el enfoque holónico}
+\label{sec:sisprodhol}
+
+El concepto de Sistemas Holónicos de Manufactura aparece a inicios de la década de los 90 dentro del proyecto de Sistemas Inteligentes de Manufactura \parencite{VanBrussel1994}. \cite{Zhang2000} definen al holón como una parte identificable de un sistema de manufactura que tiene una identidad única, y puede tener un conjunto de partes subordinadas a la vez que puede ser parte de un mayor elemento. El término Holón es una palabra compuesta del término \emph{Holos} que significa el todo y la partícula \emph{-on} que representa la parte. Entonces Holón es un todo que puede ser la parte de un todo más general. 
+
+\subsection{Holonic Component-Based Architecture \parencite{Chirn2000}}
+
+Dentro de estos primeros trabajos tenemos \cite{McFarlane2000, Chirn2000a} donde se propone una arquitectura que se muestra en la Figura \ref{fig:arquitecturageneralholonmcfarlanebussman} y que debe tener las características siguientes:
+
+
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.5\linewidth]{figuras/arquitecturaGeneralHolonMcFarlaneBussman}
+	\caption{Arquitectura General propuesta por \cite{McFarlane2000}}
+	\label{fig:arquitecturageneralholonmcfarlanebussman}
+\end{figure}
+
+\begin{itemize}
+	\item Autonomía --  la capacidad de una unidad de manufactura para crear y controlar, por sí mismo, la ejecución  de sus planes / estrategias (y mantener sus propias funciones).
+	\item Cooperación -- El proceso mediante el cual un conjunto de unidades de fabricación desarrollan planes mutuamente aceptables y los ejecutan.
+	\item auto-organización -- La capacidad de las unidades de fabricación para reunirse y organizarse a sí mismas para lograr un objetivo de producción.
+	\item  Reconfigurabilidad -- La habilidad de una unidad de fabricación de modificarse simplemente de manera oportuna y rentable para lograr el desempeño de una función.
+\end{itemize}
+
+Los holones principales de un sistema de manufactura son:
+\begin{itemize}
+	\item Holón Recurso --  Una unidad que realiza uno o más procesos físicos o de transporte con sus sistemas de control y que incluye el recurso humano necesario además del equipamiento para realizar sus funciones.
+	\item Holón Producto -- El producto y los elementos necesarios (humanos y sistemas) para iniciar y monitorear su producción.
+	\item Holón Orden -- Una unidad que contiene los requerimientos de una orden específica incluyendo tiempo, cantidad, calidad, tipo de producto a ser obtenido y la información sobre el cumplimiento del requerimiento de producción.
+	\item Holón Coordinador -- Unidad de soporte (opcional) que coordina entre distintos holones la ejecución de la orden y el logro del objetivo de la fábrica. 
+\end{itemize}
+
+\subsection{Product Ressource Order Staff Architecture}
+
+\cite{Valckenaers1998}  presentan la propuesta \textbf{PROSA} (Producto -- Recurso -- Orden -- Staff) con definiciones similares a las de McFarlane y su grupo basadas en la propuesta IMS. Las relaciones entre los holones se muestra en la Figura \ref{fig:prosaumlvalckenaers}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figuras/ProsaUMLValckenaers}
+	\caption{Bloques básicos de un Sistema de Manufactura Holónico. Tomado de \cite{Valckenaers1998}}
+	\label{fig:prosaumlvalckenaers}
+\end{figure}
+ 
+Los holones principales son:
+\begin{itemize}
+	\item Holón Recurso -- Compuesto de una parte física qque realiza los procesos físicos y una parte con la capacidad de tomar decisiones. Internamente es capaz de gestionar sus recursos internos y conoce sus capacidades y la forma como desempeñar sus funciones. Está constituido por el equipamiento, los sistemas de control y el personal operario y supervisor.
+	\item Holón Producto -- Asociado al ciclo de vida del producto, conoce el conjunto de procesos que son necesarios para obtener el producto, la fórmula (lista de componentes) y la especificaciones técnicas del producto.
+	\item Holón Orden -- Mantiene toda la información referente al producto que se está obteniendo. La Orden sigue al proceso para conocer su avance.
+	\item Holón Staff -- Es un holón de apoyo, consultoría para la organización de los planes de producción.
+\end{itemize}
+
+\subsection{Adacor \cite{Leitao2005}}
+
+``ADACOR está conformado por un conjunto de holones autónomos -- cooperativos, donde cada holón representa un componente del sistema de producción. Un holón puede ser un recurso físico de manufactura (una máquina de control numérico, un robot, una paleta de transporte) o una entidad lógica
+(Un producto o una orden). Un holon genérico ADACOR contiene un dispositivo de control responsable 
+de la regulación de todas las actividades relacionadas con el holón y si existe un recurso físco con las habilidades para realizar una tarea de manufactura.''
+
+La arquitectura define cuatro holones principales:
+\begin{description}
+	\item [Holón Producto] Similar al holón Producto de Prosa.
+	\item [Holon Tarea] Tiene el mismo concepto que el holón Orden de Prosa. Define lo que hay que hacer.
+	\item [Holón Operacional] Representa al holón recurso en Prosa.
+	\item [Holón Supervisor] Coordina y optimiza las tareas en ejecución partiendo de un control descentralizando 
+\end{description}
+
+La posibilidad de reconfiguración del sistema a partir de una negociación entre los holones supervisor se muestra en la Figura \ref{fig:adacorleitao2005}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/adacorLeitao2005}
+	\caption{Control adaptativo usando holones en ADACOR. Tomado de \cite{Leitao2005}}
+	\label{fig:adacorleitao2005}
+\end{figure}
+
+\cite{Borgo2004} proponen una ontología para sistemas holónicos basados en la propuesta ADACOR \parencite{Leitao2003,Leitao2003a,Leitao2004} que presenta una Arquitectura de Control para sistemas de manufactura holónicos. 
+
+
+\subsection{La Unidad Holónica de Producción}
+\label{ss:Unidad-Holonica-Produccion}
+
+Para la descripción de la empresa de producción partiremos de la visión de sistemas holónicos, usaremos algunos elementos de  ISA -- 95 y de los sistemas ciber-físicos. Estaremos centrados en la idea de un Recurso Inteligente.
+
+Un recurso Inteligente es aquel que puede tomar decisiones de manera \emph{autónoma}, y esto se logra si el sistema tiene el conocimiento del \emph{proceso} que se expresa mediante modelos, es capaz de influir sobre el proceso para poder asegurar un comportamiento deseado para lograr un objetivo aceptado.
+
+El primer elemento dentro de la concepción es el del Recurso Inteligente, donde  el concepto de inteligencia propuesto en \cite{Albus1991}. La toma de decisiones usando este concepto de inteligencia se realiza mediante ciclos se dan en cada uno de los niveles de la jerarquía. El ciclo se muestra en la Figura \ref{fig:elementosinteligencia}. 
+
+\begin{figure}[th]
+	\centering
+	\resizebox{0.75\textwidth}{!}{\input{figuras/elementosInteligencia}}
+	\caption{Elementos presentes en un sistema inteligente (Modificado de \cite{Albus1991}).}
+	\label{fig:elementosinteligencia}
+\end{figure}
+ 
+\begin{quote}
+	Se define Inteligencia como aquello que produce un comportamiento exitoso.
+	
+	\ldots Como mínimo, la inteligencia requiere de la habilidad de medir el entorno, tomar decisiones y controlar las acciones. Niveles más altos incluyen la habilidad de reconocer objetos y eventos, representar el conocimiento mediante un modelo del mundo, y razonar acerca de planes para el futuro.
+	
+	\ldots Desde el punto de vista de la teoría de control, la inteligencia podría definirse como un ``timonel del comportamiento'' bien informado. La inteligencia es la integración del conocimiento y la retroalimentación en un sistema de control sensorial-interactivo dirigido a objetivos que puede hacer planes y generar acciones efectivas y decididas dirigidas a lograrlos.
+	
+	
+\end{quote}
+
+
+Los niveles de decisión en un sistema complejo son jerárquicos, dependiendo del tipo de decisiones que se tomen. Establecer planes, programar actividades, controlar la ejecución son niveles distintos, y por lo general, $i$) el establecimiento de planes implica definir un conjunto de actividades sobre un grupo de recursos que deben interactuar, $ii$) la programación implica establecer en el tiempo el momento de ejecución de las actividades sobre los recursos seleccionados, el cual puede ser reprogramado en el caso de una falla en un recurso y $iii$) el control de la ejecución implica la coordinación entre los diferentes recursos y el control local de la ejecución de las distintas tareas para lograr el cometido.
+
+
+Una de las jerarquías más conocidas es la de ISA -- 95 que se muestra en la Figura \ref{fig:isa95jerarquia}
+
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figuras/ISA95Jerarquia}
+	\caption{Jerarquía funcional en ISA - 95. Tomado de \cite{ISA-952000}}
+	\label{fig:isa95jerarquia}
+\end{figure}
+
+
+Otra jerarquía es la propuesta por \cite{Lee2015} modificada por \cite{Monostori2016} para sistemas ciber-físicos y que se muestra en la figura \ref{fig:5lCyberPhysicalMonostori}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.4\linewidth]{figuras/5lCyberPhysicalMonostori}
+	\caption{Arquitectura de cinco capas para Sistemas Ciber-Físicos (Tomada de \cite{Monostori2016}}
+	\label{fig:5lCyberPhysicalMonostori}
+\end{figure}
+
+
+
+Partiendo de los Sistemas Holónicos de Manufactura, proponemos utilizar la descripción de un Sistemas Holónica de Producción mostrada en la Figura \ref{fig:unidadholonica} y que tiene los siguientes elementos:
+
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.5\linewidth]{figurasUML/UnidadHolonica}
+	\caption{Unidad Holónica de Manufactura}
+	\label{fig:unidadholonica}
+\end{figure}
+
+\begin{description}
+	\item[Sistema de Producción Holónico] Es un sistema inteligente en el sentido de Albus, implica la inteligencia para poder tomar decisiones con base al conocimiento y su capacidad de evaluar escenarios. Los distintos componentes del sistema holónico garantizan su autonomía para poder cumplir los objetivos asignados.
+	\item[Recurso] Es el elemento que realiza las transformaciones físicas de los insumos para lograr cumplir un \emph{servicio}.
+	\item[Servicio] Representa el conjunto de capacidades que tiene el SHP. Un servicio de manufactura puede ser el fabricar un producto o el realizar una tarea para avanzar en el logro de un producto o servicio.
+	\item[Conocimiento] Describe la forma como se presta un servicio en un recurso. Para ISA -- 95 un producto tiene un modelo de producto que se realiza mediante un conjunto de etapas, y un proceso se realiza en un conjunto de pasos; un paso tiene un conjunto de especificaciones para lograrlo, por ejemplo, temperatura, velocidad, presión, etc.
+	\item[Supervisor] Conjunto de agentes que realizan las distintas funciones necesarias para lograr el cometido del SHP. El supervisor puede establecer compromisos y coordinarse con otros SHP para establecer objetivos de producción. Cuando el objetivo ha sido establecido, coordina con otras SHP las su ejecución e internamente controla sun ejecución.
+	\item[Configuración] Para lograr un servicio, el supervisor establece la secuencia de operaciones necesarias para alcanzarlo usando los recursos adecuados. Una configuración se establece para cada servicio objetivo de producción. La configuración tiene una fecha esperada de inicio y finalización así como el conjunto de tareas a ser realizadas.
+\end{description}
+
+Los conceptos presentados tienen un alto nivel de abstracción, por lo que un concepto engloba dentro de sí otros conceptos y relaciones que los completan, además existen las relaciones entre estos conceptos que son también elementos necesarios para tener una completa descripción del sistema de producción. 
+
+
+
+El humano en el lazo es un punto importante que se trabaja bajo el esquema de Industria 4.0 El humano juega distintos roles; es operario (capa física), supervisor (capa de control), planificador y modelador (capa ciber) tal como se muestra en la Figura \ref{fig:roleshumano}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/rolesHumano}
+	\caption{Roles del humano en el proceso de manufactura. Tomado de \cite{Cimini2020}}
+	\label{fig:roleshumano}
+\end{figure}
+
+
+En la capa ciber el sistema presenta un conjunto de funciones donde los objetos físicos y sus controles están almacenados de manera digital. El humano como modelador, debe describir los distintos objetos físicos, sus propiedades, comportamiento y las relaciones, con el fin de encontrar el comportamiento emergente del sistema. Estos modelos de comportamiento pueden ser afinados de manera automática usando la historia del sistema con el fin de mejorar las predicciones. La existencia de estos modelos permite evaluar escenarios con el fin de tomar decisiones de producción.  
+
+La capa ciber da la inteligencia al sistema, evaluando escenarios a partir de la información del piso de planta y del conocimiento de los procesos de producción, para establecer objetivos que sean sostenibles para la empresa. Un elemento fundamental para estas tareas son los Sistemas de Gestión de Operaciones.  
+
+\section{Los Sistemas de Gestión de Operaciones}
+
+Los Sistemas de Gestión de Operaciones de Manufactura (\textbf{MOM}, por sus siglas en inglés), así como los Sistemas de Ejecución de Manufactura (\textbf{MES}, por sus siglas en inglés), sirven de enlace entre las operaciones de Piso de Planta y la gestión de las operaciones de producción, mostrando el comportamiento de los distintos procesos que ocurren en los procesos de producción, bien sean de manufactura o en la industria de procesos. Pueden ser considerados como el corazón de la producción ya que maneja todas las etapas de la producción transformando las órdenes de producción que salen de los Sistemas de Planificación de Recursos Empresariales (\textbf{ERP}) a un programa de producción generando las órdenes de movimiento de materiales, secuencias de tareas a ser realizadas por los distintos recursos disponibles tomando en cuenta la eficiencia de los mismos.  
+
+De acuerdo a lo mostrado en la Figura \ref{fig:isa95jerarquia}, el MES / MOM cumple las funciones correspondientes a la capa 3 del modelo ISA -- 95, evaluando distintas alternativas para lograr el cumplimiento de los objetivos de producción dados por la capa 4. El MES conoce la capacidad y disponibilidad de los recursos necesarios, los diferentes modos de producción, la existencia de insumos para seleccionar la mejor configuración factible para cumplir el objetivo.
+
+Estos sistemas han ido evolucionando de acuerdo a la evolución de los enfoques de automatización empleados para la fecha.  \cite{Jasko2020} indican como ha cambiado la concepción de los MES al pasar de enfoques centralizados a una visión más distribuida del sistema de gestión, y la incorporación de los conceptos de Sistemas Ciber-Físicos dentro del lazo de toma de decisiones en la capa de gestión de los procesos de producción.
+
+\cite{Valckenaers2005} propone un mecanismo basado en exploración de rutas posibles para generar la orden. Agentes que representan los recursos y el conocimiento sobre como obtener el producto generan distintas alternativas para encontrar la mejor, la cual se transforma en el holón orden. Los agentes que representan los recursos y el conocimiento del producto están ubicados en la capa MES, tal como se muestra en la Figura \ref{fig:hmesvalckenaers2005}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/HMESValckenaers2005}
+	\caption{Propuesta de PROSA para tener un HMES. (Tomado de \cite{Valckenaers2005})}
+	\label{fig:hmesvalckenaers2005}
+\end{figure}
+
+
+\cite{Simao2006} propone un mecanismo basado en reglas de producción entre Holones Producto y Holones Recurso para establecer una secuencia de operaciones que permita obtner el producto.
+
+
+\cite{Borangiu2015} presenta una descripción de la empresa de producción en una Arquitectura de Manufactura Orientada por Servicios dentro de una visión holónica.  Los holones recurso prestan servicios para responder de manera ágil a los flujos de procesos que se presentan en la empresa de manufactura. La capa MES responsable del seguimiento, planificación de las operaciones está organizada según se muestra en la Figura \ref{fig:borangiu2015mes}.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figuras/Borangiu2015MES}
+	\caption{Arquitectura SOA para la integración total de los holones. Tomado de \cite{Borangiu2015}}
+	\label{fig:borangiu2015mes}
+\end{figure}
+
+
+\subsection{El MES / MOM en Industria 4.0}
+
+Los MES son considerados la puerta de entrada a la Industria 4.0, y que los MES deben adaptarse a las características de cada empresa \parencite{Mantravadi2019, Mantravadi2022, Tabim2024}; los nuevos MES deben cambiar la visión de una optimización sobre una producción en masa de productos con poca variabilidad, a una producción personalizada con lotes pequeños \parencite{Almada-Lobo2015}. Industria 4.0 tiene un conjunto de principios como la descentralización, la virtualización que implican un cambio de los MES tradicionales basados en una estructura jerárquica centralizada y con una información que no se actualiza en tiempo real. Las nuevas tecnologías IoT garantizan un flujo de información completo de lo que sucede en el piso de planta en tiempo real, lo que facilita tener sistemas reactivos ante anomalías en el piso de planta, y una toma de decisiones sobre producción más segura asociados a la existencia de un conocimiento sobre los métodos de producción que están digitalizados. 
+
+\cite{Shojaeinasab2022} señalan que existe una gran demanda de sistemas que efectivamente cumplan con los principios de I 4.0 por lo que existe una necesidad de conocer el estado del arte de I 4.0 para definir las implementaciones de los MES que efectivamente se adapten a los nuevos requerimientos.
+
+El proceso de toma de decisiones en una planta puede modelarse como un sistema de control en varias capas. La capa más externa asociada a las decisiones estratégicas de la planta, un nivel intermedio asociado a la toma de decisiones asociadas a las operaciones de producción y un nivel más interno asociado a las funciones de control directo de los procesos físicos de producción.
+
+Partiendo de la visión de Sistemas Ciber-físicos viendo al control del sistema de producción como un conjunto de lazos de realimentación podemos indicar que un sistema de control es un mecanismo que asegura que un componente del sistema o el sistema global cumpla unos objetivos. El sistema de control trabaja sobre el principio de realimentación del estado, que se obtiene mediante la captura de información sobre el proceso y los recursos de manera que permita determinar el estado del sistema. \cite{Trentesaux2009}, usando la propuesta de \cite{Baker1998}, propone la Figura \ref{fig:sistemacontrolado} para describir un sistema y su controlador.
+
+\begin{figure}[th]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figuras/sistemaControlado}
+	\caption{Sistema de Control para una planta. Modificado de \cite{Trentesaux2009}}
+	\label{fig:sistemacontrolado}
+\end{figure}
+
+El control de la planta se separa en capas que tratan distintos aspectos del control, que van desde las interacciones con clientes y proveedores hasta la regulación de procesos de piso de planta (procesos físicos), pasando por la planificación y secuenciamiento de las órdenes de producción, donde el control es de tipo lógico.
+
+
+En la Figura \ref{fig:ciclostomadecision} se muestra un sistema que toma decisiones de manera autónoma, a partir de mediciones del estado del proceso, el estado de los recursos y el conocimiento de la unidad para determinar la viabilidad física, logística y de sostenibilidad de satisfacer un requerimiento de producción.
+
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.45\linewidth]{figuras/ciclosTomaDecision}
+	\caption{Ciclos de toma de decisión en un sistema integrado. Modificado de \cite{Gamer2019}}
+	\label{fig:ciclostomadecision}
+\end{figure}
+
+Estos ciclos anidados utilizan información provenientes de los otros círculos, a la vez que modifican su ejecución y utilizan ``vistas'' distintas de los distintos elementos de producción. En el ciclo de decisiones más interno, las decisiones son tomadas con una frecuencia que permita reconstruir el estado del proceso físico que se está controlando y poder actuar sobre él.
+
+
+El ciclo más externo que está asociado a la evaluación de la sostenibilidad del proceso, considera el aspecto financiero y la normativa legal para la obtención del producto. Por lo tanto, el sistema considera costos de la materia prima y los recursos necesarios para determinar el costo de producción y verifica que se cumplan las restricciones legales asociadas al producto o servicio a producir. El conocimiento del método de producción, las restricciones del producto y del costo de los recursos es necesario. Ese conocimiento es provisto por las unidades de \emph{Investigación \& Desarrollo} y la de \emph{Mantenimiento}. Todos estos elementos corresponden a la capa MES o ciclo intermedio mostrado en la Figura \ref{fig:ciclostomadecision}.
+
+
+\begin{figure}[th]
+	\centering
+	\input{figuras/capa_fisica_capa_mes_tikz}
+	\caption{Capas Física y Ciber para un Sistema de Gestión de Operaciones}
+	\label{fig:capafisicacapames}
+\end{figure}
+
+
+La presencia del concepto de ``Gemelo Digital'' es central para el desarrollo del MES en I 4.0 pues sigue la evolución del proceso, la condición de los recursos y el monitoreo de la calidad del producto mediante un monitoreo continuo de la parte física, a la vez que permite la evaluación de los escenarios mediante la simulación del ambiente de producción. 
+Los Gemelos Digitales se corresponden a Recursos, Procesos y Productos y los modelos de los mismos deben permitir la composición de ellos para lograr describir las distintas configuraciones de la planta y así poder evaluar el comportamiento emergente de cada configuración.
+
+
+
+\section{El cambio en la gestión de la Producción: de la empresa jerárquica a la empresa colaborativa}
+\label{sec:jerar-colab}
+
+En la visión clásica de la arquitectura de toma de decisiones en una empresa manufacturera, el modelo de referencia ``Purdue Enterprise Reference Architecture'' (\textbf{PERA}) \parencite{Williams1989} es el que ha marcado la línea a seguir. PERA divide el control en 6 niveles tal como se muestra en la Tabla \ref{tab:pera}
+
+\begin{table}[ht]
+	\caption{Niveles en el modelo PERA}
+	\label{tab:pera}
+	\scalebox{.9}{
+		\begin{tabular}{|p{1.5cm}|p{2.5cm}|p{3cm}|p{6.5cm}|}
+			\hline
+			\textbf{Nivel} & \textbf{Nombre} & \textbf{Descripción} & \textbf{Aplicaciones de soporte} \\ \hline
+			Nivel 5 & Gestión Empresarial & Planificación estratégica y gestión corporativa & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item ERP (SAP, Oracle, $\ldots$) 
+					\item Sistemas de Inteligencia de Negocios \textbf{BI}
+					\item Gestión financiera
+					\item CRM
+				\end{itemize}
+			\end{minipage} \\ \hline
+			Nivel 4 & Planificación de Planta & Gestión de Operaciones y Logística de Planta & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item Sistemas de Ejecución de la manufactura (MES)
+					\item LIMS 
+					\item MRP / MRP II
+					\item Manejo de almacenes (WMS)
+				\end{itemize}
+			\end{minipage} \\ \hline
+			Nivel 3 & Control de la producción & Supervisión y coordinación de procesos & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item SCADA, HMI 
+					\item Manejo de lotes, Sistemas de Seguimiento
+				\end{itemize}
+			\end{minipage} \\ \hline
+			Nivel 2 & Control Supervisor & Control de procesos en tiempo real & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item DCS, PLC 
+					\item Control de lotes, Control Avanzado
+				\end{itemize}
+			\end{minipage} \\ \hline
+			Nivel 1 & Control Básico & Control directo de los equipos & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item Controladores locales, Drivers, Relés inteligentes
+				\end{itemize}
+			\end{minipage} \\ \hline
+			Nivel 0 & Control Básico & Equipos y dispositivos de campo & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item Sensores, Actuadores 
+					\item Válvulas, Motores
+				\end{itemize}
+			\end{minipage} \\ \hline
+			
+	\end{tabular} }
+\end{table} 
+
+Esta arquitectura presenta las características siguientes:
+\begin{itemize}
+	\item Arquitectura jerárquica rígida
+	\item Comunicación principalmente vertical
+	\item Separación clara entre niveles
+	\item Tiempos de respuesta diferenciados por nivel
+\end{itemize}
+
+La Planificación y Control de la Producción (\textbf{PPC} por sus siglas en Inglés) es una función estratégica que constituye el núcleo de las operaciones. Su responsabilidad trasciende la mera transformación de insumos en productos o servicios, abarcando la coordinación de actividades, la optimización de recursos y la sincronización con otros procesos del negocio para garantizar un flujo productivo eficiente y continuo.
+
+En el modelo PERA, la función de PPC reside principalmente en el \textbf{Nivel 4 - Planificación de Planta}, donde sistemas como MES, MRP/MRPII coordinan las operaciones recibiendo órdenes desde el nivel empresarial (Nivel 5) y enviando programas detallados hacia los niveles de control (Niveles 2 y 3). Esta estructura jerárquica, si bien probada y efectiva durante décadas, presenta limitaciones en términos de flexibilidad y capacidad de respuesta ante cambios dinámicos en la demanda o condiciones de producción.
+
+Sin embargo, el advenimiento de la Industria 4.0 y los paradigmas de manufactura colaborativa han redefinido esta arquitectura tradicional hacia modelos más simplificados, integrados y autónomos.
+
+\subsection{Hacia la Manufactura Colaborativa: Un Modelo Simplificado}
+
+La transformación digital de la industria manufacturera, impulsada por las tecnologías de la Industria 4.0, ha dado lugar a una reconfiguración fundamental de la arquitectura de control y toma de decisiones. A diferencia del modelo PERA con sus seis niveles jerárquicos, los nuevos paradigmas proponen una estructura simplificada de cuatro capas que refleja la naturaleza distribuida, colaborativa e inteligente de los sistemas modernos de manufactura \parencite{UsugaCadavid2020, Canas2022}.
+
+La Tabla \ref{tab:manufactura_colaborativa} presenta esta arquitectura simplificada, donde se observa una integración más profunda entre las capas y una mayor autonomía en los niveles operativos.
+
+\begin{table}[ht]
+	\caption{Niveles en el modelo de Manufactura Colaborativa}
+	\label{tab:manufactura_colaborativa}
+	\scalebox{.9}{
+		\begin{tabular}{|p{1.5cm}|p{2.5cm}|p{3cm}|p{6.5cm}|}
+			\hline
+			\textbf{Nivel} & \textbf{Nombre} & \textbf{Descripción} & \textbf{Tecnologías Habilitadoras} \\ \hline
+			Nivel 3 & Capa de Negocio & Ecosistema empresarial extendido & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item ERP en la nube, PLM (Product Lifecycle Management), SCM (Supply Chain Management)
+					\item Analytics \& BI
+					\item Gemelo Digital empresarial
+				\end{itemize}
+			\end{minipage} \\ \hline
+			Nivel 2 & Capa de Operaciones & Gestión integrada de producción & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item MES colaborativo, APS (Advanced Planning \& Scheduling), QMS (Quality Management System)
+					\item Gemelo Digital de planta
+					\item IoT Platforms
+				\end{itemize}
+			\end{minipage} \\ \hline
+			Nivel 1 & Capa de Control Inteligente & Control autónomo y adaptativo & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item Sistemas ciber-físicos (CPS)
+					\item Control distribuido adaptativo
+					\item IIoT (Industrial IoT)
+					\item OPC UA, TSN
+					\item Gemelo Digital de proceso
+				\end{itemize}
+			\end{minipage} \\ \hline
+			Nivel 0 & Capa Física Inteligente & Activos físicos conectados e inteligentes & \begin{minipage}{6.4cm}
+				\begin{itemize}
+					\item Robots colaborativos (Cobots), Máquinas CNC conectadas, AGVs/AMRs autónomos
+					\item Sensores IIoT
+					\item Gemelos digitales de recurso
+				\end{itemize}
+			\end{minipage} \\ \hline
+	\end{tabular} }
+\end{table}
+
+Las características distintivas de este nuevo modelo incluyen:
+
+\begin{itemize}
+	\item \textbf{Estructura modular y reconfigurable:} Los sistemas pueden adaptarse dinámicamente a cambios en la demanda o configuraciones de producto sin necesidad de reprogramación extensiva.
+	
+	\item \textbf{Comunicación horizontal y vertical:} A diferencia del flujo predominantemente vertical de PERA, la manufactura colaborativa permite comunicación directa entre elementos del mismo nivel (máquina-máquina, sistema-sistema) y entre niveles no adyacentes.
+	
+	\item \textbf{Inteligencia distribuida:} La capacidad de procesamiento y toma de decisiones se distribuye a lo largo de todos los niveles, desde los dispositivos de campo hasta el nivel empresarial, permitiendo respuestas en tiempo real.
+	
+	\item \textbf{Interoperabilidad nativa:} El uso de estándares abiertos como OPC UA facilita la integración plug-and-produce de nuevos componentes sin necesidad de desarrollos específicos.
+	
+	\item \textbf{Autonomía adaptativa:} Los sistemas pueden auto-organizarse, auto-optimizarse y auto-repararse mediante el uso de inteligencia artificial y aprendizaje automático embebido.
+\end{itemize}
+
+\subsubsection{Implicaciones para la Planificación y Control de la Producción}
+
+En este nuevo paradigma, la función de PPC experimenta una transformación radical. Mientras que en PERA la planificación residía centralizadamente en el Nivel 4, en la manufactura colaborativa esta función se \textbf{distribuye e integra} a través de múltiples capas:
+
+\begin{itemize}
+	\item \textbf{Nivel 3 - Capa de Negocio:} La planificación estratégica se extiende más allá de los límites de la empresa, integrando proveedores y clientes en un ecosistema colaborativo. Los sistemas PLM y SCM permiten una planificación sincronizada de la cadena de valor completa.
+	
+	\item \textbf{Nivel 2 - Capa de Operaciones:} Los sistemas APS (Advanced Planning and Scheduling) y MES colaborativos realizan una programación dinámica que se ajusta continuamente en función de los datos en tiempo real provenientes de la planta. El gemelo digital de planta permite simulación y optimización continua.
+	
+	\item \textbf{Nivel 1 - Capa de Control Inteligente:} Los sistemas ciber-físicos (CPS) ejecutan micro-planificación autónoma, ajustando parámetros de proceso y secuencias de operación sin intervención humana. La comunicación máquina-máquina permite negociación de recursos y re-programación colaborativa.
+	
+	\item \textbf{Nivel 0 - Capa Física Inteligente:} Los robots colaborativos y AGVs autónomos toman decisiones de navegación y ejecución de tareas de forma descentralizada, adaptándose a condiciones cambiantes del entorno productivo.
+\end{itemize}
+
+Esta distribución de la inteligencia de planificación reduce drásticamente los tiempos de respuesta (de horas o días en PERA a segundos o minutos en manufactura colaborativa) y permite una personalización masiva de productos manteniendo eficiencias comparables a la producción en serie.
+
+La Tabla \ref{tab:comparacion_pera_colaborativa} sintetiza las principales diferencias entre ambos paradigmas.
+
+\begin{table}[ht]
+	\caption{Comparación: PERA vs. Manufactura Colaborativa}
+	\label{tab:comparacion_pera_colaborativa}
+	\centering
+	\begin{tabular}{|p{3.4cm}|p{4.9cm}|p{4.9cm}|}
+		\hline
+		\textbf{Aspecto} & \textbf{PERA (Tradicional)} & \textbf{Manufactura Colaborativa} \\ \hline
+		Estructura & 6 niveles jerárquicos (0-5) & 4 capas simplificadas (0-3) \\ \hline
+		Comunicación & Vertical y secuencial & Horizontal y vertical simultánea \\ \hline
+		Integración & Limitada entre niveles & Totalmente integrada (plug \& produce) \\ \hline
+		Inteligencia & Centralizada en niveles superiores & Distribuida en todos los niveles \\ \hline
+		Toma de decisiones & Jerárquica y lenta & Autónoma y en tiempo real \\ \hline
+		Interoperabilidad & Protocolos propietarios & Estándares abiertos (OPC UA, MQTT) \\ \hline
+		Adaptabilidad & Baja (requiere reprogramación) & Alta (auto-adaptativa) \\ \hline
+		Colaboración & Limitada entre sistemas & Nativa (máquina-máquina, humano-máquina) \\ \hline
+		Tiempo de respuesta PPC & Horas a días & Segundos a minutos \\ \hline
+		Flexibilidad productiva & Producción en serie o lotes & Personalización masiva \\ \hline
+	\end{tabular}
+\end{table}
+
+\subsection{Control Descentralizado y Arquitecturas Distribuidas}
+
+En entornos de producción complejos, caracterizados por múltiples recursos que operan en paralelo para fabricar diversos productos, la gestión de las actividades se vuelve un desafío crucial. Históricamente, las estrategias para este fin han evolucionado significativamente: se ha transitado desde un control centralizado, donde una única entidad dictamina todas las acciones, hacia un modelo de control distribuido.
+
+En este paradigma más moderno, cada recurso o unidad de producción opera con un alto grado de autonomía para tomar decisiones locales. Sin embargo, el objetivo sigue siendo alcanzar un óptimo global para todo el sistema. Esto redefine el papel de la planificación central: en lugar de imponer órdenes directas, su función se transforma en una orquestación de las interacciones y secuencias entre las unidades autónomas. De este modo, se asegura que la colaboración entre partes independientes converja hacia los objetivos estratégicos de la empresa \parencite{Trentesaux2009, Meissner2017}.
+
+Diversos autores han analizado las arquitecturas de control en el contexto de Industria 4.0. \cite{Meissner2017} destaca que los efectos positivos deseados de mayor flexibilidad, robustez, reducción de complejidad y modularidad son consecuencia directa de distribuir las funciones de control y la autoridad de toma de decisiones entre múltiples entidades paralelas de decisión, lo que conduce a un comportamiento emergente (en lugar de impuesto) del sistema. Sin embargo, estos beneficios deben balancearse con los desafíos de coordinación y sincronización que implica la descentralización.
+
+Dentro de los principios de organización utilizados en la industria para mejorar la producción está el de abandonar la línea de producción lineal y rígida para adoptar redes de producción inteligentes, modulares y adaptables que utilizan datos en tiempo real para auto-optimizarse. Estos principios incluyen: modularidad \parencite{Tolio2010, DeToni1998}, descentralización \parencite{Suvarna2021}, flexibilidad \parencite{Sajjad2022}, y capacidad de reconfiguración \parencite{Koren1999,Lee2011}. Estos principios implican tener arquitecturas de control descentralizadas donde las unidades, en su autonomía, pueden negociar los servicios que prestan y asegurar su cumplimiento mediante sus propios mecanismos de control a nivel físico y la cooperación mediante mecanismos de control supervisor, bien sea descentralizado o centralizado.
+
+\subsubsection{Sistemas Ciber-Físicos de Producción}
+
+El piso de planta está conformado por un grupo de unidades autónomas que prestan servicios de producción, trabajando de manera coordinada para cumplir con los objetivos de producción de forma optimizada. Esta organización de infraestructura tecnológica, que incluye tecnologías de operación (\textbf{OT}) asociadas a cada unidad autónoma y tecnologías de Información (\textbf{TI}), forma un Sistema Ciber-Físico de Producción (\textbf{CPPS}).
+
+Los CPPS pueden definirse como sistemas de sistemas de elementos autónomos y cooperativos que se conectan entre sí de manera dependiente de la situación, en y a través de todos los niveles de producción, desde procesos a través de máquinas hasta redes de producción y logística, mejorando los procesos de toma de decisiones en tiempo real, la respuesta a condiciones imprevistas y la evolución a lo largo del tiempo \parencite{Cardin2019}.
+
+El desarrollo tecnológico en los sistemas de producción permite a las empresas obtener diferentes productos en la misma planta usando distintas configuraciones. Por otra parte, varios modelos de negocio se pueden implementar si la planta es flexible, pudiéndose producir lotes pequeños que garanticen la personalización masiva o responder a demandas específicas para un tiempo dado.
+
+\subsection{Modelos de Negocio y Estrategias de Producción}
+
+La coordinación de las actividades de producción implica la planificación y programación de las distintas actividades teniendo en cuenta la capacidad de los recursos y su condición para satisfacer las demandas de producción dependiendo del modelo del negocio utilizado. Estos modelos de negocio son principalmente: \emph{Producir para Inventario} (\emph{Make-to-Stock}, \textbf{MTS}) y \emph{Producir para Una Orden} (\emph{Make-to-Order}, \textbf{MTO}) \parencite{Chapman2006, Peeters2020}. 
+
+Estos dos modelos tienen procedimientos para la toma de decisión diferentes. Productos MTO deben ser entregados para una fecha determinada y la Planificación y Control de la Producción se enfocan en el tiempo y el secuenciamiento de las operaciones, mientras que MTS están orientados a evitar las faltas de inventario buscando minimizar costos de almacenamiento. Según \cite{Beemsterboer2016}, cada vez se usan más los sistemas de producción híbridos combinando MTO con MTS, lo que añade complejidad a la función de planificación al requerir estrategias diferenciadas según el tipo de producto.
+
+En el caso de empresas orientadas a fabricar para inventario (MTS), los objetivos de producción están asociados a una predicción de la demanda de productos, lo que puede llevar a tener sobre-producción de algunos rubros o falta de productos. En la producción asociada a los pedidos (MTO), el reto es poder fabricar el producto en un tiempo aceptable para el cliente, lo que implica conseguir los insumos y asignar equipos de manera eficiente.
+
+\subsection{Sistemas de Planificación Avanzada de la Producción}
+
+Los primeros sistemas de Planificación y Programación de la Producción de piezas, componentes, subconjuntos y artículos finales se basaban en plazos de entrega fijos con capacidad infinita y una lógica de programación inversa, lo que dio cabida a los Sistemas de Programación Avanzada de la Producción (\textbf{APS} por sus siglas en inglés) \parencite{Ozturk2014}. 
+
+En estos sistemas se toma en cuenta que pueden existir múltiples máquinas que realizan el mismo servicio y que se pueden enlazar en diferentes rutas. Los suministros deben ser entregados a los distintos nodos en el tiempo previsto para evitar paralización de la producción por falta de materiales y no tener materiales acumulados en los talleres.
+
+Como los sistemas de PPC son sistemas de información diseñados para asistir a los gerentes en la toma de decisiones, estas herramientas soportan todas las actividades que definen qué, cuánto y cuándo producir, comprar y entregar de manera eficiente para satisfacer las necesidades del cliente \parencite{Canas2022}. Debido a su naturaleza transversal en la empresa, mejorar las funciones de PPC puede conducir a una mejora global de los sistemas de manufactura. Con el advenimiento de la Industria 4.0, la copiosa disponibilidad de datos, el alto poder de cómputo y la gran capacidad de almacenamiento han hecho de los enfoques de Aprendizaje Automático (\textbf{ML} por sus siglas en inglés) una solución atractiva para abordar los desafíos de manufactura \parencite{UsugaCadavid2020, Bueno2020}.
+
+En la industria de procesos, \cite{Baldea2014} señala lo siguiente:
+\begin{quote}
+	Una instalación de producción capaz de fabricar múltiples productos (que, en la industria química, podrían contener diferentes compuestos químicos o diferentes grados/purezas del mismo componente), la programación de la producción tiene como objetivo identificar el orden (secuencia) en que se deben fabricar los productos, la asignación de tareas a los equipos y el tiempo exacto de las operaciones, que maximizan las ganancias al tiempo que satisfacen la demanda (cantidad) de cada producto en un período de tiempo determinado.
+\end{quote} 
+
+\subsection{Gemelos Digitales y Planificación en Tiempo Real}
+
+El Gemelo Digital (\textbf{DT} por sus siglas en inglés) es una tecnología prometedora que ofrece servicios versátiles para mejorar la inteligencia de manufactura \parencite{Yang2025}. En el contexto de PPC, los gemelos digitales permiten la simulación y optimización continua de las operaciones, facilitando la replanificación automática ante perturbaciones.
+
+\cite{Yang2025a} propone un método de programación en tiempo real basado en GRU para la colaboración producción-logística en talleres con gemelos digitales, demostrando cómo estas tecnologías pueden reducir significativamente los tiempos de respuesta y mejorar la coordinación entre diferentes áreas de la producción.
+
+\section{La Función de Planificación Integrada en el Paradigma de Industria 4.0}
+\label{sec:planificacion-integrada-4.0}
+
+\subsection{Introducción}
+En los sistemas de producción modernos, la planificación ha evolucionado desde un enfoque jerárquico y centralizado hacia un modelo integrado, adaptativo y descentralizado. Esta evolución responde a la necesidad de gestionar entornos productivos complejos, donde múltiples unidades autónomas deben cooperar para alcanzar un objetivo común, manteniendo restricciones críticas de calidad, flujo y recursos. La Industria 4.0 propone un marco donde la planificación no es una fase previa aislada, sino un proceso continuo y en tiempo real, habilitado por tecnologías como los holones, los sistemas ciber-físicos (CPS) y los gemelos digitales.
+
+\subsection{De la Planificación Tradicional a la Integración en Tiempo Real}
+Tradicionalmente, la planificación de la producción (PPC) se realizaba en niveles superiores (e.g., ERP), con escasa influencia de los datos operativos en tiempo real. Esto generaba planes a menudo rígidos y no ejecutables ante perturbaciones. En el nuevo paradigma, la función de planificación se acerca al nivel de ejecución (MES), fusionándose en un \textbf{sistema de control y planificación integrado}. Este sistema no solo dicta el \textit{qué} y el \textit{cuándo} producir, sino también el \textit{cómo} hacerlo de manera óptima, basándose en el estado actual y contextualizado de la planta.
+
+\subsection{Mecanismos de Cooperación y Control Descentralizado}
+La cooperación entre unidades de producción se asegura mediante mecanismos descentralizados que combinan:
+\begin{itemize}
+	\item \textbf{Autonomía local:} Cada unidad (representada como un \textit{holón} o CPS) cuenta con capacidad de decisión local para mantener la estabilidad operativa (e.g., mediante PLCs, controladores PID o MPC).
+	\item \textbf{Coordinación global:} Un supervisor actúa como orquestador, calculando y asignando consignas u objetivos globales basados en modelos. Este supervisor puede emplear algoritmos como:
+	\begin{itemize}
+		\item \textbf{Optimización por descomposición} para asignar recursos compartidos.
+		\item \textbf{Control Predictivo por Modelo (MPC) coordinado} para predecir y optimizar el comportamiento dinámico del sistema.
+		\item \textbf{Lógica basada en estados o eventos} para transitar entre modos de operación predefinidos.
+	\end{itemize}
+\end{itemize}
+
+\subsection{El Rol de los Gemelos Digitales en la Planificación Integrada}
+El gemelo digital es el componente clave que habilita la planificación adaptativa. Funciona como un modelo dinámico y virtual del sistema físico que:
+\begin{itemize}
+	\item \textbf{Contextualiza la planificación:} Traduce órdenes de producción genéricas en objetivos ejecutables, considerando restricciones físicas y operativas actuales.
+	\item \textbf{Permite simulación y predicción:} Se utiliza para evaluar escenarios \textit{what-if} y predecir el resultado de diversas estrategias antes de su implementación física.
+	\item \textbf{Facilita la replanificación automática:} Ante perturbaciones, el gemelo digital permite recalcular un nuevo plan factible y óptimo, que se despliega automáticamente en los controladores locales.
+\end{itemize}
+
+\subsection{Arquitectura Holónica: Autonomía y Cooperación}
+La arquitectura holónica proporciona el marco conceptual para diseñar sistemas de producción descentralizados. Cada holón (que puede ser una máquina, un robot o incluso un producto) es:
+\begin{itemize}
+	\item \textbf{Autónomo:} Capaz de tomar decisiones locales para cumplir sus sub-objetivos.
+	\item \textbf{Cooperativo:} Capaz de negociar e interactuar con otros holones para alcanzar metas globales emergentes.
+\end{itemize}
+Esta dualidad permite que el sistema sea a la vez robusto (gracias a la autonomía) y coordinado (gracias a la cooperación), soportando así la ejecución adaptativa del plan maestro.
+
+\subsection{Ciclo Cerrado de Planificación-Ejecución-Ajuste}
+La planificación integrada se implementa como un ciclo continuo y cerrado (\textit{closed-loop}):
+\begin{enumerate}
+	\item \textbf{Planificación inicial:} El sistema genera un plan basado en demandas y modelos de optimización.
+	\item \textbf{Generación de objetivos:} El supervisor traduce el plan en órdenes de trabajo ejecutables, usando el gemelo digital para garantizar su factibilidad.
+	\item \textbf{Ejecución autónoma:} Los holones o CPS ejecutan las órdenes, monitoreando su estado y reportando datos en tiempo real.
+	\item \textbf{Seguimiento y detección de desviaciones:} El gemelo digital se actualiza con datos operativos, permitiendo comparar lo planificado versus lo real.
+	\item \textbf{Replanificación automática:} Si se detecta una desviación crítica, el sistema simula y calcula un nuevo plan óptimo, reiniciando el ciclo de manera autónoma.
+\end{enumerate}
+
+\subsection{Conclusión}
+La función de planificación en Industria 4.0 deja de ser una actividad estática y se convierte en un proceso dinámico, adaptativo y estrechamente acoplado con la ejecución. Esta transformación es habilitada por la tríada conceptual: \textbf{holones} (para la autonomía y cooperación), \textbf{sistemas ciber-físicos} (para la integración entre lo físico y lo digital) y \textbf{gemelos digitales} (para la modelación y simulación). Juntos, forman la base de la fábrica inteligente, capaz de responder de manera autónoma y eficiente a cambios y perturbaciones, asegurando no solo la eficiencia operativa, sino también la resiliencia inherente del sistema productivo.
+ 
+\section{Evolución hacia la Empresa Inteligente: Arquitectura de Servicios Colaborativos}
+\label{sec:evol_a_empresa_int}
+
+La evolución desde el \textbf{modelo de empresa colaborativa propuesto por ARC} hacia la empresa inteligente actual no radica únicamente en la aplicación de tecnologías de inteligencia artificial, sino fundamentalmente en la \textbf{capacidad de tomar decisiones lógicas} mediante una estructura organizacional coherente y procesos bien definidos. Esta inteligencia empresarial se materializa cuando existe una arquitectura sólida de sistemas y una lógica organizacional que permita el procesamiento eficiente de información y la toma de decisiones basada en datos.
+
+\subsection{Fundamentos de la Inteligencia Empresarial}
+
+La inteligencia empresarial se construye sobre tres pilares fundamentales:
+
+\begin{enumerate}
+	\item \textbf{Estructura organizacional coherente}: Departamentos funcionando como servicios interconectados con roles y responsabilidades claramente definidos.
+	\item \textbf{Lógica de procesos}: Protocolos estandarizados que gobiernas las interacciones entre servicios departamentales.
+	\textbf{Capacidad de procesamiento de información}: Sistemas que permiten recopilar, procesar y distribuir información para la toma de decisiones
+\end{enumerate}
+
+Sin estos fundamentos, la aplicación de tecnologías avanzadas carece de la base estructural necesaria para generar valor real.
+
+\subsection{Arquitectura de Servicios Colaborativos}
+
+El modelo ARC establece que las distintas unidades organizacionales desempeñan actividades mediante \textbf{intercambio estructurado de información}, donde cada departamento funciona como un \textbf{proveedor de servicios interno} que interactúa con otros mediante \textbf{protocolos estandarizados}. Esta arquitectura se materializa en tres ejes fundamentales:
+
+\begin{enumerate}
+	\item \textbf{Eje del ciclo de vida del producto}: Gestión integral desde concepción hasta desincorporación.
+	\item  \textbf{Eje de la cadena de valor}: Transformación de insumos en productos/servicios.  
+	\item \textbf{Eje de flujos de decisiones}: Coordinación vertical de información y decisiones.
+	
+\end{enumerate}
+
+La inteligencia emerge cuando estos ejes funcionan de manera sincronizada, permitiendo que cada decisión esté basada en información procesada lógicamente a través de la estructura organizacional.
+
+\subsection{Departamentos como Servicios Interconectados}
+
+En esta arquitectura colaborativa, cada departamento ofrece servicios específicos, por ejemplo en una organización típica:
+
+\begin{description}
+	\item[Departamento de Ventas] : Servicio de gestión comercial y interfaz con el mercado
+	\item[Departamento de Planificación] Servicio de orquestación y coordinación de flujos
+	\item[Departamento de Compras] Servicio de abastecimiento y gestión de proveedores
+	\item[Departamento de Producción] Servicio de manufactura y transformación  
+	\item[Departamento de Ingeniería] Servicio de diseño y desarrollo técnico
+	\item[Departamento de Investigación \& Desarrollo] Generación de nuevos productos
+\end{description}
+
+ 
+\subsection{Secuencias de Producción como Lógica de Decisión}
+
+Las diferentes estrategias de producción (Make to Order, Make to Stock, Engineering to Order) representan \textbf{lógicas de decisión} implementadas como \textbf{protocolos de colaboración} entre servicios departamentales. Cada secuencia embebe la inteligencia empresarial en reglas claras que determinan cuándo, cómo y con qué recursos se debe actuar:
+
+\subsubsection{Make to Order (MTO)}
+Lógica de decisión activada por demanda específica:
+\begin{enumerate}
+	\item \textbf{Ventas} recibe y valida pedido $\mapsto$ \emph{Decisión: ¿Es factible técnica y comercialmente?} 
+	\item \textbf{Planificación}  evalúa recursos disponibles $\mapsto$ \emph{Decisión: ¿Cuándo y cómo producir?}   
+	\item \textbf{Compras} confirma materiales  $\mapsto$ \emph{Decisión: ¿Comprar o usar inventario?}
+	\item \textbf{Planificación} programa producción  $\mapsto$ \emph{Decisión: ¿Qué secuencia optimiza recursos?}
+	\item \textbf{Producción} ejecuta manufactura $\mapsto$ \emph{Decisión: ¿Cumple especificaciones?}
+	\item \textbf{Planificación} coordina entrega $\mapsto$ \emph{Decisión: ¿Momento óptimo de entrega?}
+\end{enumerate}
+
+\subsubsection{Make to Stock (MTS)  }
+\textbf{Lógica de decisión activada por pronóstico y niveles de inventario:}
+\begin{enumerate}
+	\item \textbf{Planificación} analiza demanda histórica $\mapsto$ \emph{Decisión: ¿Cuánto producir?}
+	\item \textbf{Planificación} elabora Plan Maestro $\mapsto$ \emph{Decisión: ¿Cuándo iniciar producción?}
+	\item \textbf{Compras} ejecuta abastecimiento $\mapsto$ \emph{Decisión: ¿Qué materiales adquirir?}
+	\item \textbf{Producción} manufactura para inventario $\mapsto$ \emph{Decisión: ¿Calidad aceptable?}
+	\item \textbf{Ventas} atiende desde stock $\mapsto$ \emph{Decisión: ¿Hay disponibilidad?}
+	\item \textbf{Planificación} ajusta planes $\mapsto$ \emph{Decisión: ¿Rebalancear inventarios?}
+\end{enumerate}
+
+
+
+
+\subsubsection{Engineering to Order (ETO)}
+\textbf{Lógica de decisión activada por requerimientos de diseño:}
+\begin{enumerate}
+	\item \textbf{Ventas} captura requerimientos $\mapsto$ \emph{Decisión: ¿Podemos diseñar la solución?}
+	\item \textbf{Ingeniería} desarrolla diseño $\mapsto$ \emph{Decisión: ¿Diseño viable técnicamente?}
+	\item \textbf{Planificación} evalúa proyecto $\mapsto$ \emph{Decisión: ¿Rentable y factible?}
+	\item \textbf{Compras} adquiere materiales especializados $\mapsto$ \emph{Decisión: ¿Mejores proveedores?}
+	\item \textbf{Producción} ejecuta manufactura única $\mapsto$ \emph{Decisión: ¿Cumple especificaciones?}
+	\item \textbf{Planificación} controla proyecto $\mapsto$ \emph{Decisión: ¿Ajustar cronograma?}
+\end{enumerate}
+
+\subsubsection{Habilitadores Tecnológicos como Amplificadores de Inteligencia}
+
+Las tecnologías I4.0 actúan como \textbf{amplificadores de la inteligencia empresarial} existente, no como sustitutos de la lógica organizacional:
+
+\begin{description}
+	\item[MOM/MES] Automatiza la ejecución de las lógicas de decisión definidas
+	\item[Gemelos digitales] Permiten simular escenarios antes de tomar decisiones
+	\item[Sistemas ciber-físicos] Recopilan datos en tiempo real para alimentar la lógica de decisión
+	\item[Interoperabilidad] Facilita el flujo de información entre servicios departamentales
+	\item[Analítica avanzada] Procesa grandes volúmenes de datos según reglas lógicas preestablecidas
+\end{description}
+
+
+Sin una estructura organizacional coherente y procesos lógicos bien definidos, estas tecnologías solo añaden complejidad sin generar inteligencia real.
+
+\subsubsection{Inteligencia Empresarial en PyMES}
+
+Para las PyMES, la inteligencia empresarial se construye progresivamente:
+
+\begin{enumerate}
+	\item \textbf{Base estructural} Definición clara de roles y responsabilidades departamentales
+	\item \textbf{Lógica de procesos} Implementación de protocolos estandarizados de interacción
+	\item \textbf{Sistemas de información} Herramientas que soporten la toma de decisiones lógicas
+	\item \textbf{Automatización selectiva} Tecnologías que amplifiquen las capacidades de decisión existentes
+	
+\end{enumerate}
+
+Esta aproximación permite que las PyMES desarrollen inteligencia empresarial real con inversiones escalables, evitando la trampa de implementar tecnologías sofisticadas sobre bases organizacionales débiles.
+
+La evolución desde el modelo ARC hacia la empresa inteligente actual demuestra que la verdadera inteligencia empresarial radica en la capacidad de procesar información y tomar decisiones lógicas de manera sistemática, utilizando la tecnología como habilitador, no como sustituto del pensamiento organizacional estructurado.
+
+En conclusión, la transición desde una empresa jerárquica hacia el ecosistema de manufactura colaborativo,
+inteligente y distribuido que se ha descrito en este capítulo, impone un desafío fundamental: la
+necesidad de un entendimiento común y preciso entre todas las partes. En un entorno donde sistemas
+heterogéneos, holones autónomos, gemelos digitales y actores humanos deben cooperar y tomar decisiones en
+tiempo real, la comunicación no puede dar lugar a ambigüedades.
+
+
+Es aquí donde reside la necesidad crítica de una ontología formal. Esta actúa como el "diccionario" y la
+"gramática" compartidos por toda la organización, proporcionando un vocabulario inequívoco y una
+estructura semántica para describir los productos, los procesos, los recursos y sus interacciones. Sin
+esta base conceptual, la interoperabilidad se limita a un simple intercambio de datos carente de
+significado, y la promesa de una toma de decisiones verdaderamente autónoma y descentralizada se vuelve
+inalcanzable.
+
+
+Por lo tanto, para habilitar la inteligencia y agilidad de la empresa colaborativa delineada en este
+capítulo, es imperativo construir un modelo de conocimiento explícito. El siguiente capítulo (Capítulo \ref{cap:ontologia}) se dedicará precisamente a esto: al desarrollo de una ontología que sirva como la columna vertebral semántica para el sistema de gestión de operaciones. 
+

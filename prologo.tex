@@ -1,0 +1,74 @@
+\section*{La Evolución de la Manufactura: De la Transformación Digital a los Sistemas de Gestión de Operaciones en la Industria 4.0 / 5.0}
+
+Desde finales del siglo pasado, las empresas de producción, tanto manufactureras como de procesos continuos y por lotes, han experimentado una profunda transformación digital. Esta evolución se ha materializado con la integración de tecnologías de la información (IT) y tecnologías de operación (OT) directamente en el piso de planta, buscando no solo optimizar la productividad, sino dotar a los sistemas productivos de capacidades crecientes de inteligencia, adaptabilidad y autonomía.
+
+En paralelo, los procesos de negocio dependen de manera crítica de un conocimiento preciso, formal y en tiempo real del estado de la producción. Esto permite tomar decisiones estratégicas y operativas acertadas que no solo aumentan la confiabilidad de las operaciones y la calidad del producto, sino que maximizan la rentabilidad económica. La integración bidireccional entre el piso de planta y los sistemas de gestión empresarial se sustenta en tres pilares: la interoperabilidad entre equipos heterogéneos, la interacción fluida entre procesos de negocio y una representación ontológica común y consistente de la información de manufactura.
+
+Dentro de este panorama, la Manufactura Integrada por Computador (CIM) dio origen a arquitecturas de referencia clásicas como ISA-95 (derivada del modelo PERA de la Universidad de Purdue) y CIMOSA en Europa. Sin embargo, estas estructuras piramidales y centralizadas fueron concebidas para grandes corporaciones y procesos altamente repetitivos. En entornos de Pequeñas y Medianas Empresas (PyMEs), caracterizados por parques de maquinaria heterogéneos, cambios frecuentes de formulación y recursos limitados, el modelo jerárquico tradicional resulta rígido, costoso de implantar y difícil de mantener.
+
+Frente a esta limitación, los paradigmas distribuidos —particularmente los Sistemas Holónicos de Manufactura (HMS) y los Sistemas Ciberfísicos (CPS)— han demostrado ser el camino natural para otorgar agilidad al piso de fábrica. Desde el modelo pionero PROSA hasta la arquitectura orientada a actividades ARTI, la manufactura moderna avanza hacia la concepción de unidades autónomas y colaborativas (\textbf{Holones}) capaces de negociar recursos, ejecutar procesos y aprender de la experiencia operativa.
+
+---
+
+\subsection*{La Inteligencia Reside en la Virtualización, el Costeo Real y la Predicción de Procesos}
+
+La verdadera inteligencia en la manufactura digital no reside en la mera adquisición masiva de datos, sino en los \textbf{modelos formales que virtualizan el comportamiento del sistema productivo}. Un Sistema de Gestión de Operaciones de Manufactura (\textbf{MOM / MES}) inteligente debe ser capaz de responder con exactitud a cuatro interrogantes fundamentales antes, durante y después de la fabricación de cada lote:
+
+\begin{enumerate}
+	\item \textbf{¿Qué ruta técnica debe seguir el producto?} (Secuencia de transformaciones y compatibilidades).
+	\item \textbf{¿Cuáles recursos físicos ejecutarán cada etapa?} (Asignación óptima de máquinas y operarios según su disponibilidad y estado de salud).
+	\item \textbf{¿Cuánto tiempo tomará la producción?} (Estimación dinámica de tiempos de ciclo y cumplimiento de plazos estrictos de entrega).
+	\item \textbf{¿Cuánto costará realmente producir el lote?} (Evaluación económica basada en actividades, considerando energía, mano de obra, depreciación y, fundamentalmente, las mermas de material).
+\end{enumerate}
+
+Para lograr esto, este libro establece una integración formal entre tres disciplinas tradicionalmente inconexas: la \textbf{ontología del sistema de producción}, las \textbf{Redes de Petri Temporizadas con Lugares con Costo (AB-TPPN)} y el \textbf{Costeo Basado en Actividades (ABC)}, articuladas bajo un esquema de \textbf{control predictivo en horizonte deslizante} y realimentadas mediante \textbf{telemetría SCADA en lazo cerrado}.
+
+\begin{figure}[ht]
+	\centering
+	\resizebox{0.78\textwidth}{!}{\input{figuras/prologoSistemaInteligente}}
+	\caption{Interacción ciberfísica y lazo de toma de decisiones en el sistema de producción inteligente.}
+	\label{fig:prologosistemainteligente}
+\end{figure}
+---
+
+\section*{Organización y Estructura del Libro}
+
+El texto está estructurado en tres partes fundamentales y un conjunto de apéndices metodológicos, conformando una ruta progresiva que va desde los fundamentos teóricos hasta la implementación y validación industrial:
+
+\begin{figure}[ht]
+	\centering
+	\resizebox{0.96\textwidth}{!}{\input{figuras/mapa_libro}}
+	\caption{Mapa estructural y flujo temático del libro.}
+	\label{fig:mapa_libro}
+\end{figure}
+
+\begin{description}
+	\item[\textbf{Parte I:}]  \textbf{Fundamentos y Ontología del Sistema de Producción} 
+	
+	\begin{itemize}
+		\item \textbf{Capítulo 1 (Transformación Digital en PyMEs Industriales):} Analiza la brecha tecnológica, las limitaciones de los sistemas MES comerciales y los requerimientos específicos de las PyMEs para una digitalización ágil y escalable.
+		\item \textbf{Capítulo 2 (Ontología Formal del Sistema de Producción):} Desarrolla la base ontológica alineada con estándares de alto nivel (BFO / IOF), formalizando la tríada Producto-Proceso-Recurso (PPR) y los documentos de negocio que gobiernan la planta.
+	\end{itemize}
+
+	\item[\textbf{Parte II:}]  \textbf{Arquitectura Holónica del Sistema de Producción}
+	
+	\begin{itemize}
+		\item \textbf{Capítulo 3 (De PROSA y ARTI al Recurso con Conocimiento):} Examina la evolución histórica de las arquitecturas holónicas y fundamenta la superación de PROSA mediante el concepto de \textbf{Recurso Inteligente con Conocimiento}, que internaliza la red de Petri de sus operaciones, sus rendimientos y sus tasas de costo.
+		\item \textbf{Capítulo 4 (Arquitectura Tecnológica del Holón Recurso):} Detalla la estructura interna del recurso en tres capas (Gestión/Negociación, Ejecución Semántica y Física/SCADA), así como la especificación declarativa accesible en formato YAML.
+	\end{itemize}
+
+	\item[\textbf{Parte III:}] \textbf{Sistema de Gestión Fénix: Planificación, Formalismo AB-TPPN y Lazos SCADA}
+	
+	\begin{itemize}
+		\item \textbf{Capítulo 5 (Formalismo AB-TPPN, Costeo ABC y Control Predictivo):} Formaliza las Redes de Petri Temporizadas con Lugares con Costo, demuestra analíticamente el Teorema de Dependencia de Camino (\textit{Path-Dependence} bajo mermas residuales) y formula el algoritmo \textit{Branch-and-Bound} como un controlador predictivo de horizonte deslizante ante llegadas asíncronas de órdenes.
+		\item \textbf{Capítulo 6 (Lazo Cerrado SCADA, Calibración EWMA y Monitor de Salud EDR):} Presenta el ciclo de refinamiento en doble escala de tiempo: lazo rápido por lote, calibración de parámetros nominales vía EWMA y monitoreo de condición no invasivo mediante el Ratio de Desviación Energética (EDR).
+	\end{itemize}
+
+	\item[\textbf{Apéndices:}] \textbf{Apéndices Metodológicos y de Aplicación}
+	
+	\begin{itemize}
+		\item \textbf{Apéndice A:} Fundamentos matemáticos y propiedades estructurales de las Redes de Petri (P-timed y Workflow-Nets).
+		\item \textbf{Apéndice B:} Tablas completas de caracterización de rutas y tiempos en la industria de procesos por lotes.
+		\item \textbf{Apéndice C:} Esquemas y plantillas de especificación declarativa en formato YAML para recursos y productos.
+	\end{itemize}
+\end{description}

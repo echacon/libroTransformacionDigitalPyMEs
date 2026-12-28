@@ -1,0 +1,53 @@
+\chapter{Tabla de Rutas de Proceso por Tipo de Producto}
+\label{anex:tabladerutas}
+
+Este anexo complementa la sección \ref{ss:taxonomia} presentando de manera sistemática las rutas de proceso identificadas durante la elicitación en campo para la empresa Pinturas Alcor. La tabla constituye un ejemplo concreto del ``patrón estructural del holón proceso'' mencionado en la sección \ref{ss:rutas}.
+
+\begin{table}[h!]
+	\centering
+	\caption{Rutas de Proceso por Familia de Producto en Pinturas Alcor}
+	\label{tab:rutas_pinturas}
+	\begin{tabular}{|p{2.5cm}|p{2.5cm}|p{5cm}|p{3cm}|}
+		\hline
+		\textbf{Tipo de Producto} & \textbf{Ruta de Proceso} & \textbf{Descripción de la Ruta} & \textbf{Ejemplos} \\
+		\hline
+		Látex (Pintura de Agua) & DIS-DIL & Dispersión directa de pigmentos en fase acuosa, seguida de dilución con la emulsión. Sin molienda. & Látex interior mate, Látex exterior satinado \\
+		\hline
+		Esmalte Sintético & DIS-MOL-DIL & Formación de pasta con resina y pigmentos, molienda para fineza, dilución final para ajuste de viscosidad. & Esmalte brillante para metal, Anticorrosivo \\
+		\hline
+		Sellador / Imprimante & DIS-MOL-DIL (grueso) & Similar a esmaltes pero con molienda menos exigente (mayor tamaño de partícula) para facilitar adherencia. & Sellador para madera, Fijador para muros \\
+		\hline
+		Barniz/Laca & DIS-DIL (sin molienda) & Dispersión de componentes de la película (resinas, secantes) y dilución con solventes. Sin pigmentos. & Barniz marino, Laca nitrocelulósica \\
+		\hline
+		Alta Calidad & DIS-MOL-DIS-DIL & Dispersión inicial, molienda fina, redispersión de la pasta molida, y dilución final. Para acabados de alto brillo. & Esmalte automotriz, Pintura de alto rendimiento \\
+		\hline
+		Texturada & DIS-DIL-DISBAJA & Dispersión base, dilución, y dispersión final a baja velocidad para incorporar texturizantes sin romperlos. & Revestimiento para fachadas, Pintura antideslizante \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection*{Interpretación de la nomenclatura}
+
+Las rutas utilizan la siguiente codificación de operaciones:
+
+\begin{itemize}
+	\item \textbf{DIS}: Dispersión - Mezcla inicial de alta velocidad para formar una pasta homogénea con pigmentos y aditivos.
+	\item \textbf{MOL}: Molienda - Reducción del tamaño de partícula de los pigmentos para lograr la fineza requerida.
+	\item \textbf{DIL}: Dilución/Ajuste - Incorporación del resto de la resina o vehículo para llevar el producto a sus especificaciones finales.
+	\item \textbf{DIS2}: Segunda Dispersión - Redispersión de la pasta ya molida en un nuevo medio.
+	\item \textbf{DISBAJA}: Dispersión a baja velocidad - Para incorporar elementos sensibles al cizallamiento.
+\end{itemize}
+
+\subsection*{Observaciones sobre la aplicación en campo}
+
+Durante la validación con operadores de Pinturas Alcor, surgieron las siguientes precisiones que complementan la tabla:
+
+\begin{enumerate}
+	\item \textbf{Variantes por tamaño de lote}: La ruta DIS-MOL-DIL puede ejecutarse en diferentes equipos según el volumen. Los lotes pequeños (menos de 500 L) utilizan el dispersor-molino piloto, mientras que los lotes de producción usan el circuito principal con molino de bolas.
+	
+	\item \textbf{Etapas implícitas}: En todos los casos existe una etapa previa de \textit{pesaje y preparación de insumos} y una etapa posterior de \textit{envasado}, que no se incluyen en la nomenclatura por ser transversales a todas las rutas.
+	
+	\item \textbf{Esperas de laboratorio}: En las rutas que incluyen molienda (esmaltes y alta calidad), es frecuente una espera intermedia para análisis de fineza antes de autorizar la dilución. Esta espera, aunque no es una operación de transformación, debe modelarse como un estado en el holón recurso.
+\end{enumerate}
+
+La tabla \ref{tab:rutas_pinturas} constituye la base para la configuración de los patrones de ruta en el sistema FÉNIX, según se describe en la sección \ref{ss:modelo_producto}.

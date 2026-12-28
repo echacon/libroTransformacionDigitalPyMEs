@@ -1,0 +1,83 @@
+% Figura: Ontología PPR (Producto - Proceso - Recurso) (TikZ nativo)
+% Reemplaza a figuras/ontologiaPPR.svg / figuras/ontologiaPPR.pdf
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    >=latex,
+    entity/.style={
+        circle,
+        draw=blue!70!black,
+        top color=blue!15,
+        bottom color=blue!30,
+        line width=1.1pt,
+        minimum size=2.8cm,
+        align=center,
+        font=\sffamily\bfseries\normalsize,
+        text=black!90
+    },
+    detailbox/.style={
+        draw=black!40,
+        fill=white,
+        rounded corners=3pt,
+        line width=0.6pt,
+        inner sep=6pt,
+        font=\sffamily\scriptsize,
+        align=left
+    },
+    relarrow/.style={
+        <->,
+        line width=1.3pt,
+        orange!80!black
+    },
+    rellabel/.style={
+        font=\sffamily\bfseries\scriptsize,
+        text=orange!90!black,
+        fill=white,
+        inner sep=2pt,
+        rounded corners=1pt
+    }
+]
+
+    % ================= ENTIDADES PRINCIPALES (Triángulo PPR) =================
+    \node[entity] (prod) at (0, 3.8) {PRODUCTO};
+    \node[entity, top color=teal!15, bottom color=teal!30, draw=teal!70!black] (proc) at (-4.2, -1.8) {PROCESO};
+    \node[entity, top color=orange!15, bottom color=orange!30, draw=orange!70!black] (rec)  at (4.2, -1.8) {RECURSO};
+
+    % ================= CUADROS DE DETALLE ONTOLÓGICO =================
+    % Detalle Producto (Arriba a la derecha/izquierda)
+    \node[detailbox, text width=4.2cm] at (0, 5.8) {
+        \textbf{Atributos y Visi\'on del Producto:}\\
+        $\bullet$ Procesos de Negocio: Compra, Venta\\
+        $\bullet$ PLM: Dise\~no y Modelo CAD\\
+        $\bullet$ Requisitos y Atributos de Calidad\\
+        $\bullet$ F\'ormula / BOM (\textit{Bill of Materials})
+    };
+
+    % Detalle Proceso (Abajo a la izquierda)
+    \node[detailbox, text width=4.5cm] at (-4.2, -4.0) {
+        \textbf{Procedimientos y Operaciones:}\\
+        $\bullet$ Plan de Fabricaci\'on (Receta)\\
+        $\bullet$ Tareas de transformaci\'on f\'{\i}sica\\
+        $\bullet$ Gesti\'on de Operaciones (MOM)\\
+        $\bullet$ Reglas de transici\'on y tiempos $\tau$
+    };
+
+    % Detalle Recurso (Abajo a la derecha)
+    \node[detailbox, text width=4.5cm] at (4.2, -4.0) {
+        \textbf{Capacidades y Disponibilidad:}\\
+        $\bullet$ Agenda y compromisos de producci\'on\\
+        $\bullet$ Gesti\'on de mantenimiento y salud ($EDR$)\\
+        $\bullet$ Competencias y servicios provistos\\
+        $\bullet$ Control en tiempo real (PLC / Sensores)
+    };
+
+    % ================= RELACIONES ONTOLÓGICAS =================
+    % 1. Producto <-> Proceso
+    \draw[relarrow] (prod.south west) -- node[rellabel, above left=1pt] {Define ruta / Receta} (proc.north east);
+
+    % 2. Producto <-> Recurso
+    \draw[relarrow] (prod.south east) -- node[rellabel, above right=1pt] {Exige competencias} (rec.north west);
+
+    % 3. Proceso <-> Recurso
+    \draw[relarrow] (proc.east) -- node[rellabel, above=2pt] {Asignaci\'on y Ejecuci\'on F\'{\i}sica} (rec.west);
+
+\end{tikzpicture}

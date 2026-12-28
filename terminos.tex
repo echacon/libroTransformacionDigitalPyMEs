@@ -1,0 +1,297 @@
+\documentclass[]{scrartcl}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\usepackage{longtable}
+
+\usepackage{multirow}
+
+%opening
+\title{Resumen Ontología}
+\author{Edgar Chacón}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Términos y relaciones en la ontología
+\end{abstract}
+
+\section{Términos}
+
+
+\begin{longtable}{|p{2.5cm}|p{6cm}|p{4.5cm}|}
+	\caption{Glosario con los términos derivados de la ontología propuesta}
+	\label{tab:glosario} \\ \hline
+	\textbf{Término}&\textbf{Descripción} & \textbf{Relaciones} \\ \hline
+	\endfirsthead
+	\hline
+	\multicolumn{3}{|c|}{Continua de la página anterior} \\ \hline
+	\textbf{Término}&\textbf{Descripción} & \textbf{Relaciones} \\ \hline
+	\endhead
+	\multicolumn{3}{|c|}{Continúa en la página siguiente} \\ \hline
+	\endfoot \hline
+	\endlastfoot
+	\textbf{Actividad} & La realización concreta e instantánea de un \emph{Paso} definido en un \emph{Modelo de Proceso}. Es un componente atómico de un \emph{Proceso} en ejecución. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Entidad Ocurrente} (parte de).
+			\item Realiza: \emph{Paso} (del Modelo).
+			\item Es ejecutada por: \emph{Recurso}.
+			\item Consume: \emph{Insumos}.
+			\item Produce: \emph{Resultados}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	\textbf{Agente} & Un recurso con autonomía para prestar un servicio. Es una entidad (física, digital o híbrida) que puede tomar decisiones y actuar de forma independiente para cumplir sus objetivos. & \begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Recurso}.
+			\item Posee: \emph{Autonomía}.
+			\item Realiza: \emph{Servicios}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	\textbf{Artefacto} & Entidad material creada intencionalmente por un agente para cumplir una función específica. Su existencia y función están prescritas por una especificación de diseño. \emph{(Categoría IOF: Entidad Material Independiente)} &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Recurso}, \emph{Entidad Material}. 
+			\item Cumple una: \emph{Función}. 
+			\item Es prescrito por: \emph{Especificación de Diseño}. 
+		\end{itemize}
+	\end{minipage}
+	\\ \hline
+	\textbf{Autonomía} & La capacidad de un recurso para cumplir un objetivo o prestar un servicio sin intervención externa, tomando sus propias decisiones. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es una característica de: \emph{Agente}, \emph{Recurso Autónomo}
+		\end{itemize}
+	\end{minipage} \\ \hline
+	\textbf{Calidad} & Conjunto de características y atributos de un producto, proceso o recurso que determinan su aptitud para satisfacer las necesidades especificadas. Se mide a través de métricas como rendimiento, durabilidad, conformidad, etc. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un atributo de: \emph{Producto}.
+			\item Se verifica mediante: \emph{Proceso} de monitoreo.
+		\end{itemize} 
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Entidad Contenido de Información} & Entidad persistente, genéricamente dependiente, que especifica, prescribe o describe aspectos de una entidad ocurrente (e.g., un proceso). \emph{(Categoría IOF: Persistente Dependiente Genérica)}. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Describe/prescribe: \emph{Proceso}, \emph{Especificación de Acción}.
+			\item Es un tipo de: \emph{Persistente Dependiente}.
+			\item Ejemplo: \emph{Modelo}, \emph{Plan}, \emph{Receta}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Entidad Ocurrente (Occurrent)} & Entidad que se desarrolla y se despliega en el tiempo, existiendo solo como una totalidad a lo largo de una duración. Su existencia es temporal. (\emph{Categoría BFO de alto nivel}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Se divide en: \emph{Proceso}, \emph{Estado}.
+			\item Se opone a: \emph{Entidad Persistente}.
+			\item Es descrita por: \emph{Entidad Contenido de Información}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Entidad Persistente (Continuant)} & Entidad que existe en su totalidad en un momento dado y cuyas partes pueden cambiar a través del tiempo manteniendo su identidad. Es independiente del tiempo en su existencia. \emph{(Categoría BFO de alto nivel)} & 
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Se divide en: \emph{Persistente Independiente}, \emph{Persistente Dependiente}. 
+			\item Se opone a: \emph{Entidad Ocurrente}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Etapa} & Un \emph{Paso} especializado dentro de un \emph{Modelo del Producto} que corresponde a la ejecución de un \emph{Servicio de Núcleo} por un \emph{Recurso Autónomo}. Puede descomponerse en sub-procesos. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Paso}.
+			\item Es parte de: \emph{Modelo del Producto}.
+			\item Requiere: \emph{Servicio de Núcleo}.
+			\item Se realiza mediante: \emph{Proceso} (ejecutado por Recurso Autónomo).
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Gemelo Digital} & | Entidad Contenido de Información que corresponde a un Elemento de Manufactura Observable (OME), actualizado continuamente con datos de su contraparte física. Integra una especificación, un modelo y datos de ejecución. (\emph{Extensión IOF}) &
+	
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Entidad Contenido de Información}. 
+			\item Representa: \emph{Recurso / Proceso}.
+			\item Se alimenta de: Datos de Ejecución.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Holón} & Entidad que es simultáneamente un todo y una parte de un sistema mayor. En el contexto de sistemas de manufactura, un holón es un recurso autónomo y cooperativo que posee capacidad de decisión, puede ejecutar tareas de forma independiente y se integra con otros holones para lograr objetivos comunes. Combina autonomía local con integración global. &
+	
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Recurso Autónomo}. 
+			\item Posee: \emph{Autonomía} y capacidad de \emph{Cooperación}.
+			\item Se comunica y coordina con:  Otros \emph{Holones}.
+			\item Puede contener: \emph{Sub-holones} (jerarquía).
+			\item Implementa el concepto de: \emph{Arquitectura Holónica} para sistemas de producción.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Manufactura Orientada por Servicios (MOS)} & Un modelo de producción industrial que integra los principios de la orientación a servicios (SOA). En este enfoque, los recursos de manufactura (máquinas, sistemas, procesos) son tratados como proveedores de servicios modulares, interoperables y bajo demanda. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Utiliza: \emph{Servicio}, \emph{RPSM}.
+			\item Orquesta: \emph{Servicios de Núcleo} y \emph{Servicios de Soporte}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Modelo del Proceso} & Entidad Contenido de Información que describe formalmente la \textbf{Dinámica} (comportamiento, reglas, transiciones) y los requerimientos (roles, insumos) de un \textbf{Proceso}. Es el resultado de la etapa de diseño. (\emph{Categoría IOF: Persistente Dependiente Genérica}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Describe: \emph{Proceso}. 
+			\item Es utilizado para: \emph{Planificación}. 
+			\item Se implementa en: \emph{Supervisor de Control}.
+			\item Contiene: \emph{Pasos}.  % ← AÑADIR ESTA LÍNEA
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Modelo del Producto} & Un tipo especializado de \emph{Modelo de Proceso} que especifica el método para obtener un \textbf{Producto} específico. Define la secuencia de \emph{Servicios de Manufactura} (etapas) requeridos, sus parámetros, insumos y el producto resultante. (\emph{Subclase de Modelo de Proceso}) &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Modelo de Proceso}.
+			\item Define la obtención de: \emph{Producto}.
+			\item Contiene: \emph{Etapas} (secuencia de servicios).
+			\item Especializa: \emph{Paso} en \emph{Etapa}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Orden de Producción} & Una entidad ocurrente que forma parte del `Plan de Ejecución`. Autoriza la fabricación de una cantidad específica de un producto. Contiene al menos una `Orden de Trabajo` y especifica los recursos, insumos y fechas para la producción. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es parte de: \emph{Plan de Ejecución}
+			\item Contiene una o más: \emph{Orden de Trabajo}
+			\item Inicia la: \emph{Ejecución} de un \emph{Proceso}.
+		\end{itemize}
+	\end{minipage}
+	\\ \hline
+	
+	\textbf{Orden de Trabajo} & Especifica las actividades detalladas de transformación a realizar en cada paso de un \emph{Proceso}. Es la unidad mínima de trabajo asignada a un recurso para su ejecución. &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es parte de: \emph{Orden de Producción}
+			\item Detalla un: \emph{Etapa} a ser ejecutada por un \emph{Recurso}
+		\end{itemize}
+	\end{minipage}
+	\\ \hline
+	
+	
+	\textbf{Orquestador} & Entidad (generalmente un sistema software como un MOM/MES) que organiza, sincroniza y asigna los \emph{Servicios} (tanto de núcleo como de soporte) necesarios para obtener un producto, basándose en la disponibilidad, coste y capacidad.&
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Orquesta/Coordina: \emph{Servicios}
+			\item Es un tipo de: \emph{Agente} o \emph{Sistema}
+		\end{itemize}
+	\end{minipage}\\ \hline
+	
+	\textbf{Paso} & Componente estructural de un \emph{Modelo de Proceso} que especifica una unidad de trabajo discreta. Define los requisitos, condiciones y resultados esperados para una \emph{Actividad}. El comportamiento dentro del paso puede ser descrito  por un Sistema Dinámico Híbrido.&
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un componente de: \emph{Modelo de Proceso}
+			\item Se realiza mediante: \emph{Actividad} 
+			\item Puede requerir: \emph{Servicio de Núcleo}
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Plan de Ejecución} & El resultado del proceso de \emph{Planificación}. Es una entidad ocurrente y dinámica que describe el conjunto de tareas a ser realizadas de acuerdo al \emph{Modelo del Producto} y \emph{Modelo del Procesos}, asignando recursos y tiempos. Se transforma en \emph{Órdenes de Producción}.&
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Resultado de: \emph{Planificación}
+			\item Contiene: \emph{Orden de Producción} 
+		\end{itemize}
+	\end{minipage}
+	\\ \hline
+	
+	
+	\textbf{Planificación} & Proceso de negocio utilizado para construir un \emph{Plan de Ejecución}. Toma como entrada una solicitud de producción y genera una \emph{Orden de Producción} o la rechaza &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Genera, Actualiza: \emph{Plan de Ejecución} . 
+			\item Utiliza como entradas: \emph{Modelo del Producto} y \emph{Modelo del Proceso}. 
+		\end{itemize}
+	\end{minipage} \\ \hline 
+	
+	\textbf{Proceso} & Una entidad ocurrente que se desarrolla en el tiempo, consistente en una secuencia de \emph{Actividades} diseñadas para lograr un objetivo específico, transformando entradas en salidas. (\emph{Categoría BFO/IOF: Ocurrente}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Entidad Ocurrente}.
+			\item Utiliza: \emph{Recurso}.
+			\item Genera: \emph{Producto} o \emph{Resultado Intermedio}.
+			\item Es descrito por: \emph{Modelo de Proceso}.
+			\item Se compone de: \emph{Actividades} o \emph{Sub-procesos}.  % ← Añadido
+			\item Puede ser parte de: \emph{Proceso} mayor.  % ← Añadido
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Producto} & Entidad (material o inmaterial) que es el resultado específico y diferenciado de un \textbf{Proceso} organizacional, creado para satisfacer una necesidad y generar valor. Tiene un ciclo de vida. (\emph{Concepto del dominio}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Se obtiene mediante: \emph{Proceso de Producción}. 
+			\item Se define por: \emph{Modelo del Producto}.
+			\item Se instancia en: \emph{Lote}, \emph{Instancia de Producto}. 
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Recurso} & Actores, agentes, equipos, localidades o cualquier entidad necesaria para ejecutar un \emph{Proceso}. Poseen capacidades y conocimiento para cumplir un \emph{Rol} específico. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es utilizado por: \emph{Proceso}. 
+			\item Provee: \emph{Servicio}.
+			\item Desempeña un: \emph{Rol}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Recurso Proveedor de Servicios de Manufactura (RPSM)} & En un ecosistema MOS, es una entidad (física, digital o híbrida) que, mediante un proceso específico, ofrece una o más capacidades de manufactura estandarizadas (\emph{Servicios}) requeridas en las etapas de fabricación de un producto. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es un tipo de: \emph{Recurso}. 
+			\item Provee: \emph{Servicios de Núcleo}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Rol} & La función específica que un \emph{Recurso} cumple dentro de un \emph{Proceso}. Define las responsabilidades y capacidades esperadas. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es desempeñado por: \emph{Recurso}. 
+			\item Es requerido por: \emph{Proceso}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Servicio de Manufactura} & Una función estandarizada y modular ofrecida por un \emph{Recurso} que puede ser descubierta, compuesta y orquestada. Actúa como una interfaz que desacopla la capacidad del recurso que la ejecuta. &
+	\begin{minipage}{4,4cm}
+		\begin{itemize}
+			\item Es provisto por: \emph{Recurso} (especialmente \emph{RPSM}). 
+			\item Se clasifica en: \emph{Servicio de Núcleo} y \emph{Servicio de Soporte}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	
+	\textbf{Servicio de Núcleo} & Capacidad estandarizada y desacoplada que un \textbf{Recurso Autónomo} puede proveer para transformar, transportar, analizar o gestionar elementos dentro de un flujo de producción. Es el nexo entre Producto, Proceso y Recurso. (\emph{Concepto central de la ontología propuesta}) &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Son un tipo de: \emph{Servicio de Manufactura}.
+			\item Es provisto por: \emph{Recurso Autónomo}. 
+			\item Es requerido por: \emph{Etapa} (del Modelo de Producto).
+			\item Se implementa como: \emph{Proceso}.  % ← AÑADIR ESTA LÍNEA
+			\item Materializa: \emph{Función} o \emph{Rol}. 
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+	\textbf{Servicio de Soporte} & Servicios que habilitan, optimizan o gestionan los `Servicios de Núcleo` (ej. planificación, mantenimiento, logística, inventario). &
+	\begin{minipage}{4.4cm}
+		\begin{itemize}
+			\item Son un tipo de: \emph{Servicio de Manufactura}.
+			\item Apoyan a: \emph{Servicio de Núcleo}.
+		\end{itemize}
+	\end{minipage} \\ \hline
+	
+\end{longtable}  
+\end{document}

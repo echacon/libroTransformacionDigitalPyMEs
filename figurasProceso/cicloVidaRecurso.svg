@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="278.72208mm"
+   height="45.827831mm"
+   viewBox="0 0 278.72207 45.827831"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   sodipodi:docname="cicloVidaRecurso.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="0.51213161"
+     inkscape:cx="457.89011"
+     inkscape:cy="506.70569"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="cm"
+       originx="-148.87484"
+       originy="-164.35217"
+       spacingx="4.9999999"
+       spacingy="5.0000001"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="8"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-39.389802,-43.484846)">
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="M 40,55.027268 39.489933,64.132673 40,75.027269 H 89.999997 L 99.999998,65.02727 89.999997,55.027268 Z"
+       id="path1"
+       sodipodi:nodetypes="ccccccc" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="M 94.999997,55.027268 105,65.02727 94.999997,75.027269 H 145 L 155,65.02727 145,55.027269 Z"
+       id="path1-2" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="m 149.48994,55.027268 10,10.000002 -10,9.999999 h 50 l 10,-9.999999 -10,-10.000001 z"
+       id="path1-2-1" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="m 202.97048,55.027266 10,10.000001 -10,10.000004 h 49.99999 L 262.97048,65.027267 252.97047,55.027266 Z"
+       id="path1-8" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="m 257.97047,55.027269 10,9.999999 -10,10 h 50 l 10,-10 -10,-10 z"
+       id="path1-9" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="69.947937"
+       y="50.407413"
+       id="text1"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+         x="69.947937"
+         y="50.407413">Incorporación</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="70.092644"
+       y="80.17009"
+       id="text2"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         style="stroke-width:0.2"
+         x="70.092644"
+         y="80.17009">Adquisición del equipo</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="70.092644"
+         y="84.403419"
+         id="tspan21">Construcción de la</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="70.092644"
+         y="88.636749"
+         id="tspan22">linea, unidad</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="125.02131"
+       y="50.379509"
+       id="text3"><tspan
+         sodipodi:role="line"
+         id="tspan3"
+         style="stroke-width:0.2"
+         x="125.02131"
+         y="50.379509">Asignación estratégica</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="124.94071"
+       y="84.715546"
+       id="text4"><tspan
+         sodipodi:role="line"
+         id="tspan4"
+         style="stroke-width:0.2"
+         x="124.94071"
+         y="84.715546">Ubicación</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="69.870422"
+       y="62.284286"
+       id="text5"><tspan
+         sodipodi:role="line"
+         id="tspan5"
+         style="stroke-width:0.2"
+         x="69.870422"
+         y="62.284286">Requerimiento</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="69.870422"
+         y="66.517616"
+         id="tspan6">del</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="69.870422"
+         y="70.750946"
+         id="tspan7">Recurso</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="124.87145"
+       y="64.400948"
+       id="text8"><tspan
+         sodipodi:role="line"
+         id="tspan8"
+         style="stroke-width:0.2"
+         x="124.87145"
+         y="64.400948">Establecimiento</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="124.87145"
+         y="68.634277"
+         id="tspan10">del rol </tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="232.98972"
+       y="64.426788"
+       id="text11"><tspan
+         sodipodi:role="line"
+         id="tspan11"
+         style="stroke-width:0.2"
+         x="232.98972"
+         y="64.426788">Seguimiento del</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="232.98972"
+         y="68.660118"
+         id="tspan18">recurso</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="287.91013"
+       y="66.150711"
+       id="text12"><tspan
+         sodipodi:role="line"
+         id="tspan12"
+         style="stroke-width:0.2"
+         x="287.91013"
+         y="66.150711">Desincorporación</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="287.99179"
+       y="48.683491"
+       id="text13"><tspan
+         sodipodi:role="line"
+         id="tspan13"
+         style="stroke-width:0.2"
+         x="287.99179"
+         y="48.683491">Conclusión de la </tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="287.99179"
+         y="52.916821"
+         id="tspan14">colaboración</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="232.91324"
+       y="46.566826"
+       id="text15"><tspan
+         sodipodi:role="line"
+         id="tspan15"
+         style="stroke-width:0.2"
+         x="232.91324"
+         y="46.566826">Desarrollo profesional</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="232.91324"
+         y="50.800156"
+         id="tspan16">y</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="232.91324"
+         y="55.033485"
+         id="tspan17">bienestar</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="232.84607"
+       y="84.690742"
+       id="text19"><tspan
+         sodipodi:role="line"
+         id="tspan19"
+         style="stroke-width:0.2"
+         x="232.84607"
+         y="84.690742">Mantenimiento</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="287.84088"
+       y="84.297997"
+       id="text20"><tspan
+         sodipodi:role="line"
+         id="tspan20"
+         style="stroke-width:0.2"
+         x="287.84088"
+         y="84.297997">Reemplazo</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="178.81535"
+       y="60.193459"
+       id="text23"><tspan
+         sodipodi:role="line"
+         id="tspan23"
+         style="stroke-width:0.2"
+         x="178.81535"
+         y="60.193459">Planificación</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="178.81535"
+         y="64.426788"
+         id="tspan24">Programación y</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="178.81535"
+         y="68.660118"
+         id="tspan25">ejecución de </tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="178.81535"
+         y="72.893448"
+         id="tspan26">actividades</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+# Auxiliares de compilación LaTeX / Biber
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.run.xml
+*.synctex.gz
+
+# Respaldos de Dia y del sistema
+*.dia~
+*~
+*.bak
+.DS_Store
+Thumbs.db
+
+# Ignorar SOLO los PDF compilados en la raíz (respetando portada.pdf y los PDF de las subcarpetas)
+/*.pdf
+!portada.pdf
+
+# Opcional: descomenta las dos líneas siguientes si NO quieres subir los Word ni notas de IA
+# *.docx
+# iarecomendaciones/

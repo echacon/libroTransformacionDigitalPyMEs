@@ -1,0 +1,94 @@
+\documentclass[]{scrreprt}
+\usepackage[spanish]{babel}
+\addto\captionsspanish{
+	\def\tablename{Tabla}
+	\def\listtablename{\'Indice de tablas}
+}
+
+\usepackage{pdfpages}
+\usepackage[utf8]{inputenc}
+
+\usepackage{longtable}
+
+\usepackage{multirow}
+
+
+\usepackage{todonotes}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\newtheorem{definition}{Definición}
+\newtheorem{theorem}{Teorema}
+\usepackage{booktabs}
+
+\usepackage{url}
+
+\usepackage[backend=biber, style=apa]{biblatex}
+\bibliography{referencias.bib}
+
+% Símbolos matemáticos
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, shapes.geometric, babel}
+
+% Title Page
+
+\begin{document}
+
+\includepdf{portada}
+
+\pagenumbering{roman}
+\begin{abstract}
+	
+	\include{prologo}	
+	
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+
+\include{glosario.tex}
+%parte 1 Conceptos
+%capítulo 1
+\include{parte1.tex}
+
+%capítulo 2
+\include{ontologia.tex}
+
+
+%parte2 Arquitectura holonica sistema de produccion
+
+\include{parte2.tex}
+%capítulo 3. Arquitectura Holónica
+
+%Capítulo 4. Arquitectura Tecnológica del Holón Recurso
+\include{arquitecturaTecnologica.tex}
+
+%parte 3. Sistema de gestión arquitectura fenix
+%Capítulo 5
+\include{PlanificacionSeguimiento}
+
+%Capítulo 6
+\include{seguimientoSCADA}
+
+
+%\include{parte2}
+
+\printbibliography
+
+\appendix
+
+\include{rdp.tex}
+
+\include{anexTablaRutas.tex}
+
+\include{YAMejemplo.tex}
+
+\end{document}          

@@ -1,0 +1,111 @@
+% Figura: Una empresa de producción: Entradas, Salidas y Coordinación (TikZ nativo)
+% Reemplaza a figuras/empresa.svg / figuras/empresa.pdf
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    >=latex,
+    enterprise/.style={
+        draw=blue!80!black,
+        line width=1pt,
+        rounded corners=6pt,
+        fill=blue!2,
+        inner sep=12pt
+    },
+    infonode/.style={
+        draw=blue!70!black,
+        top color=blue!10,
+        bottom color=blue!20,
+        rounded corners=3pt,
+        minimum width=2.4cm,
+        minimum height=1.0cm,
+        align=center,
+        font=\sffamily\bfseries\footnotesize
+    },
+    momnode/.style={
+        draw=orange!80!black,
+        top color=orange!20,
+        bottom color=orange!35,
+        rounded corners=4pt,
+        minimum width=4.0cm,
+        minimum height=1.1cm,
+        align=center,
+        font=\sffamily\bfseries\small,
+        text=black!90
+    },
+    plantnode/.style={
+        draw=green!60!black,
+        top color=green!10,
+        bottom color=green!25,
+        rounded corners=3pt,
+        minimum width=2.6cm,
+        minimum height=1.1cm,
+        align=center,
+        font=\sffamily\bfseries\footnotesize
+    },
+    ioarrow/.style={
+        ->,
+        line width=1.1pt,
+        blue!70!black
+    },
+    physarrow/.style={
+        ->,
+        line width=1.3pt,
+        green!60!black
+    },
+    syncarrow/.style={
+        <->,
+        line width=1.1pt,
+        orange!80!black
+    }
+]
+
+    % ================= MARCO DE LA EMPRESA =================
+    \draw[enterprise] (-5.0, -3.8) rectangle (6.2, 3.4);
+    \node[anchor=north west, font=\sffamily\bfseries\small, text=blue!90!black] at (-4.8, 3.2) {L\'{\i}mite de la Empresa};
+
+    % ================= CAPA DE INFORMACIÓN / NEGOCIO =================
+    \node[infonode] (cad) at (-2.8, 2.0) {CAD / I\,\&\,D\\[1pt]\scriptsize\normalfont Ingenier\'{\i}a};
+    \node[infonode] (erp) at (0.6, 2.0) {ERP\\[1pt]\scriptsize\normalfont Gesti\'on / Costos};
+    \node[infonode] (crm) at (4.0, 2.0) {CRM\\[1pt]\scriptsize\normalfont Comercial};
+
+    \draw[<->, line width=0.8pt, blue!50!black] (cad.east) -- (erp.west);
+    \draw[<->, line width=0.8pt, blue!50!black] (erp.east) -- (crm.west);
+
+    % ================= NÚCLEO MES / MOM =================
+    \node[momnode] (mom) at (0.6, 0.2) {MES / MOM\\[1pt]\scriptsize\normalfont Sincronizaci\'on y Planificaci\'on};
+
+    \draw[syncarrow] (erp.south) -- (mom.north);
+    \draw[syncarrow] (cad.south) -- ++(0,-0.4) -| (mom.north west);
+    \draw[syncarrow] (crm.south) -- ++(0,-0.4) -| (mom.north east);
+
+    % ================= CAPA FÍSICA / PISO DE PLANTA =================
+    \node[plantnode] (alm_mp) at (-2.8, -2.4) {Almac\'en MP\\[1pt]\scriptsize\normalfont Materia Prima};
+    \node[plantnode] (taller) at (0.6, -2.4) {Taller / Planta\\[1pt]\scriptsize\normalfont Transformaci\'on};
+    \node[plantnode] (alm_pt) at (4.0, -2.4) {Almac\'en PT\\[1pt]\scriptsize\normalfont Prod. Terminado};
+
+    % Flujo interno de materiales
+    \draw[physarrow] (alm_mp.east) -- node[above, font=\scriptsize\sffamily, text=green!70!black] {Insumos} (taller.west);
+    \draw[physarrow] (taller.east) -- node[above, font=\scriptsize\sffamily, text=green!70!black] {WIP / PT} (alm_pt.west);
+
+    % Enlace MOM con la planta
+    \draw[syncarrow] (mom.south) -- node[right, font=\scriptsize\sffamily, text=orange!90!black] {Directivas / Estados} (taller.north);
+    \draw[syncarrow] (mom.south west) -- ++(-0.6, -0.4) -| (alm_mp.north);
+    \draw[syncarrow] (mom.south east) -- ++(0.6, -0.4) -| (alm_pt.north);
+
+    % ================= ENTRADAS EXTERNAS =================
+    % Entradas de información
+    \draw[ioarrow] (-8.2, 2.4) -- node[above, font=\scriptsize\sffamily, align=center] {Informaci\'on\\de mercado} (-4.8, 2.4);
+    \draw[ioarrow] (-8.2, 1.5) -- node[above, font=\scriptsize\sffamily, align=center] {Solicitudes /\\Pedidos} (-4.8, 1.5);
+
+    % Entradas físicas
+    \draw[physarrow] (-8.2, -2.0) -- node[above, font=\scriptsize\sffamily\bfseries, text=black!80] {Insumos / MP} (alm_mp.west);
+    \draw[physarrow] (-8.2, -2.8) -- node[above, font=\scriptsize\sffamily\bfseries, text=black!80] {Energ\'{\i}a} (alm_mp.south west);
+
+    % ================= SALIDAS EXTERNAS =================
+    % Salidas de información
+    \draw[ioarrow] (4.8, 2.4) -- node[above, font=\scriptsize\sffamily, align=center] {\'Ordenes de\\compra} (8.2, 2.4);
+    \draw[ioarrow] (4.8, 1.5) -- node[above, font=\scriptsize\sffamily, align=center] {Facturas} (8.2, 1.5);
+
+    % Salidas físicas
+    \draw[physarrow] (alm_pt.east) -- node[above, font=\scriptsize\sffamily\bfseries, align=center, text=black!80] {Productos\\Terminados} (8.2, -2.4);
+
+\end{tikzpicture}

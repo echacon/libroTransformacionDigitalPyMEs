@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="178.24458mm"
+   height="104.29878mm"
+   viewBox="0 0 178.24458 104.29878"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   sodipodi:docname="ArqHolonRecurso.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="0.75811588"
+     inkscape:cx="321.191"
+     inkscape:cy="273.70486"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect33"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect32"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect32-5"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect33-9"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect32-5-7"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+  </defs>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-19.793066,-48.062165)">
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       x="58.981197"
+       y="56.538189"
+       id="text1"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         style="stroke-width:0.2"
+         x="58.981197"
+         y="56.538189" /></text>
+    <g
+       id="g28"
+       transform="translate(-29.316099,-1.3960047)">
+      <g
+         id="g24"
+         transform="translate(-0.159935)">
+        <rect
+           style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+           id="rect1"
+           width="96.324333"
+           height="33.155109"
+           x="54.79319"
+           y="55.840187" />
+        <text
+           xml:space="preserve"
+           style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+           x="59.679195"
+           y="60.028198"
+           id="text12"><tspan
+             sodipodi:role="line"
+             id="tspan12"
+             style="stroke-width:0.2"
+             x="59.679195"
+             y="60.028198">Cabeza</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+           x="60.377205"
+           y="68.055237"
+           id="text13"><tspan
+             sodipodi:role="line"
+             id="tspan13"
+             style="stroke-width:0.2"
+             x="60.377205"
+             y="68.055237">Lista de servicios</tspan><tspan
+             sodipodi:role="line"
+             style="stroke-width:0.2"
+             x="60.377205"
+             y="72.288567"
+             id="tspan14">Modelo de las operaciones</tspan><tspan
+             sodipodi:role="line"
+             style="stroke-width:0.2"
+             x="60.377205"
+             y="76.521896"
+             id="tspan15">Agenda</tspan><tspan
+             sodipodi:role="line"
+             style="stroke-width:0.2"
+             x="60.377205"
+             y="80.755226"
+             id="tspan16" /></text>
+        <text
+           xml:space="preserve"
+           style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+           x="115.51939"
+           y="70.149239"
+           id="text17"><tspan
+             sodipodi:role="line"
+             id="tspan17"
+             style="stroke-width:0.2"
+             x="115.51939"
+             y="70.149239">Proceso en curso</tspan><tspan
+             sodipodi:role="line"
+             style="stroke-width:0.2"
+             x="115.51939"
+             y="74.382568"
+             id="tspan18">Modelo</tspan><tspan
+             sodipodi:role="line"
+             style="stroke-width:0.2"
+             x="115.51939"
+             y="78.615898"
+             id="tspan19">Imagen</tspan></text>
+      </g>
+      <g
+         id="g25"
+         transform="translate(-0.03555679)">
+        <rect
+           style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+           id="rect1-3"
+           width="96.324333"
+           height="19.544064"
+           x="54.668812"
+           y="90.58239" />
+        <text
+           xml:space="preserve"
+           style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+           x="59.3302"
+           y="96.673325"
+           id="text20"><tspan
+             sodipodi:role="line"
+             id="tspan20"
+             style="stroke-width:0.2"
+             x="59.3302"
+             y="96.673325">Suoervisor local - Coordinación distribuida</tspan><tspan
+             sodipodi:role="line"
+             style="stroke-width:0.2"
+             x="59.3302"
+             y="100.90665"
+             id="tspan22">Historial de eventos y </tspan><tspan
+             sodipodi:role="line"
+             style="stroke-width:0.2"
+             x="59.3302"
+             y="105.13998"
+             id="tspan23"> valores relativos a la operación </tspan></text>
+      </g>
+      <g
+         id="g27">
+        <rect
+           style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+           id="rect1-3-5"
+           width="96.324333"
+           height="42.229141"
+           x="54.633255"
+           y="111.42781" />
+        <text
+           xml:space="preserve"
+           style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+           x="75.421402"
+           y="118.6604"
+           id="text24"><tspan
+             sodipodi:role="line"
+             id="tspan24"
+             style="stroke-width:0.2"
+             x="75.421402"
+             y="118.6604">Control físico de la operación</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+           x="78.755569"
+           y="135.41246"
+           id="text26"><tspan
+             sodipodi:role="line"
+             id="tspan26"
+             style="stroke-width:0.2"
+             x="78.755569"
+             y="135.41246">Equipos,  procesos físico </tspan><tspan
+             sodipodi:role="line"
+             style="stroke-width:0.2"
+             x="78.755569"
+             y="139.64578"
+             id="tspan27" /></text>
+      </g>
+    </g>
+    <ellipse
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       id="path28"
+       cx="106.79436"
+       cy="67.88073"
+       rx="86.901291"
+       ry="19.718565" />
+    <ellipse
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       id="path28-0"
+       cx="108.82285"
+       cy="95.747757"
+       rx="86.901291"
+       ry="19.718565" />
+    <ellipse
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       id="path28-0-1"
+       cx="108.63647"
+       cy="129.64386"
+       rx="86.901291"
+       ry="19.544064" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       x="159.383"
+       y="72.24324"
+       id="text28"><tspan
+         sodipodi:role="line"
+         id="tspan28"
+         style="stroke-width:0.2"
+         x="159.383"
+         y="72.24324">MES</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       x="156.62555"
+       y="96.673325"
+       id="text29"><tspan
+         sodipodi:role="line"
+         id="tspan29"
+         style="stroke-width:0.2"
+         x="156.62555"
+         y="96.673325">SCADA</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       x="159.81915"
+       y="123.89542"
+       id="text30"><tspan
+         sodipodi:role="line"
+         id="tspan30"
+         style="stroke-width:0.2"
+         x="159.81915"
+         y="123.89542">PLC</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       x="143.09047"
+       y="132.96944"
+       id="text31"><tspan
+         sodipodi:role="line"
+         id="tspan31"
+         style="stroke-width:0.2"
+         x="143.09047"
+         y="132.96944">sensores - actuadores</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       x="150.98352"
+       y="140.29848"
+       id="text32"><tspan
+         sodipodi:role="line"
+         id="tspan32"
+         style="stroke-width:0.2"
+         x="150.98352"
+         y="140.29848">Equipamiento</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="m 147.62749,124.94242 c 11.51704,0 23.03408,0 34.55112,0"
+       id="path32"
+       inkscape:path-effect="#path-effect32"
+       inkscape:original-d="m 147.62749,124.94242 c 11.51704,0 23.03408,0 34.55112,0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="m 147.62749,124.94242 c 11.51704,0 23.03408,0 34.55112,0"
+       id="path32-3"
+       inkscape:path-effect="#path-effect32-5"
+       inkscape:original-d="m 147.62749,124.94242 c 11.51704,0 23.03408,0 34.55112,0"
+       transform="translate(10.22568,-16.808002)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="m 147.62749,124.94242 c 11.51704,0 23.03408,0 34.55112,0"
+       id="path32-3-7"
+       inkscape:path-effect="#path-effect32-5-7"
+       inkscape:original-d="m 147.62749,124.94242 c 11.51704,0 23.03408,0 34.55112,0"
+       transform="translate(10.913465,-42.545676)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="m 162.63454,118.3114 c 0,-6.39836 0,-12.79671 0,-19.195069"
+       id="path33"
+       inkscape:path-effect="#path-effect33"
+       inkscape:original-d="m 162.63454,118.3114 c 0,-6.39836 0,-12.79671 0,-19.195069" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       d="m 162.63454,118.3114 c 0,-6.39836 0,-12.79671 0,-19.195069"
+       id="path33-2"
+       inkscape:path-effect="#path-effect33-9"
+       inkscape:original-d="m 162.63454,118.3114 c 0,-6.39836 0,-12.79671 0,-19.195069"
+       transform="translate(0.02670412,-24.564479)" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:none;stroke:#000000;stroke-width:0.2;paint-order:stroke fill markers"
+       x="170.66156"
+       y="124.24442"
+       id="text33"><tspan
+         sodipodi:role="line"
+         id="tspan33"
+         style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+         x="170.66156"
+         y="124.24442">Red de campo</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;direction:rtl;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="184.43951"
+       y="104.70034"
+       id="text34"><tspan
+         sodipodi:role="line"
+         id="tspan34"
+         style="text-align:center;text-anchor:middle;stroke-width:0.2"
+         x="184.43951"
+         y="104.70034">Red área</tspan><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;stroke-width:0.2"
+         x="184.43951"
+         y="108.93367"
+         id="tspan35">de</tspan><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;stroke-width:0.2"
+         x="184.43951"
+         y="113.167"
+         id="tspan36">control</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;paint-order:stroke fill markers"
+       x="184.53253"
+       y="83.760269"
+       id="text37"><tspan
+         sodipodi:role="line"
+         id="tspan37"
+         style="stroke-width:0.2"
+         x="184.53253"
+         y="83.760269">Red de</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.2"
+         x="184.53253"
+         y="87.993599"
+         id="tspan38">servicios</tspan></text>
+  </g>
+</svg>

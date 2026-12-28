@@ -1,0 +1,157 @@
+% Figura: Arquitecturas de Redes y Equipos para PyMEs vs. Gran Empresa (TikZ nativo)
+\begin{tikzpicture}[
+    font=\sffamily,
+    >=latex,
+    boxstyle/.style={
+        draw=#1!75!black,
+        fill=#1!8,
+        rounded corners=4pt,
+        line width=0.9pt,
+        inner sep=6pt,
+        text width=3.8cm,
+        minimum height=1.5cm,
+        align=center,
+        font=\sffamily\footnotesize
+    },
+    colheader/.style={
+        draw=#1!85!black,
+        fill=#1!22,
+        rounded corners=3pt,
+        line width=1.0pt,
+        inner sep=5pt,
+        text width=3.8cm,
+        minimum height=0.9cm,
+        align=center,
+        font=\sffamily\bfseries\small,
+        text=#1!95!black
+    },
+    servnode/.style={
+        draw=blue!80!black,
+        fill=blue!15,
+        rounded corners=4pt,
+        line width=1.1pt,
+        inner sep=6pt,
+        text width=12.8cm,
+        minimum height=1.1cm,
+        align=center,
+        font=\sffamily\bfseries\small
+    },
+    machnode/.style={
+        draw=black!45,
+        fill=black!5,
+        rounded corners=3pt,
+        line width=0.7pt,
+        inner sep=4pt,
+        text width=3.8cm,
+        minimum height=0.9cm,
+        align=center,
+        font=\sffamily\scriptsize
+    },
+    flowarr/.style={
+        <->,
+        line width=1.1pt,
+        draw=#1
+    },
+    notearr/.style={
+        ->,
+        dashed,
+        line width=0.9pt,
+        draw=gray!75
+    }
+]
+
+    % Coordenadas horizontales de las 3 columnas
+    \def\colA{-4.6}
+    \def\colB{0.0}
+    \def\colC{4.6}
+
+    % ================= NIVEL SUPERIOR: SERVIDOR FÉNIX / MES =================
+    \node[servnode] (server) at (0, 5.5) {
+        \textbf{Capa de Gestión y Gemelo Digital: Servidor FÉNIX (MES / MOM)}\\
+        \scriptsize Planificación AB-TPPN, Calibración EWMA, Órdenes de Producción y Cotizaciones
+    };
+
+    % ================= ENCABEZADOS DE LAS 3 ARQUITECTURAS =================
+    \node[colheader=gray] (h_clasica) at (\colA, 4.0) {
+        1. Gran Industria\\(Clásica / ISA-95)
+    };
+    \node[colheader=orange] (h_pyme_manual) at (\colB, 4.0) {
+        2. PyME sin SCADA\\(Bajo Costo / Wi-Fi)
+    };
+    \node[colheader=teal] (h_pyme_scada) at (\colC, 4.0) {
+        3. PyME con SCADA\\(Edge Open-Source)
+    };
+
+    % ================= FILA INTERMEDIA 1: REDES Y CONECTIVIDAD =================
+    \node[boxstyle=gray] (net_clasica) at (\colA, 2.1) {
+        \textbf{Redes de Campo Cableadas}\\
+        $\bullet$ Profinet / Modbus TCP\\
+        $\bullet$ Switches industriales DIN\\
+        $\bullet$ Cableado apantallado
+    };
+    \node[boxstyle=orange] (net_pyme_manual) at (\colB, 2.1) {
+        \textbf{Red Inalámbrica}\\
+        $\bullet$ Wi-Fi 2.4 / 5 GHz\\
+        $\bullet$ Access Points de planta\\
+        $\bullet$ Protocolo HTTP / WebSockets
+    };
+    \node[boxstyle=teal] (net_pyme_scada) at (\colC, 2.1) {
+        \textbf{Red Mixta Wi-Fi / LAN}\\
+        $\bullet$ Broker MQTT local\\
+        $\bullet$ Pasarelas HTTP / JSON\\
+        $\bullet$ Conexión TCP ligera
+    };
+
+    % ================= FILA INTERMEDIA 2: EQUIPOS Y DISPOSITIVOS =================
+    \node[boxstyle=gray] (dev_clasica) at (\colA, -0.1) {
+        \textbf{Equipos Industriales}\\
+        $\bullet$ PLCs alta gama (Siemens/AB)\\
+        $\bullet$ PCs Industriales (IPC)\\
+        $\bullet$ Servidor SCADA central
+    };
+    \node[boxstyle=orange] (dev_pyme_manual) at (\colB, -0.1) {
+        \textbf{Terminales de Operador}\\
+        $\bullet$ Tablets Android / iOS\\
+        $\bullet$ IHM Web responsiva\\
+        $\bullet$ Operador como sensor
+    };
+    \node[boxstyle=teal] (dev_pyme_scada) at (\colC, -0.1) {
+        \textbf{Hardware Abierto / Edge}\\
+        $\bullet$ Raspberry Pi (Gateway)\\
+        $\bullet$ Arduino / ESP32 (Sensores)\\
+        $\bullet$ Medición EDR (corriente/T)
+    };
+
+    % ================= FILA INFERIOR: MAQUINARIA / PLANTA =================
+    \node[machnode] (mach_clasica) at (\colA, -2.1) {
+        \textbf{Maquinaria Automatizada}\\Control numérico y PLCs
+    };
+    \node[machnode] (mach_pyme_manual) at (\colB, -2.1) {
+        \textbf{Maquinaria Electromecánica}\\Operación manual de lotes
+    };
+    \node[machnode] (mach_pyme_scada) at (\colC, -2.1) {
+        \textbf{Máquinas con Sensado}\\TC corriente, termocuplas
+    };
+
+    % ================= CONEXIONES Y FLECHAS DE FLUJO =================
+    % Enlace Server <-> Encabezados
+    \draw[flowarr=gray!70!black] (server.south -| h_clasica) -- (h_clasica.north);
+    \draw[flowarr=orange!85!black] (server.south -| h_pyme_manual) -- (h_pyme_manual.north);
+    \draw[flowarr=teal!85!black] (server.south -| h_pyme_scada) -- (h_pyme_scada.north);
+
+    % Enlace Encabezados <-> Redes
+    \draw[flowarr=gray!70!black] (h_clasica) -- (net_clasica);
+    \draw[flowarr=orange!85!black] (h_pyme_manual) -- (net_pyme_manual);
+    \draw[flowarr=teal!85!black] (h_pyme_scada) -- (net_pyme_scada);
+
+    % Enlace Redes <-> Dispositivos
+    \draw[flowarr=gray!70!black] (net_clasica) -- (dev_clasica);
+    \draw[flowarr=orange!85!black] (net_pyme_manual) -- (dev_pyme_manual);
+    \draw[flowarr=teal!85!black] (net_pyme_scada) -- (dev_pyme_scada);
+
+    % Enlace Dispositivos <-> Máquinas
+    \draw[notearr] (dev_clasica) -- (mach_clasica);
+    \draw[notearr] (dev_pyme_manual) -- (mach_pyme_manual);
+    \draw[notearr] (dev_pyme_scada) -- (mach_pyme_scada);
+
+\end{tikzpicture}

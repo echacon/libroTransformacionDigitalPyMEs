@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="163.69635mm"
+   height="35.396442mm"
+   viewBox="0 0 163.69635 35.396442"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="cicloVidaProceso.svg"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="0.83651094"
+     inkscape:cx="405.25471"
+     inkscape:cy="346.08035"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="cm"
+       originx="-156.78036"
+       originy="-93.367789"
+       spacingx="5.0000001"
+       spacingy="4.9999999"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="8"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <marker
+       style="overflow:visible"
+       id="DartArrow"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Dart arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         transform="scale(-0.5)"
+         id="path6" />
+    </marker>
+  </defs>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-41.481469,-24.703561)">
+    <path
+       style="opacity:0.989822;fill:none;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       d="M 41.581469,40.000002 H 76.581467 L 86.581466,50 76.581467,60.000001 H 41.581469 Z"
+       id="path1" />
+    <path
+       style="opacity:0.989822;fill:none;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 80.214053,40.000003 34.875407,-0.1 L 125,50.000001 115.21405,60.000002 H 80.214053 l 9.571889,-10.000001 z"
+       id="path2"
+       sodipodi:nodetypes="ccccccc" />
+    <path
+       style="opacity:0.989822;fill:none;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 120,40.000002 34.87541,-0.1 L 165,50.000001 l -10,10 H 120 L 129.57189,50 Z"
+       id="path2-2"
+       sodipodi:nodetypes="ccccccc" />
+    <path
+       style="opacity:0.989822;fill:none;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 158.76517,40.000002 34.87541,-0.1 L 205.02716,50 193.76517,60.000001 h -35 L 168.33706,50 Z"
+       id="path2-2-1" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.989822;fill:none;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="64.024658"
+       y="51.490349"
+       id="text2"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
+         x="64.024658"
+         y="51.490349">Diseño</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.989822;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="103.29193"
+       y="51.466133"
+       id="text3"><tspan
+         sodipodi:role="line"
+         id="tspan3"
+         style="stroke-width:0.2"
+         x="103.29193"
+         y="51.466133">Planificación</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.989822;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="143.07788"
+       y="51.045486"
+       id="text4"><tspan
+         sodipodi:role="line"
+         id="tspan4"
+         style="stroke-width:0.2"
+         x="143.07788"
+         y="51.045486">Ejecución</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.989822;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="181.84305"
+       y="51.466133"
+       id="text5"><tspan
+         sodipodi:role="line"
+         id="tspan5"
+         style="stroke-width:0.2"
+         x="181.84305"
+         y="51.466133">Evaluación</tspan></text>
+    <path
+       style="opacity:0.989822;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;marker-end:url(#DartArrow);paint-order:stroke fill markers"
+       d="m 177.75719,39.53674 -0.3163,-8.539935 H 60.095846 v 8.539935"
+       id="path5" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:0px;direction:rtl;text-anchor:middle;opacity:0.989822;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-opacity:1;paint-order:stroke fill markers"
+       x="116.07987"
+       y="28.782745"
+       id="text6"><tspan
+         sodipodi:role="line"
+         id="tspan6"
+         style="fill:#000000;fill-opacity:1;stroke-width:0.2"
+         x="116.07987"
+         y="28.782745">Ajustes  al modelo</tspan></text>
+  </g>
+</svg>
