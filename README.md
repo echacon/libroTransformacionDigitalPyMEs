@@ -1,7 +1,7 @@
 # Transformación Digital en Sistemas de Producción
 ### De la Ontología Operacional y la Arquitectura Holónica al Sistema MOM/MES Fénix para PyMEs
 
-**Autor:** Édgar A. Chacón Ramírez (Universidad de los Andes — ULA, Mérida, Venezuela)  
+**Autor:** Édgar A. Chacón Ramírez / Juan Cardillo Albarrán (Universidad de los Andes — ULA, Mérida, Venezuela)  
 **Estado:** 🚧 *Edición en desarrollo / Preprint abierto (v0.8-beta)*  
 **Licencia:** Creative Commons Atribución 4.0 Internacional (CC BY 4.0)  
 **Software de referencia:** [Fénix — Sistema MOM/MES Holónico (`echacon/sgofenix`)](https://github.com)
@@ -45,6 +45,7 @@ Si utilizas este libro, sus modelos ontológicos o el caso de estudio *Pinturas 
   title     = {Transformaci{\'o}n Digital en Sistemas de Producci{\'o}n: De la Ontolog{\'i}a Operacional y la Arquitectura Hol{\'o}nica al Sistema MOM/MES F{\'e}nix para PyMEs},
   year      = {2026},
   publisher = {Edici{\'o}n Abierta en Desarrollo (Preprint v0.8-beta)},
-  url       = {https://github.com},
+  url       = {https://github.com/echacon/libroTransformacionDigitalPyMEs},
+  doi       = {10.5281/zenodo.25728843}
   note      = {Licencia CC BY 4.0. Universidad de los Andes (ULA)}
 }
