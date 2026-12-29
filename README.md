@@ -46,6 +46,6 @@ Si utilizas este libro, sus modelos ontológicos o el caso de estudio *Pinturas 
   year      = {2026},
   publisher = {Edici{\'o}n Abierta en Desarrollo (Preprint v0.8-beta)},
   url       = {https://github.com/echacon/libroTransformacionDigitalPyMEs},
-  doi       = {10.5281/zenodo.25728843}
+  doi       = {10.5281/zenodo.25728843},
   note      = {Licencia CC BY 4.0. Universidad de los Andes (ULA)}
 }
